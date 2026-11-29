@@ -1,0 +1,26 @@
+Load: Counter-Strike 2, workshop benchmark map. Start it as bench\README.md says; this window waits.
+Console line: game_type 3; game_mode 0; sv_skirmish_id 0; sv_game_mode_flags 32; mapgroup @workshop/3240880604/de_dust2; nextlevel de_dust2; map de_dust2 customgamemode=3240880604 nomapvalidation=true; hideconsole
+Waiting for cs2.exe ...
+Found cs2.exe. Waiting for '[VProf] VProfLite started.' in console.log ...
+Load started. Capturing in 15 s for 100 s. Do not touch the PC.
+
+
+test                : game
+phase               : boot09-state10
+highQos             : True
+autoGameModeEnabled : 1
+ppm                 : @{session=rigpolice-ppm; keyword=0x44; startedBeforeLoad=True; buffersLost=0; profileChanges=Syst
+                      em.Object[]; captureProfile=12; captureChanges=0}
+load                : @{name=cs2; build=1.42.0.0; videoConfig=; extraLaunchFlags=System.Object[]}
+presentMon          : @{sha256=b2a706bc6ad475749e3b7e3409263aa1e6906d45bdcf993f6dbc0f660188f1af; overflowedPresents=0}
+frames              : @{frames=71774; spanSeconds=100,009; avgFps=717,7; p50Ms=1,202; low1PctMs=3,986; low01PctMs=4,309
+                      ; cpuBusyP50Ms=1,045; gpuBusyP50Ms=1,152; syncIntervals=System.Object[]; presentModes=System.Obje
+                      ct[]; refreshHz=180; capped=False; cappedReason=}
+cap                 : 
+rejected            : 
+parkedDuringRun     : @{logicalCpus=32; samples=384; unavailable=0; parked=}
+powerStateChanged   : False
+files               : {parking-bench-boot09-state10-game-presentmon.csv, parking-bench-boot09-state10-game-parked.csv}
+
+
+

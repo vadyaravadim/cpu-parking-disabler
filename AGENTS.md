@@ -62,9 +62,8 @@ return `$null` and drops the row; keep that silent, no "setting not found" warni
   (one path per instance name taken from the class; a wildcard would not expand). `$null` (counters disabled
   or corrupt) renders as "unavailable", never as 0.
 - **`parking-bench.ps1` opts its own process out of power throttling (`SetHighQos`) and records the CPU each
-  burst thread ran on.** Without it a background burst can measure Windows QoS instead of parking: in the
-  2026-11-04 series every burst after the first game of a boot did ~11 core-equivalents instead of ~25 in
-  every power state. `coreClass` in the result shows where the threads actually ran.
+  burst thread ran on.** Without it a background burst can measure Windows QoS instead of parking, whatever
+  the power state. `coreClass` in the result shows where the threads actually ran.
 - **`Get-X3DParkingNote` owns the X3D rule: a 12+ core X3D with V-Cache on one CCD gets the prompt, an X3D2
   a note only, a single-CCD part nothing.** In Game Mode AMD's chipset driver parks the CCD without V-Cache;
   the X3D2 has V-Cache on both, so unparking cannot move a game off the cache. The prompt comes after the
@@ -189,6 +188,10 @@ so a clone of `main` was indistinguishable from the v1.0.0 release.
 - **`bench/tools/series-lib.ps1` and its tests are byte-identical with msi-mode-utility** (the `sync` job): a
   change lands in both repos.
 - **`Get-GameModeError` mirrors the private runner's Game Mode check;** change both together.
+- **A published series folder is `-text` in `.gitattributes`:** its CSV and journal files are LF and its bench
+  logs mix line endings, and Git's CRLF conversion would rewrite those raw bytes on checkout.
+- **The top-up folder is raw data, not a report:** it enters only through `-TopUpSeriesPath` of the ceiling
+  series, and `bench-results.Tests.ps1` builds both reports from the committed folders.
 
 ## README claims
 
@@ -198,10 +201,11 @@ that recommend the tweak or marked as not measured, never stated as fact, and th
 effect. Frame time and ISR/DPC time are not input lag. The method lives in rigpolice's
 `bench-methodology.md`, section "Conclusions".
 
-**`results-readme.Tests.ps1` turns every recorded number into a decimal with `ConvertTo-WrittenDecimal`
+**The README tests (`bench-results.Tests.ps1`) take every number from the summary JSON and the tables the
+script writes, never typed a second time, and turn it into a decimal with `ConvertTo-WrittenDecimal`
 (`bench/bench-env.ps1`, shared with msi-mode-utility), never with a `[decimal]` cast or `Measure-Object`.**
-From .NET 11 (PowerShell 7.7) a double converts to its exact binary value: the stock fps median 769.95 became
-769.9499... and rounded to 769.9 where the data and the README say 770.0. Formatting the number and parsing
+From .NET 11 (PowerShell 7.7) a double converts to its exact binary value: 0.15 becomes 0.14999... and rounds to
+0.1, where Windows PowerShell 5.1 keeps 0.15. Formatting the number and parsing
 the text yields what the JSON holds on every PowerShell. A cast of text is no exception: PowerShell scans
 `'1.005'` as a double before it converts, and `Measure-Object` returns doubles.
 
@@ -216,7 +220,7 @@ the text yields what the JSON holds on every PowerShell. A cast of text is no ex
   change to the one-liner URL, the run output or the undo mechanism updates that article in the same
   pass. rigpolice's `src/lib/latency-toolbox.test.ts` reds on a one-liner that is not the release URL and
   on a sample run that is not on Balanced or keeps the undo file elsewhere. The README sample is a verbatim
-  capture in `bench/results/testbed-checks/`, pinned by `results-readme.Tests.ps1`; the article's copy of
+  capture in `bench/results/testbed-checks/`, pinned by `testbed-checks.Tests.ps1`; the article's copy of
   it and its undo text are updated by hand, so check them against this README.
 - **The rest of the measured copy.** The intro and FAQ of `src/pages/system/latency-toolbox/index.astro`,
   `src/content/articles/bufferbloat-ping-spikes.md` and the FAQ of `src/content/categories/system.md` quote

@@ -1,0 +1,6552 @@
+{
+  "series": "parking-retest-2",
+  "constants": {
+    "alpha": 0.05,
+    "confidence": 0.9,
+    "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+    "units": {
+      "stock": {
+        "settings": {
+          "CPMAXCORES": 100,
+          "CPMINCORES": 4,
+          "CPMINCORES1": 0,
+          "PERFEPP": 33,
+          "PERFEPP1": 33
+        },
+        "gameMode": 1,
+        "fpsMax": 0,
+        "steps": [
+          "burst",
+          "game"
+        ],
+        "ceiling": false
+      },
+      "min": {
+        "settings": {
+          "CPMAXCORES": 100,
+          "CPMINCORES": 100,
+          "CPMINCORES1": 100,
+          "PERFEPP": 33,
+          "PERFEPP1": 33
+        },
+        "gameMode": 1,
+        "fpsMax": 0,
+        "steps": [
+          "burst",
+          "game"
+        ],
+        "ceiling": false
+      },
+      "epp": {
+        "settings": {
+          "CPMAXCORES": 100,
+          "CPMINCORES": 4,
+          "CPMINCORES1": 0,
+          "PERFEPP": 0,
+          "PERFEPP1": 0
+        },
+        "gameMode": 1,
+        "fpsMax": 0,
+        "steps": [
+          "burst",
+          "game"
+        ],
+        "ceiling": false
+      },
+      "min-epp": {
+        "settings": {
+          "CPMAXCORES": 100,
+          "CPMINCORES": 100,
+          "CPMINCORES1": 100,
+          "PERFEPP": 0,
+          "PERFEPP1": 0
+        },
+        "gameMode": 1,
+        "fpsMax": 0,
+        "steps": [
+          "burst",
+          "game"
+        ],
+        "ceiling": false
+      },
+      "cap-stock": {
+        "settings": {
+          "CPMAXCORES": 100,
+          "CPMINCORES": 4,
+          "CPMINCORES1": 0,
+          "PERFEPP": 33,
+          "PERFEPP1": 33
+        },
+        "gameMode": 1,
+        "fpsMax": 144,
+        "steps": [
+          "game"
+        ],
+        "ceiling": false
+      },
+      "cap-min": {
+        "settings": {
+          "CPMAXCORES": 100,
+          "CPMINCORES": 100,
+          "CPMINCORES1": 100,
+          "PERFEPP": 33,
+          "PERFEPP1": 33
+        },
+        "gameMode": 1,
+        "fpsMax": 144,
+        "steps": [
+          "game"
+        ],
+        "ceiling": false
+      },
+      "cap-min-epp": {
+        "settings": {
+          "CPMAXCORES": 100,
+          "CPMINCORES": 100,
+          "CPMINCORES1": 100,
+          "PERFEPP": 0,
+          "PERFEPP1": 0
+        },
+        "gameMode": 1,
+        "fpsMax": 144,
+        "steps": [
+          "game"
+        ],
+        "ceiling": false
+      },
+      "gm-off-stock": {
+        "settings": {
+          "CPMAXCORES": 100,
+          "CPMINCORES": 4,
+          "CPMINCORES1": 0,
+          "PERFEPP": 33,
+          "PERFEPP1": 33
+        },
+        "gameMode": 0,
+        "fpsMax": 0,
+        "steps": [
+          "game"
+        ],
+        "ceiling": false
+      },
+      "gm-off-epp": {
+        "settings": {
+          "CPMAXCORES": 100,
+          "CPMINCORES": 4,
+          "CPMINCORES1": 0,
+          "PERFEPP": 0,
+          "PERFEPP1": 0
+        },
+        "gameMode": 0,
+        "fpsMax": 0,
+        "steps": [
+          "game"
+        ],
+        "ceiling": false
+      },
+      "maxcores25": {
+        "settings": {
+          "CPMAXCORES": 25,
+          "CPMINCORES": 4,
+          "CPMINCORES1": 0,
+          "PERFEPP": 33,
+          "PERFEPP1": 33
+        },
+        "gameMode": 1,
+        "fpsMax": 0,
+        "steps": [
+          "burst",
+          "game"
+        ],
+        "ceiling": true
+      },
+      "maxcores25-min": {
+        "settings": {
+          "CPMAXCORES": 25,
+          "CPMINCORES": 100,
+          "CPMINCORES1": 100,
+          "PERFEPP": 33,
+          "PERFEPP1": 33
+        },
+        "gameMode": 1,
+        "fpsMax": 0,
+        "steps": [
+          "burst",
+          "game"
+        ],
+        "ceiling": true
+      },
+      "maxcores25-epp": {
+        "settings": {
+          "CPMAXCORES": 25,
+          "CPMINCORES": 4,
+          "CPMINCORES1": 0,
+          "PERFEPP": 0,
+          "PERFEPP1": 0
+        },
+        "gameMode": 1,
+        "fpsMax": 0,
+        "steps": [
+          "burst",
+          "game"
+        ],
+        "ceiling": true
+      }
+    },
+    "seriesDesigns": {
+      "parking-retest-2": {
+        "block": "main",
+        "boots": 18,
+        "units": [
+          "stock",
+          "min",
+          "epp",
+          "min-epp",
+          "cap-stock",
+          "cap-min",
+          "cap-min-epp",
+          "gm-off-stock",
+          "gm-off-epp"
+        ]
+      },
+      "parking-retest-2-ceiling": {
+        "block": "ceiling",
+        "boots": 6,
+        "units": [
+          "maxcores25",
+          "maxcores25-min",
+          "maxcores25-epp"
+        ]
+      }
+    },
+    "metrics": {
+      "lastWorkerWakeMs": {
+        "step": "burst",
+        "field": "burst.lastWorkerWakeMs.median",
+        "better": "lower",
+        "label": "Burst wake, median of the run (ms)"
+      },
+      "avgFps": {
+        "step": "game",
+        "field": "frames.avgFps",
+        "better": "higher",
+        "label": "Average FPS"
+      },
+      "low1PctMs": {
+        "step": "game",
+        "field": "frames.low1PctMs",
+        "better": "lower",
+        "label": "1% low (ms)"
+      },
+      "low01PctMs": {
+        "step": "game",
+        "field": "frames.low01PctMs",
+        "better": "lower",
+        "label": "0.1% low (ms)"
+      }
+    },
+    "margins": {
+      "shareOfReferenceMedian": {
+        "lastWorkerWakeMs": 0.1,
+        "avgFps": 0.01,
+        "low1PctMs": 0.033,
+        "low01PctMs": 0.033
+      }
+    },
+    "comparisons": [
+      {
+        "comparison": "min vs stock",
+        "block": "main",
+        "state": "min",
+        "reference": "stock",
+        "metrics": [
+          "lastWorkerWakeMs"
+        ],
+        "tested": true
+      },
+      {
+        "comparison": "epp vs stock",
+        "block": "main",
+        "state": "epp",
+        "reference": "stock",
+        "metrics": [
+          "lastWorkerWakeMs"
+        ],
+        "tested": true
+      },
+      {
+        "comparison": "min-epp vs stock",
+        "block": "main",
+        "state": "min-epp",
+        "reference": "stock",
+        "metrics": [
+          "lastWorkerWakeMs"
+        ],
+        "tested": true
+      },
+      {
+        "comparison": "min vs stock",
+        "block": "main",
+        "state": "min",
+        "reference": "stock",
+        "metrics": [
+          "avgFps",
+          "low1PctMs"
+        ],
+        "tested": true
+      },
+      {
+        "comparison": "epp vs stock",
+        "block": "main",
+        "state": "epp",
+        "reference": "stock",
+        "metrics": [
+          "avgFps",
+          "low1PctMs"
+        ],
+        "tested": true
+      },
+      {
+        "comparison": "min-epp vs stock",
+        "block": "main",
+        "state": "min-epp",
+        "reference": "stock",
+        "metrics": [
+          "avgFps",
+          "low1PctMs"
+        ],
+        "tested": true
+      },
+      {
+        "comparison": "gm-off-stock vs stock",
+        "block": "main",
+        "state": "gm-off-stock",
+        "reference": "stock",
+        "metrics": [
+          "avgFps",
+          "low1PctMs"
+        ],
+        "tested": true
+      },
+      {
+        "comparison": "gm-off-epp vs gm-off-stock",
+        "block": "main",
+        "state": "gm-off-epp",
+        "reference": "gm-off-stock",
+        "metrics": [
+          "avgFps",
+          "low1PctMs"
+        ],
+        "tested": true
+      },
+      {
+        "comparison": "(epp - stock) - (gm-off-epp - gm-off-stock)",
+        "block": "main",
+        "state": "epp",
+        "reference": "stock",
+        "minusState": "gm-off-epp",
+        "minusReference": "gm-off-stock",
+        "metrics": [
+          "avgFps",
+          "low1PctMs"
+        ],
+        "tested": true
+      },
+      {
+        "comparison": "cap-min vs cap-stock",
+        "block": "main",
+        "state": "cap-min",
+        "reference": "cap-stock",
+        "metrics": [
+          "low01PctMs",
+          "low1PctMs"
+        ],
+        "tested": true
+      },
+      {
+        "comparison": "cap-min-epp vs cap-min",
+        "block": "main",
+        "state": "cap-min-epp",
+        "reference": "cap-min",
+        "metrics": [
+          "low01PctMs",
+          "low1PctMs"
+        ],
+        "tested": true
+      },
+      {
+        "comparison": "cap-min-epp vs cap-stock",
+        "block": "main",
+        "state": "cap-min-epp",
+        "reference": "cap-stock",
+        "metrics": [
+          "low01PctMs",
+          "low1PctMs"
+        ],
+        "tested": true
+      },
+      {
+        "comparison": "maxcores25-min vs maxcores25",
+        "block": "ceiling",
+        "state": "maxcores25-min",
+        "reference": "maxcores25",
+        "metrics": [
+          "lastWorkerWakeMs"
+        ],
+        "tested": true
+      },
+      {
+        "comparison": "maxcores25-min vs maxcores25",
+        "block": "ceiling",
+        "state": "maxcores25-min",
+        "reference": "maxcores25",
+        "metrics": [
+          "avgFps",
+          "low1PctMs"
+        ],
+        "tested": false
+      },
+      {
+        "comparison": "maxcores25-epp vs maxcores25",
+        "block": "ceiling",
+        "state": "maxcores25-epp",
+        "reference": "maxcores25",
+        "metrics": [
+          "lastWorkerWakeMs",
+          "avgFps",
+          "low1PctMs"
+        ],
+        "tested": false
+      }
+    ],
+    "cannotShowWhenReferenceParkedIsZero": "CPMINCORES"
+  },
+  "checks": [
+    {
+      "name": "one accepted result per planned step",
+      "source": "private runner journal.jsonl and plan.json",
+      "benchJson": false,
+      "status": "passed"
+    },
+    {
+      "name": "wrapper series, boot, step and state equal plan.json",
+      "source": "private runner wrapper and plan.json",
+      "benchJson": false,
+      "status": "passed"
+    },
+    {
+      "name": "every wrapper names the bench JSON of its own step, whose phase and test are that step",
+      "source": "private runner wrapper bench.resultFile, bench JSON phase and test",
+      "benchJson": false,
+      "status": "passed"
+    },
+    {
+      "name": "every planned state is a pre-registered unit of this script",
+      "source": "private runner plan.json",
+      "benchJson": false,
+      "status": "passed"
+    },
+    {
+      "name": "pre-registered boot count, every step of every unit once in every boot",
+      "source": "private runner plan.json",
+      "benchJson": false,
+      "status": "passed"
+    },
+    {
+      "name": "every capture inside its boot",
+      "source": "private runner wrapper capturedAt, journal.jsonl startedAt and endedAt",
+      "benchJson": false,
+      "status": "passed"
+    },
+    {
+      "name": "power scheme and the five planned values, AC and DC, equal the state",
+      "source": "bench JSON metadata.power",
+      "benchJson": true,
+      "status": "passed"
+    },
+    {
+      "name": "Game Mode registry value and power profile equal the state",
+      "source": "bench JSON autoGameModeEnabled, ppm",
+      "benchJson": true,
+      "status": "passed"
+    },
+    {
+      "name": "fps cap equals the state",
+      "source": "bench JSON cap.fpsMax",
+      "benchJson": true,
+      "status": "passed"
+    },
+    {
+      "name": "no rejected run, no PresentMon overflow, every run at high QoS",
+      "source": "bench JSON rejected, presentMon.overflowedPresents, highQos",
+      "benchJson": true,
+      "status": "passed"
+    },
+    {
+      "name": "OS build, UBR, QPC frequency and bench script identical",
+      "source": "bench JSON metadata.os, metadata.qpcFrequency, metadata.benchScript",
+      "benchJson": true,
+      "status": "passed"
+    },
+    {
+      "name": "PresentMon, load build, video config, refresh rate and present mode identical",
+      "source": "bench JSON metadata.presentMonVersion, presentMon.sha256, load, frames.refreshHz, frames.presentModes",
+      "benchJson": true,
+      "status": "passed"
+    },
+    {
+      "name": "burst parameters and logical CPU count identical",
+      "source": "bench JSON threads, bursts, idleSeconds, burstMs, windowMs, chunkIterations, itersPerMs, burst.earlyWindowMs, logicalCpus",
+      "benchJson": true,
+      "status": "passed"
+    },
+    {
+      "name": "power settings other than the five planned identical",
+      "source": "bench JSON metadata.power, private runner wrapper environment.powerExplicit",
+      "benchJson": false,
+      "status": "passed"
+    },
+    {
+      "name": "GPU and audio driver versions identical",
+      "source": "private runner wrapper environment.drivers",
+      "benchJson": false,
+      "status": "passed"
+    },
+    {
+      "name": "HVCI, BIOS version, microcode and clock flags identical, no enabled physical network adapter",
+      "source": "private runner wrapper environment",
+      "benchJson": false,
+      "status": "passed"
+    },
+    {
+      "name": "every field a table reads is present and numeric in every step not left out, every wake file has its columns and a burst row",
+      "source": "bench JSON, wake.csv",
+      "benchJson": true,
+      "status": "passed"
+    }
+  ],
+  "testbed": {
+    "Windows": "26H2 build 26300.9818",
+    "CPU": "Intel(R) Core(TM) i9-14900F",
+    "Board and BIOS": "Micro-Star International Co., Ltd. MAG B760M MORTAR II (MS-7E13), BIOS 1.C0",
+    "GPU driver": "AMD Radeon RX 7800 XT 32.0.32029.2010",
+    "Audio drivers": "Realtek High Definition Audio 6.0.10007.1; AMD High Definition Audio Device 10.0.1.41",
+    "Power scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+    "Logical CPUs": "32",
+    "Burst": "32 threads, 50 bursts of 200 ms after 2 s idle",
+    "Present mode": "Hardware: Independent Flip",
+    "Refresh rate": "180 Hz",
+    "Load": "cs2 1.42.0.0",
+    "PresentMon": "2.6.0",
+    "Game Mode power profile": "12",
+    "Settle before the first step": "300 s",
+    "Game capture": "100 s",
+    "Enabled physical network adapters": "0",
+    "Boots": "18",
+    "Steps per boot": "13",
+    "Disabled services": "23",
+    "Disabled tasks": "27",
+    "Disabled startup": "0",
+    "Disabled network": "2"
+  },
+  "analysis": {
+    "family": {
+      "main": 21
+    },
+    "tests": [
+      {
+        "comparison": "min vs stock",
+        "block": "main",
+        "reference": "stock",
+        "state": "min",
+        "step": "burst",
+        "metric": "lastWorkerWakeMs",
+        "change": [
+          "CPMINCORES",
+          "CPMINCORES1"
+        ],
+        "mixed": false,
+        "boots": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17
+        ],
+        "differences": [
+          -29.961,
+          -30.944,
+          -30.703,
+          -30.276,
+          -30.409,
+          -30.354,
+          -30.47,
+          -23.02,
+          -22.741,
+          -29.888,
+          -29.715,
+          -30.194,
+          -17.234,
+          -30.784,
+          -30.033,
+          -24.796,
+          -21.087
+        ],
+        "referenceValues": [
+          30.258,
+          31.244,
+          30.99,
+          30.587,
+          30.698,
+          30.656,
+          30.778,
+          23.312,
+          23.04,
+          30.186,
+          30.0,
+          30.522,
+          17.54,
+          31.066,
+          30.334,
+          25.083,
+          21.38
+        ],
+        "stateValues": [
+          0.297,
+          0.3,
+          0.287,
+          0.311,
+          0.289,
+          0.302,
+          0.308,
+          0.292,
+          0.299,
+          0.298,
+          0.285,
+          0.328,
+          0.306,
+          0.282,
+          0.301,
+          0.287,
+          0.293
+        ],
+        "referenceMedian": 30.334,
+        "stateMedian": 0.298,
+        "shift": -29.8015,
+        "shiftPctOfReference": -98.2445,
+        "ciLow": -30.2955,
+        "ciHigh": -26.351,
+        "ciConfidence": 0.9016,
+        "lower": 17,
+        "level": 0,
+        "higher": 0,
+        "margin": 3.0334,
+        "extreme": 2,
+        "permutations": 131072,
+        "p": 1.5E-05,
+        "pHolm": 0.00032,
+        "verdict": "helped",
+        "cannotShow": false
+      },
+      {
+        "comparison": "epp vs stock",
+        "block": "main",
+        "reference": "stock",
+        "state": "epp",
+        "step": "burst",
+        "metric": "lastWorkerWakeMs",
+        "change": [
+          "PERFEPP",
+          "PERFEPP1"
+        ],
+        "mixed": false,
+        "boots": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17
+        ],
+        "differences": [
+          -0.979,
+          -3.732,
+          -3.612,
+          0.824,
+          0.426,
+          -1.461,
+          -0.398,
+          7.584,
+          8.098,
+          0.165,
+          -8.677,
+          -1.965,
+          13.338,
+          -7.497,
+          -10.386,
+          5.868,
+          7.151
+        ],
+        "referenceValues": [
+          30.258,
+          31.244,
+          30.99,
+          30.587,
+          30.698,
+          30.656,
+          30.778,
+          23.312,
+          23.04,
+          30.186,
+          30.0,
+          30.522,
+          17.54,
+          31.066,
+          30.334,
+          25.083,
+          21.38
+        ],
+        "stateValues": [
+          29.279,
+          27.512,
+          27.378,
+          31.411,
+          31.124,
+          29.195,
+          30.38,
+          30.896,
+          31.138,
+          30.351,
+          21.323,
+          28.557,
+          30.878,
+          23.569,
+          19.948,
+          30.951,
+          28.531
+        ],
+        "referenceMedian": 30.334,
+        "stateMedian": 29.279,
+        "shift": -0.2765,
+        "shiftPctOfReference": -0.9115,
+        "ciLow": -2.2955,
+        "ciHigh": 3.086,
+        "ciConfidence": 0.9016,
+        "lower": 9,
+        "level": 0,
+        "higher": 8,
+        "margin": 3.0334,
+        "extreme": 116650,
+        "permutations": 131072,
+        "p": 0.889969,
+        "pHolm": 1.0,
+        "verdict": "cannot tell",
+        "cannotShow": false
+      },
+      {
+        "comparison": "min-epp vs stock",
+        "block": "main",
+        "reference": "stock",
+        "state": "min-epp",
+        "step": "burst",
+        "metric": "lastWorkerWakeMs",
+        "change": [
+          "CPMINCORES",
+          "CPMINCORES1",
+          "PERFEPP",
+          "PERFEPP1"
+        ],
+        "mixed": true,
+        "boots": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17
+        ],
+        "differences": [
+          -30.007,
+          -30.965,
+          -30.765,
+          -30.335,
+          -30.461,
+          -30.406,
+          -30.525,
+          -23.069,
+          -22.803,
+          -29.933,
+          -29.757,
+          -30.262,
+          -17.263,
+          -30.825,
+          -30.073,
+          -24.851,
+          -21.129
+        ],
+        "referenceValues": [
+          30.258,
+          31.244,
+          30.99,
+          30.587,
+          30.698,
+          30.656,
+          30.778,
+          23.312,
+          23.04,
+          30.186,
+          30.0,
+          30.522,
+          17.54,
+          31.066,
+          30.334,
+          25.083,
+          21.38
+        ],
+        "stateValues": [
+          0.251,
+          0.279,
+          0.225,
+          0.252,
+          0.237,
+          0.25,
+          0.253,
+          0.243,
+          0.237,
+          0.253,
+          0.243,
+          0.26,
+          0.277,
+          0.241,
+          0.261,
+          0.232,
+          0.251
+        ],
+        "referenceMedian": 30.334,
+        "stateMedian": 0.251,
+        "shift": -29.845,
+        "shiftPctOfReference": -98.3879,
+        "ciLow": -30.349,
+        "ciHigh": -26.405,
+        "ciConfidence": 0.9016,
+        "lower": 17,
+        "level": 0,
+        "higher": 0,
+        "margin": 3.0334,
+        "extreme": 2,
+        "permutations": 131072,
+        "p": 1.5E-05,
+        "pHolm": 0.00032,
+        "verdict": "helped",
+        "cannotShow": false
+      },
+      {
+        "comparison": "min vs stock",
+        "block": "main",
+        "reference": "stock",
+        "state": "min",
+        "step": "game",
+        "metric": "avgFps",
+        "change": [
+          "CPMINCORES",
+          "CPMINCORES1"
+        ],
+        "mixed": false,
+        "boots": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17
+        ],
+        "differences": [
+          -7.7,
+          -6.0,
+          -5.8,
+          -4.8,
+          -3.3,
+          -5.3,
+          -5.4,
+          0.1,
+          -0.9,
+          -6.2,
+          -2.6,
+          -2.4,
+          0.5,
+          -6.5,
+          -0.3,
+          -2.7,
+          -4.4,
+          -5.5
+        ],
+        "referenceValues": [
+          725.8,
+          725.6,
+          724.3,
+          726.4,
+          724.2,
+          721.2,
+          723.3,
+          723.4,
+          720.1,
+          723.9,
+          723.7,
+          722.0,
+          722.0,
+          724.8,
+          720.9,
+          723.0,
+          724.4,
+          723.9
+        ],
+        "stateValues": [
+          718.1,
+          719.6,
+          718.5,
+          721.6,
+          720.9,
+          715.9,
+          717.9,
+          723.5,
+          719.2,
+          717.7,
+          721.1,
+          719.6,
+          722.5,
+          718.3,
+          720.6,
+          720.3,
+          720.0,
+          718.4
+        ],
+        "referenceMedian": 723.8,
+        "stateMedian": 719.6,
+        "shift": -4.0,
+        "shiftPctOfReference": -0.5526,
+        "ciLow": -5.15,
+        "ciHigh": -2.8,
+        "ciConfidence": 0.9013,
+        "lower": 16,
+        "level": 0,
+        "higher": 2,
+        "margin": 7.238,
+        "extreme": 14,
+        "permutations": 262144,
+        "p": 5.3E-05,
+        "pHolm": 0.001015,
+        "verdict": "hurt",
+        "cannotShow": false
+      },
+      {
+        "comparison": "min vs stock",
+        "block": "main",
+        "reference": "stock",
+        "state": "min",
+        "step": "game",
+        "metric": "low1PctMs",
+        "change": [
+          "CPMINCORES",
+          "CPMINCORES1"
+        ],
+        "mixed": false,
+        "boots": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17
+        ],
+        "differences": [
+          0.039,
+          0.032,
+          0.017,
+          0.008,
+          0.024,
+          0.017,
+          -0.001,
+          0.02,
+          0.012,
+          0.036,
+          0.026,
+          0.036,
+          0.007,
+          0.027,
+          0.009,
+          0.015,
+          -0.015,
+          0.03
+        ],
+        "referenceValues": [
+          3.929,
+          3.918,
+          3.936,
+          3.958,
+          3.948,
+          3.966,
+          3.954,
+          3.93,
+          3.948,
+          3.95,
+          3.952,
+          3.928,
+          3.935,
+          3.953,
+          3.941,
+          3.927,
+          3.968,
+          3.946
+        ],
+        "stateValues": [
+          3.968,
+          3.95,
+          3.953,
+          3.966,
+          3.972,
+          3.983,
+          3.953,
+          3.95,
+          3.96,
+          3.986,
+          3.978,
+          3.964,
+          3.942,
+          3.98,
+          3.95,
+          3.942,
+          3.953,
+          3.976
+        ],
+        "referenceMedian": 3.947,
+        "stateMedian": 3.962,
+        "shift": 0.0195,
+        "shiftPctOfReference": 0.494,
+        "ciLow": 0.013,
+        "ciHigh": 0.0255,
+        "ciConfidence": 0.9013,
+        "lower": 2,
+        "level": 0,
+        "higher": 16,
+        "margin": 0.1303,
+        "extreme": 40,
+        "permutations": 262144,
+        "p": 0.000153,
+        "pHolm": 0.002594,
+        "verdict": "hurt",
+        "cannotShow": false
+      },
+      {
+        "comparison": "epp vs stock",
+        "block": "main",
+        "reference": "stock",
+        "state": "epp",
+        "step": "game",
+        "metric": "avgFps",
+        "change": [
+          "PERFEPP",
+          "PERFEPP1"
+        ],
+        "mixed": false,
+        "boots": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17
+        ],
+        "differences": [
+          -3.2,
+          -4.2,
+          0.9,
+          -16.0,
+          0.5,
+          2.4,
+          -5.1,
+          -0.2,
+          1.6,
+          1.2,
+          -0.1,
+          0.6,
+          3.6,
+          -1.5,
+          3.8,
+          -0.5,
+          -0.3,
+          -0.4
+        ],
+        "referenceValues": [
+          725.8,
+          725.6,
+          724.3,
+          726.4,
+          724.2,
+          721.2,
+          723.3,
+          723.4,
+          720.1,
+          723.9,
+          723.7,
+          722.0,
+          722.0,
+          724.8,
+          720.9,
+          723.0,
+          724.4,
+          723.9
+        ],
+        "stateValues": [
+          722.6,
+          721.4,
+          725.2,
+          710.4,
+          724.7,
+          723.6,
+          718.2,
+          723.2,
+          721.7,
+          725.1,
+          723.6,
+          722.6,
+          725.6,
+          723.3,
+          724.7,
+          722.5,
+          724.1,
+          723.5
+        ],
+        "referenceMedian": 723.8,
+        "stateMedian": 723.4,
+        "shift": -0.2,
+        "shiftPctOfReference": -0.0276,
+        "ciLow": -1.7,
+        "ciHigh": 0.85,
+        "ciConfidence": 0.9013,
+        "lower": 10,
+        "level": 0,
+        "higher": 8,
+        "margin": 7.238,
+        "extreme": 228986,
+        "permutations": 262144,
+        "p": 0.873512,
+        "pHolm": 1.0,
+        "verdict": "no difference",
+        "cannotShow": false
+      },
+      {
+        "comparison": "epp vs stock",
+        "block": "main",
+        "reference": "stock",
+        "state": "epp",
+        "step": "game",
+        "metric": "low1PctMs",
+        "change": [
+          "PERFEPP",
+          "PERFEPP1"
+        ],
+        "mixed": false,
+        "boots": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17
+        ],
+        "differences": [
+          0.021,
+          0.028,
+          -0.005,
+          0.01,
+          0.006,
+          -0.01,
+          0.011,
+          0.024,
+          -0.001,
+          0.013,
+          0.01,
+          0.002,
+          -0.013,
+          -0.008,
+          -0.025,
+          0.018,
+          -0.037,
+          -0.003
+        ],
+        "referenceValues": [
+          3.929,
+          3.918,
+          3.936,
+          3.958,
+          3.948,
+          3.966,
+          3.954,
+          3.93,
+          3.948,
+          3.95,
+          3.952,
+          3.928,
+          3.935,
+          3.953,
+          3.941,
+          3.927,
+          3.968,
+          3.946
+        ],
+        "stateValues": [
+          3.95,
+          3.946,
+          3.931,
+          3.968,
+          3.954,
+          3.956,
+          3.965,
+          3.954,
+          3.947,
+          3.963,
+          3.962,
+          3.93,
+          3.922,
+          3.945,
+          3.916,
+          3.945,
+          3.931,
+          3.943
+        ],
+        "referenceMedian": 3.947,
+        "stateMedian": 3.9465,
+        "shift": 0.0035,
+        "shiftPctOfReference": 0.0887,
+        "ciLow": -0.0045,
+        "ciHigh": 0.01,
+        "ciConfidence": 0.9013,
+        "lower": 8,
+        "level": 0,
+        "higher": 10,
+        "margin": 0.1303,
+        "extreme": 117612,
+        "permutations": 262144,
+        "p": 0.448654,
+        "pHolm": 1.0,
+        "verdict": "no difference",
+        "cannotShow": false
+      },
+      {
+        "comparison": "min-epp vs stock",
+        "block": "main",
+        "reference": "stock",
+        "state": "min-epp",
+        "step": "game",
+        "metric": "avgFps",
+        "change": [
+          "CPMINCORES",
+          "CPMINCORES1",
+          "PERFEPP",
+          "PERFEPP1"
+        ],
+        "mixed": true,
+        "boots": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17
+        ],
+        "differences": [
+          -7.9,
+          -4.2,
+          -6.8,
+          -5.4,
+          -7.9,
+          -5.1,
+          -2.1,
+          -1.3,
+          -0.4,
+          -4.4,
+          -5.2,
+          -2.6,
+          1.4,
+          -7.8,
+          -1.8,
+          -3.5,
+          0.3,
+          -2.8
+        ],
+        "referenceValues": [
+          725.8,
+          725.6,
+          724.3,
+          726.4,
+          724.2,
+          721.2,
+          723.3,
+          723.4,
+          720.1,
+          723.9,
+          723.7,
+          722.0,
+          722.0,
+          724.8,
+          720.9,
+          723.0,
+          724.4,
+          723.9
+        ],
+        "stateValues": [
+          717.9,
+          721.4,
+          717.5,
+          721.0,
+          716.3,
+          716.1,
+          721.2,
+          722.1,
+          719.7,
+          719.5,
+          718.5,
+          719.4,
+          723.4,
+          717.0,
+          719.1,
+          719.5,
+          724.7,
+          721.1
+        ],
+        "referenceMedian": 723.8,
+        "stateMedian": 719.5,
+        "shift": -3.75,
+        "shiftPctOfReference": -0.5181,
+        "ciLow": -5.0,
+        "ciHigh": -2.45,
+        "ciConfidence": 0.9013,
+        "lower": 16,
+        "level": 0,
+        "higher": 2,
+        "margin": 7.238,
+        "extreme": 20,
+        "permutations": 262144,
+        "p": 7.6E-05,
+        "pHolm": 0.001373,
+        "verdict": "hurt",
+        "cannotShow": false
+      },
+      {
+        "comparison": "min-epp vs stock",
+        "block": "main",
+        "reference": "stock",
+        "state": "min-epp",
+        "step": "game",
+        "metric": "low1PctMs",
+        "change": [
+          "CPMINCORES",
+          "CPMINCORES1",
+          "PERFEPP",
+          "PERFEPP1"
+        ],
+        "mixed": true,
+        "boots": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17
+        ],
+        "differences": [
+          0.06,
+          0.035,
+          0.023,
+          0.001,
+          0.043,
+          0.018,
+          -0.004,
+          0.014,
+          0.005,
+          0.017,
+          0.015,
+          0.023,
+          -0.005,
+          0.067,
+          0.021,
+          0.044,
+          -0.022,
+          0.007
+        ],
+        "referenceValues": [
+          3.929,
+          3.918,
+          3.936,
+          3.958,
+          3.948,
+          3.966,
+          3.954,
+          3.93,
+          3.948,
+          3.95,
+          3.952,
+          3.928,
+          3.935,
+          3.953,
+          3.941,
+          3.927,
+          3.968,
+          3.946
+        ],
+        "stateValues": [
+          3.989,
+          3.953,
+          3.959,
+          3.959,
+          3.991,
+          3.984,
+          3.95,
+          3.944,
+          3.953,
+          3.967,
+          3.967,
+          3.951,
+          3.93,
+          4.02,
+          3.962,
+          3.971,
+          3.946,
+          3.953
+        ],
+        "referenceMedian": 3.947,
+        "stateMedian": 3.959,
+        "shift": 0.019,
+        "shiftPctOfReference": 0.4814,
+        "ciLow": 0.0095,
+        "ciHigh": 0.0295,
+        "ciConfidence": 0.9013,
+        "lower": 3,
+        "level": 0,
+        "higher": 15,
+        "margin": 0.1303,
+        "extreme": 350,
+        "permutations": 262144,
+        "p": 0.001335,
+        "pHolm": 0.021362,
+        "verdict": "hurt",
+        "cannotShow": false
+      },
+      {
+        "comparison": "gm-off-stock vs stock",
+        "block": "main",
+        "reference": "stock",
+        "state": "gm-off-stock",
+        "step": "game",
+        "metric": "avgFps",
+        "change": [
+          "gameMode"
+        ],
+        "mixed": false,
+        "boots": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17
+        ],
+        "differences": [
+          -4.5,
+          -2.0,
+          -4.4,
+          -2.5,
+          -0.8,
+          1.2,
+          0.5,
+          0.5,
+          3.6,
+          -0.2,
+          -1.5,
+          1.7,
+          0.1,
+          -2.9,
+          0.4,
+          -0.5,
+          -4.0,
+          -1.6
+        ],
+        "referenceValues": [
+          725.8,
+          725.6,
+          724.3,
+          726.4,
+          724.2,
+          721.2,
+          723.3,
+          723.4,
+          720.1,
+          723.9,
+          723.7,
+          722.0,
+          722.0,
+          724.8,
+          720.9,
+          723.0,
+          724.4,
+          723.9
+        ],
+        "stateValues": [
+          721.3,
+          723.6,
+          719.9,
+          723.9,
+          723.4,
+          722.4,
+          723.8,
+          723.9,
+          723.7,
+          723.7,
+          722.2,
+          723.7,
+          722.1,
+          721.9,
+          721.3,
+          722.5,
+          720.4,
+          722.3
+        ],
+        "referenceMedian": 723.8,
+        "stateMedian": 722.45,
+        "shift": -0.9,
+        "shiftPctOfReference": -0.1243,
+        "ciLow": -1.95,
+        "ciHigh": 0.0,
+        "ciConfidence": 0.9013,
+        "lower": 11,
+        "level": 0,
+        "higher": 7,
+        "margin": 7.238,
+        "extreme": 28368,
+        "permutations": 262144,
+        "p": 0.108215,
+        "pHolm": 1.0,
+        "verdict": "no difference",
+        "cannotShow": false
+      },
+      {
+        "comparison": "gm-off-stock vs stock",
+        "block": "main",
+        "reference": "stock",
+        "state": "gm-off-stock",
+        "step": "game",
+        "metric": "low1PctMs",
+        "change": [
+          "gameMode"
+        ],
+        "mixed": false,
+        "boots": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17
+        ],
+        "differences": [
+          0.038,
+          0.012,
+          0.021,
+          0.004,
+          -0.004,
+          -0.013,
+          -0.029,
+          -0.016,
+          -0.025,
+          0.037,
+          0.001,
+          0.0,
+          0.001,
+          0.047,
+          0.003,
+          0.016,
+          -0.013,
+          0.014
+        ],
+        "referenceValues": [
+          3.929,
+          3.918,
+          3.936,
+          3.958,
+          3.948,
+          3.966,
+          3.954,
+          3.93,
+          3.948,
+          3.95,
+          3.952,
+          3.928,
+          3.935,
+          3.953,
+          3.941,
+          3.927,
+          3.968,
+          3.946
+        ],
+        "stateValues": [
+          3.967,
+          3.93,
+          3.957,
+          3.962,
+          3.944,
+          3.953,
+          3.925,
+          3.914,
+          3.923,
+          3.987,
+          3.953,
+          3.928,
+          3.936,
+          4.0,
+          3.944,
+          3.943,
+          3.955,
+          3.96
+        ],
+        "referenceMedian": 3.947,
+        "stateMedian": 3.9485,
+        "shift": 0.004,
+        "shiftPctOfReference": 0.1013,
+        "ciLow": -0.005,
+        "ciHigh": 0.013,
+        "ciConfidence": 0.9013,
+        "lower": 6,
+        "level": 1,
+        "higher": 11,
+        "margin": 0.1303,
+        "extreme": 48692,
+        "permutations": 131072,
+        "p": 0.37149,
+        "pHolm": 1.0,
+        "verdict": "no difference",
+        "cannotShow": false
+      },
+      {
+        "comparison": "gm-off-epp vs gm-off-stock",
+        "block": "main",
+        "reference": "gm-off-stock",
+        "state": "gm-off-epp",
+        "step": "game",
+        "metric": "avgFps",
+        "change": [
+          "PERFEPP",
+          "PERFEPP1"
+        ],
+        "mixed": false,
+        "boots": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17
+        ],
+        "differences": [
+          -13.0,
+          -0.4,
+          1.2,
+          -8.8,
+          -1.1,
+          -1.7,
+          -0.3,
+          -0.8,
+          0.2,
+          0.1,
+          3.2,
+          1.8,
+          3.6,
+          0.7,
+          6.9,
+          -0.4,
+          3.3,
+          0.6
+        ],
+        "referenceValues": [
+          721.3,
+          723.6,
+          719.9,
+          723.9,
+          723.4,
+          722.4,
+          723.8,
+          723.9,
+          723.7,
+          723.7,
+          722.2,
+          723.7,
+          722.1,
+          721.9,
+          721.3,
+          722.5,
+          720.4,
+          722.3
+        ],
+        "stateValues": [
+          708.3,
+          723.2,
+          721.1,
+          715.1,
+          722.3,
+          720.7,
+          723.5,
+          723.1,
+          723.9,
+          723.8,
+          725.4,
+          725.5,
+          725.7,
+          722.6,
+          728.2,
+          722.1,
+          723.7,
+          722.9
+        ],
+        "referenceMedian": 722.45,
+        "stateMedian": 723.15,
+        "shift": 0.2,
+        "shiftPctOfReference": 0.0277,
+        "ciLow": -0.75,
+        "ciHigh": 1.45,
+        "ciConfidence": 0.9013,
+        "lower": 8,
+        "level": 0,
+        "higher": 10,
+        "margin": 7.2245,
+        "extreme": 173722,
+        "permutations": 262144,
+        "p": 0.662697,
+        "pHolm": 1.0,
+        "verdict": "no difference",
+        "cannotShow": false
+      },
+      {
+        "comparison": "gm-off-epp vs gm-off-stock",
+        "block": "main",
+        "reference": "gm-off-stock",
+        "state": "gm-off-epp",
+        "step": "game",
+        "metric": "low1PctMs",
+        "change": [
+          "PERFEPP",
+          "PERFEPP1"
+        ],
+        "mixed": false,
+        "boots": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17
+        ],
+        "differences": [
+          0.005,
+          -0.013,
+          -0.016,
+          0.006,
+          0.008,
+          0.006,
+          -0.003,
+          0.062,
+          0.01,
+          -0.022,
+          -0.006,
+          -0.02,
+          -0.028,
+          -0.026,
+          -0.03,
+          -0.001,
+          -0.023,
+          -0.013
+        ],
+        "referenceValues": [
+          3.967,
+          3.93,
+          3.957,
+          3.962,
+          3.944,
+          3.953,
+          3.925,
+          3.914,
+          3.923,
+          3.987,
+          3.953,
+          3.928,
+          3.936,
+          4.0,
+          3.944,
+          3.943,
+          3.955,
+          3.96
+        ],
+        "stateValues": [
+          3.972,
+          3.917,
+          3.941,
+          3.968,
+          3.952,
+          3.959,
+          3.922,
+          3.976,
+          3.933,
+          3.965,
+          3.947,
+          3.908,
+          3.908,
+          3.974,
+          3.914,
+          3.942,
+          3.932,
+          3.947
+        ],
+        "referenceMedian": 3.9485,
+        "stateMedian": 3.9445,
+        "shift": -0.0085,
+        "shiftPctOfReference": -0.2153,
+        "ciLow": -0.0145,
+        "ciHigh": -0.0005,
+        "ciConfidence": 0.9013,
+        "lower": 12,
+        "level": 0,
+        "higher": 6,
+        "margin": 0.1303,
+        "extreme": 22970,
+        "permutations": 262144,
+        "p": 0.087624,
+        "pHolm": 1.0,
+        "verdict": "no difference",
+        "cannotShow": false
+      },
+      {
+        "comparison": "(epp - stock) - (gm-off-epp - gm-off-stock)",
+        "block": "main",
+        "reference": "stock",
+        "state": "epp",
+        "step": "game",
+        "metric": "avgFps",
+        "change": [
+          "PERFEPP",
+          "PERFEPP1",
+          "gameMode"
+        ],
+        "mixed": false,
+        "boots": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17
+        ],
+        "differences": [
+          9.8,
+          -3.8,
+          -0.3,
+          -7.2,
+          1.6,
+          4.1,
+          -4.8,
+          0.6,
+          1.4,
+          1.1,
+          -3.3,
+          -1.2,
+          0.0,
+          -2.2,
+          -3.1,
+          -0.1,
+          -3.6,
+          -1.0
+        ],
+        "referenceValues": [
+          725.8,
+          725.6,
+          724.3,
+          726.4,
+          724.2,
+          721.2,
+          723.3,
+          723.4,
+          720.1,
+          723.9,
+          723.7,
+          722.0,
+          722.0,
+          724.8,
+          720.9,
+          723.0,
+          724.4,
+          723.9
+        ],
+        "stateValues": [
+          722.6,
+          721.4,
+          725.2,
+          710.4,
+          724.7,
+          723.6,
+          718.2,
+          723.2,
+          721.7,
+          725.1,
+          723.6,
+          722.6,
+          725.6,
+          723.3,
+          724.7,
+          722.5,
+          724.1,
+          723.5
+        ],
+        "minusReference": "gm-off-stock",
+        "minusState": "gm-off-epp",
+        "minusReferenceValues": [
+          721.3,
+          723.6,
+          719.9,
+          723.9,
+          723.4,
+          722.4,
+          723.8,
+          723.9,
+          723.7,
+          723.7,
+          722.2,
+          723.7,
+          722.1,
+          721.9,
+          721.3,
+          722.5,
+          720.4,
+          722.3
+        ],
+        "minusStateValues": [
+          708.3,
+          723.2,
+          721.1,
+          715.1,
+          722.3,
+          720.7,
+          723.5,
+          723.1,
+          723.9,
+          723.8,
+          725.4,
+          725.5,
+          725.7,
+          722.6,
+          728.2,
+          722.1,
+          723.7,
+          722.9
+        ],
+        "referenceMedian": 723.8,
+        "stateMedian": 723.4,
+        "shift": -1.0,
+        "shiftPctOfReference": -0.1382,
+        "ciLow": -2.15,
+        "ciHigh": 0.5,
+        "ciConfidence": 0.9013,
+        "lower": 11,
+        "level": 1,
+        "higher": 6,
+        "margin": 7.238,
+        "extreme": 40114,
+        "permutations": 131072,
+        "p": 0.306046,
+        "pHolm": 1.0,
+        "verdict": "no difference",
+        "cannotShow": false
+      },
+      {
+        "comparison": "(epp - stock) - (gm-off-epp - gm-off-stock)",
+        "block": "main",
+        "reference": "stock",
+        "state": "epp",
+        "step": "game",
+        "metric": "low1PctMs",
+        "change": [
+          "PERFEPP",
+          "PERFEPP1",
+          "gameMode"
+        ],
+        "mixed": false,
+        "boots": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17
+        ],
+        "differences": [
+          0.016,
+          0.041,
+          0.011,
+          0.004,
+          -0.002,
+          -0.016,
+          0.014,
+          -0.038,
+          -0.011,
+          0.035,
+          0.016,
+          0.022,
+          0.015,
+          0.018,
+          0.005,
+          0.019,
+          -0.014,
+          0.01
+        ],
+        "referenceValues": [
+          3.929,
+          3.918,
+          3.936,
+          3.958,
+          3.948,
+          3.966,
+          3.954,
+          3.93,
+          3.948,
+          3.95,
+          3.952,
+          3.928,
+          3.935,
+          3.953,
+          3.941,
+          3.927,
+          3.968,
+          3.946
+        ],
+        "stateValues": [
+          3.95,
+          3.946,
+          3.931,
+          3.968,
+          3.954,
+          3.956,
+          3.965,
+          3.954,
+          3.947,
+          3.963,
+          3.962,
+          3.93,
+          3.922,
+          3.945,
+          3.916,
+          3.945,
+          3.931,
+          3.943
+        ],
+        "minusReference": "gm-off-stock",
+        "minusState": "gm-off-epp",
+        "minusReferenceValues": [
+          3.967,
+          3.93,
+          3.957,
+          3.962,
+          3.944,
+          3.953,
+          3.925,
+          3.914,
+          3.923,
+          3.987,
+          3.953,
+          3.928,
+          3.936,
+          4.0,
+          3.944,
+          3.943,
+          3.955,
+          3.96
+        ],
+        "minusStateValues": [
+          3.972,
+          3.917,
+          3.941,
+          3.968,
+          3.952,
+          3.959,
+          3.922,
+          3.976,
+          3.933,
+          3.965,
+          3.947,
+          3.908,
+          3.908,
+          3.974,
+          3.914,
+          3.942,
+          3.932,
+          3.947
+        ],
+        "referenceMedian": 3.947,
+        "stateMedian": 3.9465,
+        "shift": 0.01,
+        "shiftPctOfReference": 0.2534,
+        "ciLow": 0.001,
+        "ciHigh": 0.016,
+        "ciConfidence": 0.9013,
+        "lower": 5,
+        "level": 0,
+        "higher": 13,
+        "margin": 0.1303,
+        "extreme": 15308,
+        "permutations": 262144,
+        "p": 0.058395,
+        "pHolm": 0.75914,
+        "verdict": "no difference",
+        "cannotShow": false
+      },
+      {
+        "comparison": "cap-min vs cap-stock",
+        "block": "main",
+        "reference": "cap-stock",
+        "state": "cap-min",
+        "step": "game",
+        "metric": "low01PctMs",
+        "change": [
+          "CPMINCORES",
+          "CPMINCORES1"
+        ],
+        "mixed": false,
+        "boots": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17
+        ],
+        "differences": [
+          -0.096,
+          0.143,
+          0.033,
+          -0.11,
+          0.087,
+          0.078,
+          0.178,
+          0.026,
+          0.067,
+          -0.005,
+          -0.012,
+          -0.091,
+          0.014,
+          -0.018,
+          0.058,
+          0.121,
+          -0.102,
+          0.132
+        ],
+        "referenceValues": [
+          10.302,
+          10.207,
+          10.2,
+          10.436,
+          10.119,
+          10.235,
+          10.118,
+          10.2,
+          10.144,
+          10.297,
+          10.202,
+          10.216,
+          10.263,
+          10.317,
+          10.174,
+          10.201,
+          10.265,
+          10.226
+        ],
+        "stateValues": [
+          10.206,
+          10.35,
+          10.233,
+          10.326,
+          10.206,
+          10.313,
+          10.296,
+          10.226,
+          10.211,
+          10.292,
+          10.19,
+          10.125,
+          10.277,
+          10.299,
+          10.232,
+          10.322,
+          10.163,
+          10.358
+        ],
+        "referenceMedian": 10.2115,
+        "stateMedian": 10.255,
+        "shift": 0.0275,
+        "shiftPctOfReference": 0.2693,
+        "ciLow": -0.0115,
+        "ciHigh": 0.068,
+        "ciConfidence": 0.9013,
+        "lower": 7,
+        "level": 0,
+        "higher": 11,
+        "margin": 0.337,
+        "extreme": 59966,
+        "permutations": 262144,
+        "p": 0.228752,
+        "pHolm": 1.0,
+        "verdict": "no difference",
+        "cannotShow": false
+      },
+      {
+        "comparison": "cap-min vs cap-stock",
+        "block": "main",
+        "reference": "cap-stock",
+        "state": "cap-min",
+        "step": "game",
+        "metric": "low1PctMs",
+        "change": [
+          "CPMINCORES",
+          "CPMINCORES1"
+        ],
+        "mixed": false,
+        "boots": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17
+        ],
+        "differences": [
+          -0.021,
+          0.043,
+          -0.011,
+          -0.073,
+          0.013,
+          -0.046,
+          -0.014,
+          -0.033,
+          0.002,
+          -0.05,
+          -0.027,
+          -0.054,
+          -0.018,
+          0.018,
+          -0.039,
+          -0.045,
+          -0.028,
+          -0.029
+        ],
+        "referenceValues": [
+          9.762,
+          9.73,
+          9.731,
+          9.8,
+          9.742,
+          9.786,
+          9.722,
+          9.732,
+          9.724,
+          9.825,
+          9.792,
+          9.746,
+          9.744,
+          9.776,
+          9.737,
+          9.746,
+          9.738,
+          9.757
+        ],
+        "stateValues": [
+          9.741,
+          9.773,
+          9.72,
+          9.727,
+          9.755,
+          9.74,
+          9.708,
+          9.699,
+          9.726,
+          9.775,
+          9.765,
+          9.692,
+          9.726,
+          9.794,
+          9.698,
+          9.701,
+          9.71,
+          9.728
+        ],
+        "referenceMedian": 9.745,
+        "stateMedian": 9.7265,
+        "shift": -0.025,
+        "shiftPctOfReference": -0.2565,
+        "ciLow": -0.036,
+        "ciHigh": -0.013,
+        "ciConfidence": 0.9013,
+        "lower": 14,
+        "level": 0,
+        "higher": 4,
+        "margin": 0.3216,
+        "extreme": 1090,
+        "permutations": 262144,
+        "p": 0.004158,
+        "pHolm": 0.058212,
+        "verdict": "no difference",
+        "cannotShow": false
+      },
+      {
+        "comparison": "cap-min-epp vs cap-min",
+        "block": "main",
+        "reference": "cap-min",
+        "state": "cap-min-epp",
+        "step": "game",
+        "metric": "low01PctMs",
+        "change": [
+          "PERFEPP",
+          "PERFEPP1"
+        ],
+        "mixed": false,
+        "boots": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17
+        ],
+        "differences": [
+          0.035,
+          -0.122,
+          0.055,
+          -0.129,
+          0.047,
+          -0.166,
+          -0.185,
+          -0.068,
+          0.053,
+          -0.126,
+          0.164,
+          0.217,
+          0.0,
+          -0.004,
+          0.051,
+          -0.077,
+          0.029,
+          -0.138
+        ],
+        "referenceValues": [
+          10.206,
+          10.35,
+          10.233,
+          10.326,
+          10.206,
+          10.313,
+          10.296,
+          10.226,
+          10.211,
+          10.292,
+          10.19,
+          10.125,
+          10.277,
+          10.299,
+          10.232,
+          10.322,
+          10.163,
+          10.358
+        ],
+        "stateValues": [
+          10.241,
+          10.228,
+          10.288,
+          10.197,
+          10.253,
+          10.147,
+          10.111,
+          10.158,
+          10.264,
+          10.166,
+          10.354,
+          10.342,
+          10.277,
+          10.295,
+          10.283,
+          10.245,
+          10.192,
+          10.22
+        ],
+        "referenceMedian": 10.255,
+        "stateMedian": 10.243,
+        "shift": -0.0345,
+        "shiftPctOfReference": -0.3364,
+        "ciLow": -0.0665,
+        "ciHigh": 0.029,
+        "ciConfidence": 0.9013,
+        "lower": 9,
+        "level": 1,
+        "higher": 8,
+        "margin": 0.3384,
+        "extreme": 52922,
+        "permutations": 131072,
+        "p": 0.403763,
+        "pHolm": 1.0,
+        "verdict": "no difference",
+        "cannotShow": false
+      },
+      {
+        "comparison": "cap-min-epp vs cap-min",
+        "block": "main",
+        "reference": "cap-min",
+        "state": "cap-min-epp",
+        "step": "game",
+        "metric": "low1PctMs",
+        "change": [
+          "PERFEPP",
+          "PERFEPP1"
+        ],
+        "mixed": false,
+        "boots": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17
+        ],
+        "differences": [
+          -0.024,
+          -0.059,
+          0.023,
+          0.011,
+          -0.013,
+          -0.006,
+          0.016,
+          0.035,
+          -0.008,
+          -0.02,
+          -0.024,
+          0.043,
+          -0.001,
+          -0.036,
+          0.071,
+          0.011,
+          -0.009,
+          0.011
+        ],
+        "referenceValues": [
+          9.741,
+          9.773,
+          9.72,
+          9.727,
+          9.755,
+          9.74,
+          9.708,
+          9.699,
+          9.726,
+          9.775,
+          9.765,
+          9.692,
+          9.726,
+          9.794,
+          9.698,
+          9.701,
+          9.71,
+          9.728
+        ],
+        "stateValues": [
+          9.717,
+          9.714,
+          9.743,
+          9.738,
+          9.742,
+          9.734,
+          9.724,
+          9.734,
+          9.718,
+          9.755,
+          9.741,
+          9.735,
+          9.725,
+          9.758,
+          9.769,
+          9.712,
+          9.701,
+          9.739
+        ],
+        "referenceMedian": 9.7265,
+        "stateMedian": 9.7345,
+        "shift": 0.001,
+        "shiftPctOfReference": 0.0103,
+        "ciLow": -0.0125,
+        "ciHigh": 0.013,
+        "ciConfidence": 0.9013,
+        "lower": 10,
+        "level": 0,
+        "higher": 8,
+        "margin": 0.321,
+        "extreme": 259760,
+        "permutations": 262144,
+        "p": 0.990906,
+        "pHolm": 1.0,
+        "verdict": "no difference",
+        "cannotShow": false
+      },
+      {
+        "comparison": "cap-min-epp vs cap-stock",
+        "block": "main",
+        "reference": "cap-stock",
+        "state": "cap-min-epp",
+        "step": "game",
+        "metric": "low01PctMs",
+        "change": [
+          "CPMINCORES",
+          "CPMINCORES1",
+          "PERFEPP",
+          "PERFEPP1"
+        ],
+        "mixed": true,
+        "boots": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17
+        ],
+        "differences": [
+          -0.061,
+          0.021,
+          0.088,
+          -0.239,
+          0.134,
+          -0.088,
+          -0.007,
+          -0.042,
+          0.12,
+          -0.131,
+          0.152,
+          0.126,
+          0.014,
+          -0.022,
+          0.109,
+          0.044,
+          -0.073,
+          -0.006
+        ],
+        "referenceValues": [
+          10.302,
+          10.207,
+          10.2,
+          10.436,
+          10.119,
+          10.235,
+          10.118,
+          10.2,
+          10.144,
+          10.297,
+          10.202,
+          10.216,
+          10.263,
+          10.317,
+          10.174,
+          10.201,
+          10.265,
+          10.226
+        ],
+        "stateValues": [
+          10.241,
+          10.228,
+          10.288,
+          10.197,
+          10.253,
+          10.147,
+          10.111,
+          10.158,
+          10.264,
+          10.166,
+          10.354,
+          10.342,
+          10.277,
+          10.295,
+          10.283,
+          10.245,
+          10.192,
+          10.22
+        ],
+        "referenceMedian": 10.2115,
+        "stateMedian": 10.243,
+        "shift": 0.0135,
+        "shiftPctOfReference": 0.1322,
+        "ciLow": -0.034,
+        "ciHigh": 0.055,
+        "ciConfidence": 0.9013,
+        "lower": 9,
+        "level": 0,
+        "higher": 9,
+        "margin": 0.337,
+        "extreme": 169774,
+        "permutations": 262144,
+        "p": 0.647636,
+        "pHolm": 1.0,
+        "verdict": "no difference",
+        "cannotShow": false
+      },
+      {
+        "comparison": "cap-min-epp vs cap-stock",
+        "block": "main",
+        "reference": "cap-stock",
+        "state": "cap-min-epp",
+        "step": "game",
+        "metric": "low1PctMs",
+        "change": [
+          "CPMINCORES",
+          "CPMINCORES1",
+          "PERFEPP",
+          "PERFEPP1"
+        ],
+        "mixed": true,
+        "boots": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17
+        ],
+        "differences": [
+          -0.045,
+          -0.016,
+          0.012,
+          -0.062,
+          0.0,
+          -0.052,
+          0.002,
+          0.002,
+          -0.006,
+          -0.07,
+          -0.051,
+          -0.011,
+          -0.019,
+          -0.018,
+          0.032,
+          -0.034,
+          -0.037,
+          -0.018
+        ],
+        "referenceValues": [
+          9.762,
+          9.73,
+          9.731,
+          9.8,
+          9.742,
+          9.786,
+          9.722,
+          9.732,
+          9.724,
+          9.825,
+          9.792,
+          9.746,
+          9.744,
+          9.776,
+          9.737,
+          9.746,
+          9.738,
+          9.757
+        ],
+        "stateValues": [
+          9.717,
+          9.714,
+          9.743,
+          9.738,
+          9.742,
+          9.734,
+          9.724,
+          9.734,
+          9.718,
+          9.755,
+          9.741,
+          9.735,
+          9.725,
+          9.758,
+          9.769,
+          9.712,
+          9.701,
+          9.739
+        ],
+        "referenceMedian": 9.745,
+        "stateMedian": 9.7345,
+        "shift": -0.0215,
+        "shiftPctOfReference": -0.2206,
+        "ciLow": -0.034,
+        "ciHigh": -0.009,
+        "ciConfidence": 0.9013,
+        "lower": 13,
+        "level": 1,
+        "higher": 4,
+        "margin": 0.3216,
+        "extreme": 486,
+        "permutations": 131072,
+        "p": 0.003708,
+        "pHolm": 0.055618,
+        "verdict": "no difference",
+        "cannotShow": false
+      }
+    ],
+    "described": [],
+    "excluded": [
+      {
+        "boot": 0,
+        "stateIndex": 0,
+        "state": "stock",
+        "step": "burst",
+        "reason": "the power profile changed 4 time(s) inside the burst window (ppm captureChanges)",
+        "leftOutOf": [
+          "every row and state table"
+        ]
+      }
+    ],
+    "failedAttempts": [
+      {
+        "boot": 4,
+        "startedAt": "2026-11-25T18:32:02",
+        "endedAt": "2026-11-25T18:46:53",
+        "outcome": "failure",
+        "failingStep": "state 3 game",
+        "failedDir": "failed\\boot04-20261125T184653",
+        "reason": "no public reason"
+      }
+    ],
+    "profileChanges": [
+      {
+        "boot": 0,
+        "stateIndex": 0,
+        "state": "stock",
+        "step": "burst",
+        "changes": [
+          {
+            "offsetSeconds": 4.353,
+            "from": 0,
+            "to": 3
+          },
+          {
+            "offsetSeconds": 4.356,
+            "from": 3,
+            "to": 0
+          },
+          {
+            "offsetSeconds": 4.883,
+            "from": 0,
+            "to": 3
+          },
+          {
+            "offsetSeconds": 4.885,
+            "from": 3,
+            "to": 0
+          }
+        ]
+      },
+      {
+        "boot": 0,
+        "stateIndex": 1,
+        "state": "stock",
+        "step": "game",
+        "changes": [
+          {
+            "offsetSeconds": -41.157,
+            "from": 0,
+            "to": 12
+          },
+          {
+            "offsetSeconds": -41.123,
+            "from": 12,
+            "to": 3
+          },
+          {
+            "offsetSeconds": -39.119,
+            "from": 3,
+            "to": 12
+          }
+        ]
+      },
+      {
+        "boot": 0,
+        "stateIndex": 3,
+        "state": "min",
+        "step": "game",
+        "changes": [
+          {
+            "offsetSeconds": -43.895,
+            "from": 0,
+            "to": 12
+          },
+          {
+            "offsetSeconds": -43.88,
+            "from": 12,
+            "to": 3
+          },
+          {
+            "offsetSeconds": -41.865,
+            "from": 3,
+            "to": 12
+          }
+        ]
+      },
+      {
+        "boot": 0,
+        "stateIndex": 6,
+        "state": "epp",
+        "step": "game",
+        "changes": [
+          {
+            "offsetSeconds": -44.374,
+            "from": 0,
+            "to": 12
+          },
+          {
+            "offsetSeconds": -44.361,
+            "from": 12,
+            "to": 3
+          },
+          {
+            "offsetSeconds": -42.359,
+            "from": 3,
+            "to": 12
+          }
+        ]
+      },
+      {
+        "boot": 0,
+        "stateIndex": 9,
+        "state": "min-epp",
+        "step": "game",
+        "changes": [
+          {
+            "offsetSeconds": -43.892,
+            "from": 0,
+            "to": 12
+          },
+          {
+            "offsetSeconds": -43.877,
+            "from": 12,
+            "to": 3
+          },
+          {
+            "offsetSeconds": -41.871,
+            "from": 3,
+            "to": 12
+          }
+        ]
+      },
+      {
+        "boot": 0,
+        "stateIndex": 11,
+        "state": "cap-stock",
+        "step": "game",
+        "changes": [
+          {
+            "offsetSeconds": -27.587,
+            "from": 0,
+            "to": 12
+          },
+          {
+            "offsetSeconds": -27.496,
+            "from": 12,
+            "to": 3
+          },
+          {
+            "offsetSeconds": -25.486,
+            "from": 3,
+            "to": 12
+          }
+        ]
+      },
+      {
+        "boot": 1,
+        "stateIndex": 1,
+        "state": "min",
+        "step": "game",
+        "changes": [
+          {
+            "offsetSeconds": -38.662,
+            "from": 0,
+            "to": 12
+          },
+          {
+            "offsetSeconds": -38.625,
+            "from": 12,
+            "to": 3
+          },
+          {
+            "offsetSeconds": -36.621,
+            "from": 3,
+            "to": 12
+          }
+        ]
+      },
+      {
+        "boot": 1,
+        "stateIndex": 3,
+        "state": "epp",
+        "step": "game",
+        "changes": [
+          {
+            "offsetSeconds": -43.793,
+            "from": 0,
+            "to": 12
+          },
+          {
+            "offsetSeconds": -43.78,
+            "from": 12,
+            "to": 3
+          },
+          {
+            "offsetSeconds": -41.779,
+            "from": 3,
+            "to": 12
+          }
+        ]
+      },
+      {
+        "boot": 1,
+        "stateIndex": 5,
+        "state": "stock",
+        "step": "game",
+        "changes": [
+          {
+            "offsetSeconds": -44.38,
+            "from": 0,
+            "to": 12
+          },
+          {
+            "offsetSeconds": -44.367,
+            "from": 12,
+            "to": 3
+          },
+          {
+            "offsetSeconds": -42.357,
+            "from": 3,
+            "to": 12
+          }
+        ]
+      },
+      {
+        "boot": 1,
+        "stateIndex": 7,
+        "state": "min-epp",
+        "step": "game",
+        "changes": [
+          {
+            "offsetSeconds": -44.073,
+            "from": 0,
+            "to": 12
+          },
+          {
+            "offsetSeconds": -44.058,
+            "from": 12,
+            "to": 3
+          },
+          {
+            "offsetSeconds": -42.051,
+            "from": 3,
+            "to": 12
+          }
+        ]
+      },
+      {
+        "boot": 1,
+        "stateIndex": 9,
+        "state": "cap-stock",
+        "step": "game",
+        "changes": [
+          {
+            "offsetSeconds": -45.984,
+            "from": 0,
+            "to": 12
+          },
+          {
+            "offsetSeconds": -45.971,
+            "from": 12,
+            "to": 3
+          },
+          {
+            "offsetSeconds": -43.964,
+            "from": 3,
+            "to": 12
+          }
+        ]
+      },
+      {
+        "boot": 1,
+        "stateIndex": 11,
+        "state": "cap-min",
+        "step": "game",
+        "changes": [
+          {
+            "offsetSeconds": -46.14,
+            "from": 0,
+            "to": 12
+          },
+          {
+            "offsetSeconds": -46.125,
+            "from": 12,
+            "to": 3
+          },
+          {
+            "offsetSeconds": -44.123,
+            "from": 3,
+            "to": 12
+          }
+        ]
+      },
+      {
+        "boot": 2,
+        "stateIndex": 1,
+        "state": "epp",
+        "step": "game",
+        "changes": [
+          {
+            "offsetSeconds": -41.686,
+            "from": 0,
+            "to": 12
+          },
+          {
+            "offsetSeconds": -41.652,
+            "from": 12,
+            "to": 3
+          },
+          {
+            "offsetSeconds": -39.638,
+            "from": 3,
+            "to": 12
+          }
+        ]
+      },
+      {
+        "boot": 2,
+        "stateIndex": 3,
+        "state": "min-epp",
+        "step": "game",
+        "changes": [
+          {
+            "offsetSeconds": -44.337,
+            "from": 0,
+            "to": 12
+          },
+          {
+            "offsetSeconds": -44.321,
+            "from": 12,
+            "to": 3
+          },
+          {
+            "offsetSeconds": -42.311,
+            "from": 3,
+            "to": 12
+          }
+        ]
+      },
+      {
+        "boot": 2,
+        "stateIndex": 5,
+        "state": "min",
+        "step": "game",
+        "changes": [
+          {
+            "offsetSeconds": -43.924,
+            "from": 0,
+            "to": 12
+          },
+          {
+            "offsetSeconds": -43.91,
+            "from": 12,
+            "to": 3
+          },
+          {
+            "offsetSeconds": -41.903,
+            "from": 3,
+            "to": 12
+          }
+        ]
+      },
+      {
+        "boot": 2,
+        "stateIndex": 8,
+        "state": "stock",
+        "step": "game",
+        "changes": [
+          {
+            "offsetSeconds": -25.821,
+            "from": 0,
+            "to": 12
+          },
+          {
+            "offsetSeconds": -25.754,
+            "from": 12,
+            "to": 3
+          },
+          {
+            "offsetSeconds": -23.746,
+            "from": 3,
+            "to": 12
+          }
+        ]
+      },
+      {
+        "boot": 2,
+        "stateIndex": 10,
+        "state": "gm-off-epp",
+        "step": "game",
+        "changes": [
+          {
+            "offsetSeconds": -25.554,
+            "from": 0,
+            "to": 3
+          },
+          {
+            "offsetSeconds": -23.541,
+            "from": 3,
+            "to": 0
+          }
+        ]
+      },
+      {
+        "boot": 2,
+        "stateIndex": 12,
+        "state": "gm-off-stock",
+        "step": "game",
+        "changes": [
+          {
+            "offsetSeconds": -25.934,
+            "from": 0,
+            "to": 3
+          },
+          {
+            "offsetSeconds": -23.922,
+            "from": 3,
+            "to": 0
+          }
+        ]
+      },
+      {
+        "boot": 3,
+        "stateIndex": 1,
+        "state": "min-epp",
+        "step": "game",
+        "changes": [
+          {
+            "offsetSeconds": -39.751,
+            "from": 0,
+            "to": 12
+          },
+          {
+            "offsetSeconds": -39.691,
+            "from": 12,
+            "to": 3
+          },
+          {
+            "offsetSeconds": -37.682,
+            "from": 3,
+            "to": 12
+          }
+        ]
+      },
+      {
+        "boot": 3,
+        "stateIndex": 4,
+        "state": "epp",
+        "step": "game",
+        "changes": [
+          {
+            "offsetSeconds": -25.984,
+            "from": 0,
+            "to": 12
+          },
+          {
+            "offsetSeconds": -25.874,
+            "from": 12,
+            "to": 3
+          },
+          {
+            "offsetSeconds": -23.874,
+            "from": 3,
+            "to": 12
+          }
+        ]
+      },
+      {
+        "boot": 3,
+        "stateIndex": 7,
+        "state": "min",
+        "step": "game",
+        "changes": [
+          {
+            "offsetSeconds": -25.67,
+            "from": 0,
+            "to": 12
+          },
+          {
+            "offsetSeconds": -25.576,
+            "from": 12,
+            "to": 3
+          },
+          {
+            "offsetSeconds": -23.569,
+            "from": 3,
+            "to": 12
+          }
+        ]
+      },
+      {
+        "boot": 3,
+        "stateIndex": 10,
+        "state": "stock",
+        "step": "game",
+        "changes": [
+          {
+            "offsetSeconds": -25.854,
+            "from": 0,
+            "to": 12
+          },
+          {
+            "offsetSeconds": -25.838,
+            "from": 12,
+            "to": 3
+          },
+          {
+            "offsetSeconds": -23.826,
+            "from": 3,
+            "to": 12
+          }
+        ]
+      },
+      {
+        "boot": 3,
+        "stateIndex": 12,
+        "state": "gm-off-epp",
+        "step": "game",
+        "changes": [
+          {
+            "offsetSeconds": -43.88,
+            "from": 0,
+            "to": 3
+          },
+          {
+            "offsetSeconds": -41.879,
+            "from": 3,
+            "to": 0
+          }
+        ]
+      },
+      {
+        "boot": 4,
+        "stateIndex": 0,
+        "state": "cap-stock",
+        "step": "game",
+        "changes": [
+          {
+            "offsetSeconds": -43.665,
+            "from": 0,
+            "to": 12
+          },
+          {
+            "offsetSeconds": -43.631,
+            "from": 12,
+            "to": 3
+          },
+          {
+            "offsetSeconds": -41.616,
+            "from": 3,
+            "to": 12
+          }
+        ]
+      },
+      {
+        "boot": 4,
+        "stateIndex": 3,
+        "state": "min-epp",
+        "step": "game",
+        "changes": [
+          {
+            "offsetSeconds": -25.979,
+            "from": 0,
+            "to": 12
+          },
+          {
+            "offsetSeconds": -25.859,
+            "from": 12,
+            "to": 3
+          },
+          {
+            "offsetSeconds": -23.859,
+            "from": 3,
+            "to": 12
+          }
+        ]
+      },
+      {
+        "boot": 4,
+        "stateIndex": 6,
+        "state": "epp",
+        "step": "game",
+        "changes": [
+          {
+            "offsetSeconds": -26.096,
+            "from": 0,
+            "to": 12
+          },
+          {
+            "offsetSeconds": -26.03,
+            "from": 12,
+            "to": 3
+          },
+          {
+            "offsetSeconds": -24.015,
+            "from": 3,
+            "to": 12
+          }
+        ]
+      },
+      {
+        "boot": 4,
+        "stateIndex": 9,
+        "state": "min",
+        "step": "game",
+        "changes": [
+          {
+            "offsetSeconds": -44.336,
+            "from": 0,
+            "to": 12
+          },
+          {
+            "offsetSeconds": -44.313,
+            "from": 12,
+            "to": 3
+          },
+          {
+            "offsetSeconds": -42.31,
+            "from": 3,
+            "to": 12
+          }
+        ]
+      },
+      {
+        "boot": 4,
+        "stateIndex": 12,
+        "state": "stock",
+        "step": "game",
+        "changes": [
+          {
+            "offsetSeconds": -43.868,
+            "from": 0,
+            "to": 12
+          },
+          {
+            "offsetSeconds": -43.853,
+            "from": 12,
+            "to": 3
+          },
+          {
+            "offsetSeconds": -41.84,
+            "from": 3,
+            "to": 12
+          }
+        ]
+      },
+      {
+        "boot": 5,
+        "stateIndex": 0,
+        "state": "cap-min",
+        "step": "game",
+        "changes": [
+          {
+            "offsetSeconds": -41.019,
+            "from": 0,
+            "to": 12
+          },
+          {
+            "offsetSeconds": -40.983,
+            "from": 12,
+            "to": 3
+          },
+          {
+            "offsetSeconds": -38.983,
+            "from": 3,
+            "to": 12
+          }
+        ]
+      },
+      {
+        "boot": 5,
+        "stateIndex": 2,
+        "state": "cap-stock",
+        "step": "game",
+        "changes": [
+          {
+            "offsetSeconds": -27.542,
+            "from": 0,
+            "to": 12
+          },
+          {
+            "offsetSeconds": -27.49,
+            "from": 12,
+            "to": 3
+          },
+          {
+            "offsetSeconds": -25.485,
+            "from": 3,
+            "to": 12
+          }
+        ]
+      },
+      {
+        "boot": 5,
+        "stateIndex": 5,
+        "state": "min-epp",
+        "step": "game",
+        "changes": [
+          {
+            "offsetSeconds": -44.043,
+            "from": 0,
+            "to": 12
+          },
+          {
+            "offsetSeconds": -44.017,
+            "from": 12,
+            "to": 3
+          },
+          {
+            "offsetSeconds": -42.013,
+            "from": 3,
+            "to": 12
+          }
+        ]
+      },
+      {
+        "boot": 5,
+        "stateIndex": 8,
+        "state": "epp",
+        "step": "game",
+        "changes": [
+          {
+            "offsetSeconds": -44.377,
+            "from": 0,
+            "to": 12
+          },
+          {
+            "offsetSeconds": -44.363,
+            "from": 12,
+            "to": 3
+          },
+          {
+            "offsetSeconds": -42.355,
+            "from": 3,
+            "to": 12
+          }
+        ]
+      },
+      {
+        "boot": 5,
+        "stateIndex": 10,
+        "state": "stock",
+        "step": "game",
+        "changes": [
+          {
+            "offsetSeconds": -44.407,
+            "from": 0,
+            "to": 12
+          },
+          {
+            "offsetSeconds": -44.393,
+            "from": 12,
+            "to": 3
+          },
+          {
+            "offsetSeconds": -42.392,
+            "from": 3,
+            "to": 12
+          }
+        ]
+      },
+      {
+        "boot": 5,
+        "stateIndex": 12,
+        "state": "min",
+        "step": "game",
+        "changes": [
+          {
+            "offsetSeconds": -44.012,
+            "from": 0,
+            "to": 12
+          },
+          {
+            "offsetSeconds": -43.993,
+            "from": 12,
+            "to": 3
+          },
+          {
+            "offsetSeconds": -41.979,
+            "from": 3,
+            "to": 12
+          }
+        ]
+      },
+      {
+        "boot": 6,
+        "stateIndex": 0,
+        "state": "cap-min-epp",
+        "step": "game",
+        "changes": [
+          {
+            "offsetSeconds": -41.905,
+            "from": 0,
+            "to": 12
+          },
+          {
+            "offsetSeconds": -41.866,
+            "from": 12,
+            "to": 3
+          },
+          {
+            "offsetSeconds": -39.852,
+            "from": 3,
+            "to": 12
+          }
+        ]
+      },
+      {
+        "boot": 6,
+        "stateIndex": 2,
+        "state": "cap-min",
+        "step": "game",
+        "changes": [
+          {
+            "offsetSeconds": -45.995,
+            "from": 0,
+            "to": 12
+          },
+          {
+            "offsetSeconds": -45.979,
+            "from": 12,
+            "to": 3
+          },
+          {
+            "offsetSeconds": -43.973,
+            "from": 3,
+            "to": 12
+          }
+        ]
+      },
+      {
+        "boot": 6,
+        "stateIndex": 4,
+        "state": "cap-stock",
+        "step": "game",
+        "changes": [
+          {
+            "offsetSeconds": -46.514,
+            "from": 0,
+            "to": 12
+          },
+          {
+            "offsetSeconds": -46.501,
+            "from": 12,
+            "to": 3
+          },
+          {
+            "offsetSeconds": -44.501,
+            "from": 3,
+            "to": 12
+          }
+        ]
+      },
+      {
+        "boot": 6,
+        "stateIndex": 6,
+        "state": "stock",
+        "step": "game",
+        "changes": [
+          {
+            "offsetSeconds": -25.498,
+            "from": 0,
+            "to": 12
+          },
+          {
+            "offsetSeconds": -25.408,
+            "from": 12,
+            "to": 3
+          },
+          {
+            "offsetSeconds": -23.404,
+            "from": 3,
+            "to": 12
+          }
+        ]
+      },
+      {
+        "boot": 6,
+        "stateIndex": 8,
+        "state": "min-epp",
+        "step": "game",
+        "changes": [
+          {
+            "offsetSeconds": -44.415,
+            "from": 0,
+            "to": 12
+          },
+          {
+            "offsetSeconds": -44.399,
+            "from": 12,
+            "to": 3
+          },
+          {
+            "offsetSeconds": -42.393,
+            "from": 3,
+            "to": 12
+          }
+        ]
+      },
+      {
+        "boot": 6,
+        "stateIndex": 10,
+        "state": "min",
+        "step": "game",
+        "changes": [
+          {
+            "offsetSeconds": -43.853,
+            "from": 0,
+            "to": 12
+          },
+          {
+            "offsetSeconds": -43.837,
+            "from": 12,
+            "to": 3
+          },
+          {
+            "offsetSeconds": -41.832,
+            "from": 3,
+            "to": 12
+          }
+        ]
+      },
+      {
+        "boot": 6,
+        "stateIndex": 12,
+        "state": "epp",
+        "step": "game",
+        "changes": [
+          {
+            "offsetSeconds": -44.333,
+            "from": 0,
+            "to": 12
+          },
+          {
+            "offsetSeconds": -44.318,
+            "from": 12,
+            "to": 3
+          },
+          {
+            "offsetSeconds": -42.303,
+            "from": 3,
+            "to": 12
+          }
+        ]
+      },
+      {
+        "boot": 7,
+        "stateIndex": 0,
+        "state": "gm-off-stock",
+        "step": "game",
+        "changes": [
+          {
+            "offsetSeconds": -41.346,
+            "from": 0,
+            "to": 3
+          },
+          {
+            "offsetSeconds": -39.337,
+            "from": 3,
+            "to": 0
+          }
+        ]
+      },
+      {
+        "boot": 7,
+        "stateIndex": 2,
+        "state": "cap-min-epp",
+        "step": "game",
+        "changes": [
+          {
+            "offsetSeconds": -46.171,
+            "from": 0,
+            "to": 12
+          },
+          {
+            "offsetSeconds": -46.156,
+            "from": 12,
+            "to": 3
+          },
+          {
+            "offsetSeconds": -44.142,
+            "from": 3,
+            "to": 12
+          }
+        ]
+      },
+      {
+        "boot": 7,
+        "stateIndex": 4,
+        "state": "stock",
+        "step": "game",
+        "changes": [
+          {
+            "offsetSeconds": -25.605,
+            "from": 0,
+            "to": 12
+          },
+          {
+            "offsetSeconds": -25.547,
+            "from": 12,
+            "to": 3
+          },
+          {
+            "offsetSeconds": -23.543,
+            "from": 3,
+            "to": 12
+          }
+        ]
+      },
+      {
+        "boot": 7,
+        "stateIndex": 7,
+        "state": "min",
+        "step": "game",
+        "changes": [
+          {
+            "offsetSeconds": -25.526,
+            "from": 0,
+            "to": 12
+          },
+          {
+            "offsetSeconds": -25.457,
+            "from": 12,
+            "to": 3
+          },
+          {
+            "offsetSeconds": -23.451,
+            "from": 3,
+            "to": 12
+          }
+        ]
+      },
+      {
+        "boot": 7,
+        "stateIndex": 10,
+        "state": "epp",
+        "step": "game",
+        "changes": [
+          {
+            "offsetSeconds": -25.589,
+            "from": 0,
+            "to": 12
+          },
+          {
+            "offsetSeconds": -25.524,
+            "from": 12,
+            "to": 3
+          },
+          {
+            "offsetSeconds": -23.518,
+            "from": 3,
+            "to": 12
+          }
+        ]
+      },
+      {
+        "boot": 7,
+        "stateIndex": 12,
+        "state": "min-epp",
+        "step": "game",
+        "changes": [
+          {
+            "offsetSeconds": -43.894,
+            "from": 0,
+            "to": 12
+          },
+          {
+            "offsetSeconds": -43.879,
+            "from": 12,
+            "to": 3
+          },
+          {
+            "offsetSeconds": -41.865,
+            "from": 3,
+            "to": 12
+          }
+        ]
+      },
+      {
+        "boot": 8,
+        "stateIndex": 0,
+        "state": "gm-off-epp",
+        "step": "game",
+        "changes": [
+          {
+            "offsetSeconds": -41.535,
+            "from": 0,
+            "to": 3
+          },
+          {
+            "offsetSeconds": -39.525,
+            "from": 3,
+            "to": 0
+          }
+        ]
+      },
+      {
+        "boot": 8,
+        "stateIndex": 2,
+        "state": "stock",
+        "step": "game",
+        "changes": [
+          {
+            "offsetSeconds": -44.42,
+            "from": 0,
+            "to": 12
+          },
+          {
+            "offsetSeconds": -44.406,
+            "from": 12,
+            "to": 3
+          },
+          {
+            "offsetSeconds": -42.396,
+            "from": 3,
+            "to": 12
+          }
+        ]
+      },
+      {
+        "boot": 8,
+        "stateIndex": 5,
+        "state": "min",
+        "step": "game",
+        "changes": [
+          {
+            "offsetSeconds": -43.797,
+            "from": 0,
+            "to": 12
+          },
+          {
+            "offsetSeconds": -43.78,
+            "from": 12,
+            "to": 3
+          },
+          {
+            "offsetSeconds": -41.777,
+            "from": 3,
+            "to": 12
+          }
+        ]
+      },
+      {
+        "boot": 8,
+        "stateIndex": 8,
+        "state": "epp",
+        "step": "game",
+        "changes": [
+          {
+            "offsetSeconds": -25.587,
+            "from": 0,
+            "to": 12
+          },
+          {
+            "offsetSeconds": -25.569,
+            "from": 12,
+            "to": 3
+          },
+          {
+            "offsetSeconds": -23.558,
+            "from": 3,
+            "to": 12
+          }
+        ]
+      },
+      {
+        "boot": 8,
+        "stateIndex": 11,
+        "state": "min-epp",
+        "step": "game",
+        "changes": [
+          {
+            "offsetSeconds": -26.008,
+            "from": 0,
+            "to": 12
+          },
+          {
+            "offsetSeconds": -25.899,
+            "from": 12,
+            "to": 3
+          },
+          {
+            "offsetSeconds": -23.9,
+            "from": 3,
+            "to": 12
+          }
+        ]
+      },
+      {
+        "boot": 9,
+        "stateIndex": 0,
+        "state": "cap-min",
+        "step": "game",
+        "changes": [
+          {
+            "offsetSeconds": -40.907,
+            "from": 0,
+            "to": 12
+          },
+          {
+            "offsetSeconds": -40.847,
+            "from": 12,
+            "to": 3
+          },
+          {
+            "offsetSeconds": -38.842,
+            "from": 3,
+            "to": 12
+          }
+        ]
+      },
+      {
+        "boot": 9,
+        "stateIndex": 2,
+        "state": "cap-min-epp",
+        "step": "game",
+        "changes": [
+          {
+            "offsetSeconds": -27.666,
+            "from": 0,
+            "to": 12
+          },
+          {
+            "offsetSeconds": -27.552,
+            "from": 12,
+            "to": 3
+          },
+          {
+            "offsetSeconds": -25.552,
+            "from": 3,
+            "to": 12
+          }
+        ]
+      },
+      {
+        "boot": 9,
+        "stateIndex": 4,
+        "state": "min-epp",
+        "step": "game",
+        "changes": [
+          {
+            "offsetSeconds": -25.91,
+            "from": 0,
+            "to": 12
+          },
+          {
+            "offsetSeconds": -25.825,
+            "from": 12,
+            "to": 3
+          },
+          {
+            "offsetSeconds": -23.825,
+            "from": 3,
+            "to": 12
+          }
+        ]
+      },
+      {
+        "boot": 9,
+        "stateIndex": 7,
+        "state": "epp",
+        "step": "game",
+        "changes": [
+          {
+            "offsetSeconds": -44.371,
+            "from": 0,
+            "to": 12
+          },
+          {
+            "offsetSeconds": -44.355,
+            "from": 12,
+            "to": 3
+          },
+          {
+            "offsetSeconds": -42.348,
+            "from": 3,
+            "to": 12
+          }
+        ]
+      },
+      {
+        "boot": 9,
+        "stateIndex": 10,
+        "state": "min",
+        "step": "game",
+        "changes": [
+          {
+            "offsetSeconds": -43.998,
+            "from": 0,
+            "to": 12
+          },
+          {
+            "offsetSeconds": -43.98,
+            "from": 12,
+            "to": 3
+          },
+          {
+            "offsetSeconds": -41.971,
+            "from": 3,
+            "to": 12
+          }
+        ]
+      },
+      {
+        "boot": 9,
+        "stateIndex": 12,
+        "state": "stock",
+        "step": "game",
+        "changes": [
+          {
+            "offsetSeconds": -43.963,
+            "from": 0,
+            "to": 12
+          },
+          {
+            "offsetSeconds": -43.947,
+            "from": 12,
+            "to": 3
+          },
+          {
+            "offsetSeconds": -41.943,
+            "from": 3,
+            "to": 12
+          }
+        ]
+      },
+      {
+        "boot": 10,
+        "stateIndex": 0,
+        "state": "cap-min-epp",
+        "step": "game",
+        "changes": [
+          {
+            "offsetSeconds": -41.695,
+            "from": 0,
+            "to": 12
+          },
+          {
+            "offsetSeconds": -41.658,
+            "from": 12,
+            "to": 3
+          },
+          {
+            "offsetSeconds": -39.65,
+            "from": 3,
+            "to": 12
+          }
+        ]
+      },
+      {
+        "boot": 10,
+        "stateIndex": 1,
+        "state": "cap-min",
+        "step": "game",
+        "changes": [
+          {
+            "offsetSeconds": -27.689,
+            "from": 0,
+            "to": 12
+          },
+          {
+            "offsetSeconds": -27.649,
+            "from": 12,
+            "to": 3
+          },
+          {
+            "offsetSeconds": -25.645,
+            "from": 3,
+            "to": 12
+          }
+        ]
+      },
+      {
+        "boot": 10,
+        "stateIndex": 3,
+        "state": "cap-stock",
+        "step": "game",
+        "changes": [
+          {
+            "offsetSeconds": -45.91,
+            "from": 0,
+            "to": 12
+          },
+          {
+            "offsetSeconds": -45.895,
+            "from": 12,
+            "to": 3
+          },
+          {
+            "offsetSeconds": -43.892,
+            "from": 3,
+            "to": 12
+          }
+        ]
+      },
+      {
+        "boot": 10,
+        "stateIndex": 6,
+        "state": "min-epp",
+        "step": "game",
+        "changes": [
+          {
+            "offsetSeconds": -43.81,
+            "from": 0,
+            "to": 12
+          },
+          {
+            "offsetSeconds": -43.794,
+            "from": 12,
+            "to": 3
+          },
+          {
+            "offsetSeconds": -41.788,
+            "from": 3,
+            "to": 12
+          }
+        ]
+      },
+      {
+        "boot": 10,
+        "stateIndex": 8,
+        "state": "stock",
+        "step": "game",
+        "changes": [
+          {
+            "offsetSeconds": -43.884,
+            "from": 0,
+            "to": 12
+          },
+          {
+            "offsetSeconds": -43.873,
+            "from": 12,
+            "to": 3
+          },
+          {
+            "offsetSeconds": -41.859,
+            "from": 3,
+            "to": 12
+          }
+        ]
+      },
+      {
+        "boot": 10,
+        "stateIndex": 10,
+        "state": "epp",
+        "step": "game",
+        "changes": [
+          {
+            "offsetSeconds": -44.285,
+            "from": 0,
+            "to": 12
+          },
+          {
+            "offsetSeconds": -44.272,
+            "from": 12,
+            "to": 3
+          },
+          {
+            "offsetSeconds": -42.266,
+            "from": 3,
+            "to": 12
+          }
+        ]
+      },
+      {
+        "boot": 10,
+        "stateIndex": 12,
+        "state": "min",
+        "step": "game",
+        "changes": [
+          {
+            "offsetSeconds": -44.099,
+            "from": 0,
+            "to": 12
+          },
+          {
+            "offsetSeconds": -44.083,
+            "from": 12,
+            "to": 3
+          },
+          {
+            "offsetSeconds": -42.069,
+            "from": 3,
+            "to": 12
+          }
+        ]
+      },
+      {
+        "boot": 11,
+        "stateIndex": 0,
+        "state": "gm-off-stock",
+        "step": "game",
+        "changes": [
+          {
+            "offsetSeconds": -41.571,
+            "from": 0,
+            "to": 3
+          },
+          {
+            "offsetSeconds": -39.566,
+            "from": 3,
+            "to": 0
+          }
+        ]
+      },
+      {
+        "boot": 11,
+        "stateIndex": 2,
+        "state": "gm-off-epp",
+        "step": "game",
+        "changes": [
+          {
+            "offsetSeconds": -26.063,
+            "from": 0,
+            "to": 3
+          },
+          {
+            "offsetSeconds": -24.058,
+            "from": 3,
+            "to": 0
+          }
+        ]
+      },
+      {
+        "boot": 11,
+        "stateIndex": 5,
+        "state": "stock",
+        "step": "game",
+        "changes": [
+          {
+            "offsetSeconds": -25.606,
+            "from": 0,
+            "to": 12
+          },
+          {
+            "offsetSeconds": -25.588,
+            "from": 12,
+            "to": 3
+          },
+          {
+            "offsetSeconds": -23.578,
+            "from": 3,
+            "to": 12
+          }
+        ]
+      },
+      {
+        "boot": 11,
+        "stateIndex": 8,
+        "state": "min",
+        "step": "game",
+        "changes": [
+          {
+            "offsetSeconds": -25.473,
+            "from": 0,
+            "to": 12
+          },
+          {
+            "offsetSeconds": -25.402,
+            "from": 12,
+            "to": 3
+          },
+          {
+            "offsetSeconds": -23.391,
+            "from": 3,
+            "to": 12
+          }
+        ]
+      },
+      {
+        "boot": 11,
+        "stateIndex": 10,
+        "state": "min-epp",
+        "step": "game",
+        "changes": [
+          {
+            "offsetSeconds": -44.328,
+            "from": 0,
+            "to": 12
+          },
+          {
+            "offsetSeconds": -44.309,
+            "from": 12,
+            "to": 3
+          },
+          {
+            "offsetSeconds": -42.306,
+            "from": 3,
+            "to": 12
+          }
+        ]
+      },
+      {
+        "boot": 11,
+        "stateIndex": 12,
+        "state": "epp",
+        "step": "game",
+        "changes": [
+          {
+            "offsetSeconds": -43.902,
+            "from": 0,
+            "to": 12
+          },
+          {
+            "offsetSeconds": -43.887,
+            "from": 12,
+            "to": 3
+          },
+          {
+            "offsetSeconds": -41.877,
+            "from": 3,
+            "to": 12
+          }
+        ]
+      },
+      {
+        "boot": 12,
+        "stateIndex": 0,
+        "state": "gm-off-epp",
+        "step": "game",
+        "changes": [
+          {
+            "offsetSeconds": -41.52,
+            "from": 0,
+            "to": 3
+          },
+          {
+            "offsetSeconds": -39.508,
+            "from": 3,
+            "to": 0
+          }
+        ]
+      },
+      {
+        "boot": 12,
+        "stateIndex": 3,
+        "state": "stock",
+        "step": "game",
+        "changes": [
+          {
+            "offsetSeconds": -43.851,
+            "from": 0,
+            "to": 12
+          },
+          {
+            "offsetSeconds": -43.837,
+            "from": 12,
+            "to": 3
+          },
+          {
+            "offsetSeconds": -41.836,
+            "from": 3,
+            "to": 12
+          }
+        ]
+      },
+      {
+        "boot": 12,
+        "stateIndex": 6,
+        "state": "min",
+        "step": "game",
+        "changes": [
+          {
+            "offsetSeconds": -25.73,
+            "from": 0,
+            "to": 12
+          },
+          {
+            "offsetSeconds": -25.636,
+            "from": 12,
+            "to": 3
+          },
+          {
+            "offsetSeconds": -23.634,
+            "from": 3,
+            "to": 12
+          }
+        ]
+      },
+      {
+        "boot": 12,
+        "stateIndex": 9,
+        "state": "epp",
+        "step": "game",
+        "changes": [
+          {
+            "offsetSeconds": -25.585,
+            "from": 0,
+            "to": 12
+          },
+          {
+            "offsetSeconds": -25.502,
+            "from": 12,
+            "to": 3
+          },
+          {
+            "offsetSeconds": -23.493,
+            "from": 3,
+            "to": 12
+          }
+        ]
+      },
+      {
+        "boot": 12,
+        "stateIndex": 12,
+        "state": "min-epp",
+        "step": "game",
+        "changes": [
+          {
+            "offsetSeconds": -25.627,
+            "from": 0,
+            "to": 12
+          },
+          {
+            "offsetSeconds": -25.549,
+            "from": 12,
+            "to": 3
+          },
+          {
+            "offsetSeconds": -23.537,
+            "from": 3,
+            "to": 12
+          }
+        ]
+      },
+      {
+        "boot": 13,
+        "stateIndex": 1,
+        "state": "stock",
+        "step": "game",
+        "changes": [
+          {
+            "offsetSeconds": -41.445,
+            "from": 0,
+            "to": 12
+          },
+          {
+            "offsetSeconds": -41.411,
+            "from": 12,
+            "to": 3
+          },
+          {
+            "offsetSeconds": -39.402,
+            "from": 3,
+            "to": 12
+          }
+        ]
+      },
+      {
+        "boot": 13,
+        "stateIndex": 4,
+        "state": "min",
+        "step": "game",
+        "changes": [
+          {
+            "offsetSeconds": -43.871,
+            "from": 0,
+            "to": 12
+          },
+          {
+            "offsetSeconds": -43.852,
+            "from": 12,
+            "to": 3
+          },
+          {
+            "offsetSeconds": -41.846,
+            "from": 3,
+            "to": 12
+          }
+        ]
+      },
+      {
+        "boot": 13,
+        "stateIndex": 7,
+        "state": "epp",
+        "step": "game",
+        "changes": [
+          {
+            "offsetSeconds": -44.14,
+            "from": 0,
+            "to": 12
+          },
+          {
+            "offsetSeconds": -44.126,
+            "from": 12,
+            "to": 3
+          },
+          {
+            "offsetSeconds": -42.113,
+            "from": 3,
+            "to": 12
+          }
+        ]
+      },
+      {
+        "boot": 13,
+        "stateIndex": 10,
+        "state": "min-epp",
+        "step": "game",
+        "changes": [
+          {
+            "offsetSeconds": -25.496,
+            "from": 0,
+            "to": 12
+          },
+          {
+            "offsetSeconds": -25.417,
+            "from": 12,
+            "to": 3
+          },
+          {
+            "offsetSeconds": -23.403,
+            "from": 3,
+            "to": 12
+          }
+        ]
+      },
+      {
+        "boot": 13,
+        "stateIndex": 12,
+        "state": "cap-stock",
+        "step": "game",
+        "changes": [
+          {
+            "offsetSeconds": -27.817,
+            "from": 0,
+            "to": 12
+          },
+          {
+            "offsetSeconds": -27.731,
+            "from": 12,
+            "to": 3
+          },
+          {
+            "offsetSeconds": -25.725,
+            "from": 3,
+            "to": 12
+          }
+        ]
+      },
+      {
+        "boot": 14,
+        "stateIndex": 1,
+        "state": "min",
+        "step": "game",
+        "changes": [
+          {
+            "offsetSeconds": -39.369,
+            "from": 0,
+            "to": 12
+          },
+          {
+            "offsetSeconds": -39.327,
+            "from": 12,
+            "to": 3
+          },
+          {
+            "offsetSeconds": -37.324,
+            "from": 3,
+            "to": 12
+          }
+        ]
+      },
+      {
+        "boot": 14,
+        "stateIndex": 3,
+        "state": "stock",
+        "step": "game",
+        "changes": [
+          {
+            "offsetSeconds": -43.911,
+            "from": 0,
+            "to": 12
+          },
+          {
+            "offsetSeconds": -43.898,
+            "from": 12,
+            "to": 3
+          },
+          {
+            "offsetSeconds": -41.883,
+            "from": 3,
+            "to": 12
+          }
+        ]
+      },
+      {
+        "boot": 14,
+        "stateIndex": 5,
+        "state": "epp",
+        "step": "game",
+        "changes": [
+          {
+            "offsetSeconds": -44.376,
+            "from": 0,
+            "to": 12
+          },
+          {
+            "offsetSeconds": -44.363,
+            "from": 12,
+            "to": 3
+          },
+          {
+            "offsetSeconds": -42.363,
+            "from": 3,
+            "to": 12
+          }
+        ]
+      },
+      {
+        "boot": 14,
+        "stateIndex": 8,
+        "state": "min-epp",
+        "step": "game",
+        "changes": [
+          {
+            "offsetSeconds": -44.145,
+            "from": 0,
+            "to": 12
+          },
+          {
+            "offsetSeconds": -44.128,
+            "from": 12,
+            "to": 3
+          },
+          {
+            "offsetSeconds": -42.122,
+            "from": 3,
+            "to": 12
+          }
+        ]
+      },
+      {
+        "boot": 14,
+        "stateIndex": 10,
+        "state": "cap-stock",
+        "step": "game",
+        "changes": [
+          {
+            "offsetSeconds": -45.935,
+            "from": 0,
+            "to": 12
+          },
+          {
+            "offsetSeconds": -45.92,
+            "from": 12,
+            "to": 3
+          },
+          {
+            "offsetSeconds": -43.908,
+            "from": 3,
+            "to": 12
+          }
+        ]
+      },
+      {
+        "boot": 14,
+        "stateIndex": 12,
+        "state": "cap-min",
+        "step": "game",
+        "changes": [
+          {
+            "offsetSeconds": -27.711,
+            "from": 0,
+            "to": 12
+          },
+          {
+            "offsetSeconds": -27.69,
+            "from": 12,
+            "to": 3
+          },
+          {
+            "offsetSeconds": -25.679,
+            "from": 3,
+            "to": 12
+          }
+        ]
+      },
+      {
+        "boot": 15,
+        "stateIndex": 1,
+        "state": "epp",
+        "step": "game",
+        "changes": [
+          {
+            "offsetSeconds": -41.022,
+            "from": 0,
+            "to": 12
+          },
+          {
+            "offsetSeconds": -40.989,
+            "from": 12,
+            "to": 3
+          },
+          {
+            "offsetSeconds": -38.975,
+            "from": 3,
+            "to": 12
+          }
+        ]
+      },
+      {
+        "boot": 15,
+        "stateIndex": 3,
+        "state": "min",
+        "step": "game",
+        "changes": [
+          {
+            "offsetSeconds": -44.247,
+            "from": 0,
+            "to": 12
+          },
+          {
+            "offsetSeconds": -44.223,
+            "from": 12,
+            "to": 3
+          },
+          {
+            "offsetSeconds": -42.221,
+            "from": 3,
+            "to": 12
+          }
+        ]
+      },
+      {
+        "boot": 15,
+        "stateIndex": 5,
+        "state": "min-epp",
+        "step": "game",
+        "changes": [
+          {
+            "offsetSeconds": -43.886,
+            "from": 0,
+            "to": 12
+          },
+          {
+            "offsetSeconds": -43.871,
+            "from": 12,
+            "to": 3
+          },
+          {
+            "offsetSeconds": -41.865,
+            "from": 3,
+            "to": 12
+          }
+        ]
+      },
+      {
+        "boot": 15,
+        "stateIndex": 7,
+        "state": "stock",
+        "step": "game",
+        "changes": [
+          {
+            "offsetSeconds": -44.091,
+            "from": 0,
+            "to": 12
+          },
+          {
+            "offsetSeconds": -44.076,
+            "from": 12,
+            "to": 3
+          },
+          {
+            "offsetSeconds": -42.063,
+            "from": 3,
+            "to": 12
+          }
+        ]
+      },
+      {
+        "boot": 15,
+        "stateIndex": 9,
+        "state": "gm-off-epp",
+        "step": "game",
+        "changes": [
+          {
+            "offsetSeconds": -25.479,
+            "from": 0,
+            "to": 3
+          },
+          {
+            "offsetSeconds": -23.476,
+            "from": 3,
+            "to": 0
+          }
+        ]
+      },
+      {
+        "boot": 15,
+        "stateIndex": 11,
+        "state": "gm-off-stock",
+        "step": "game",
+        "changes": [
+          {
+            "offsetSeconds": -26.134,
+            "from": 0,
+            "to": 3
+          },
+          {
+            "offsetSeconds": -24.124,
+            "from": 3,
+            "to": 0
+          }
+        ]
+      },
+      {
+        "boot": 16,
+        "stateIndex": 1,
+        "state": "min-epp",
+        "step": "game",
+        "changes": [
+          {
+            "offsetSeconds": -39.662,
+            "from": 0,
+            "to": 12
+          },
+          {
+            "offsetSeconds": -39.602,
+            "from": 12,
+            "to": 3
+          },
+          {
+            "offsetSeconds": -37.599,
+            "from": 3,
+            "to": 12
+          }
+        ]
+      },
+      {
+        "boot": 16,
+        "stateIndex": 3,
+        "state": "epp",
+        "step": "game",
+        "changes": [
+          {
+            "offsetSeconds": -44.173,
+            "from": 0,
+            "to": 12
+          },
+          {
+            "offsetSeconds": -44.159,
+            "from": 12,
+            "to": 3
+          },
+          {
+            "offsetSeconds": -42.155,
+            "from": 3,
+            "to": 12
+          }
+        ]
+      },
+      {
+        "boot": 16,
+        "stateIndex": 6,
+        "state": "min",
+        "step": "game",
+        "changes": [
+          {
+            "offsetSeconds": -25.709,
+            "from": 0,
+            "to": 12
+          },
+          {
+            "offsetSeconds": -25.615,
+            "from": 12,
+            "to": 3
+          },
+          {
+            "offsetSeconds": -23.615,
+            "from": 3,
+            "to": 12
+          }
+        ]
+      },
+      {
+        "boot": 16,
+        "stateIndex": 9,
+        "state": "stock",
+        "step": "game",
+        "changes": [
+          {
+            "offsetSeconds": -26.117,
+            "from": 0,
+            "to": 12
+          },
+          {
+            "offsetSeconds": -26.1,
+            "from": 12,
+            "to": 3
+          },
+          {
+            "offsetSeconds": -24.099,
+            "from": 3,
+            "to": 12
+          }
+        ]
+      },
+      {
+        "boot": 16,
+        "stateIndex": 11,
+        "state": "gm-off-epp",
+        "step": "game",
+        "changes": [
+          {
+            "offsetSeconds": -25.89,
+            "from": 0,
+            "to": 3
+          },
+          {
+            "offsetSeconds": -23.886,
+            "from": 3,
+            "to": 0
+          }
+        ]
+      },
+      {
+        "boot": 17,
+        "stateIndex": 0,
+        "state": "cap-stock",
+        "step": "game",
+        "changes": [
+          {
+            "offsetSeconds": -43.117,
+            "from": 0,
+            "to": 12
+          },
+          {
+            "offsetSeconds": -43.083,
+            "from": 12,
+            "to": 3
+          },
+          {
+            "offsetSeconds": -41.083,
+            "from": 3,
+            "to": 12
+          }
+        ]
+      },
+      {
+        "boot": 17,
+        "stateIndex": 2,
+        "state": "min-epp",
+        "step": "game",
+        "changes": [
+          {
+            "offsetSeconds": -25.926,
+            "from": 0,
+            "to": 12
+          },
+          {
+            "offsetSeconds": -25.847,
+            "from": 12,
+            "to": 3
+          },
+          {
+            "offsetSeconds": -23.846,
+            "from": 3,
+            "to": 12
+          }
+        ]
+      },
+      {
+        "boot": 17,
+        "stateIndex": 5,
+        "state": "epp",
+        "step": "game",
+        "changes": [
+          {
+            "offsetSeconds": -25.6,
+            "from": 0,
+            "to": 12
+          },
+          {
+            "offsetSeconds": -25.487,
+            "from": 12,
+            "to": 3
+          },
+          {
+            "offsetSeconds": -23.487,
+            "from": 3,
+            "to": 12
+          }
+        ]
+      },
+      {
+        "boot": 17,
+        "stateIndex": 8,
+        "state": "min",
+        "step": "game",
+        "changes": [
+          {
+            "offsetSeconds": -25.59,
+            "from": 0,
+            "to": 12
+          },
+          {
+            "offsetSeconds": -25.568,
+            "from": 12,
+            "to": 3
+          },
+          {
+            "offsetSeconds": -23.555,
+            "from": 3,
+            "to": 12
+          }
+        ]
+      },
+      {
+        "boot": 17,
+        "stateIndex": 11,
+        "state": "stock",
+        "step": "game",
+        "changes": [
+          {
+            "offsetSeconds": -44.323,
+            "from": 0,
+            "to": 12
+          },
+          {
+            "offsetSeconds": -44.309,
+            "from": 12,
+            "to": 3
+          },
+          {
+            "offsetSeconds": -42.299,
+            "from": 3,
+            "to": 12
+          }
+        ]
+      }
+    ]
+  },
+  "states": [
+    {
+      "label": "stock",
+      "step": "burst",
+      "ceiling": false,
+      "boots": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "benchFiles": [
+        "parking-bench-boot01-state04-burst.json",
+        "parking-bench-boot02-state07-burst.json",
+        "parking-bench-boot03-state09-burst.json",
+        "parking-bench-boot04-state11-burst.json",
+        "parking-bench-boot05-state09-burst.json",
+        "parking-bench-boot06-state05-burst.json",
+        "parking-bench-boot07-state03-burst.json",
+        "parking-bench-boot08-state01-burst.json",
+        "parking-bench-boot09-state11-burst.json",
+        "parking-bench-boot10-state07-burst.json",
+        "parking-bench-boot11-state04-burst.json",
+        "parking-bench-boot12-state02-burst.json",
+        "parking-bench-boot13-state00-burst.json",
+        "parking-bench-boot14-state02-burst.json",
+        "parking-bench-boot15-state06-burst.json",
+        "parking-bench-boot16-state08-burst.json",
+        "parking-bench-boot17-state10-burst.json"
+      ],
+      "lastWorkerWakeMs": {
+        "median": 30.334,
+        "min": 17.54,
+        "max": 31.244,
+        "n": 17
+      },
+      "earlyCoreMs": {
+        "median": 17.02,
+        "min": 16.3,
+        "max": 18.0,
+        "n": 17
+      },
+      "totalCoreMs": {
+        "median": 4786.207,
+        "min": 4771.147,
+        "max": 4800.208,
+        "n": 17
+      },
+      "wakeP90Ms": {
+        "median": 32.263,
+        "min": 31.598,
+        "max": 32.376,
+        "n": 17
+      },
+      "slowestWakeMs": {
+        "median": 32.701,
+        "min": 32.385,
+        "max": 33.384,
+        "n": 17
+      },
+      "parkedBeforeBurst": {
+        "median": 31.0,
+        "min": 31.0,
+        "max": 31.0,
+        "n": 17
+      }
+    },
+    {
+      "label": "stock",
+      "step": "game",
+      "ceiling": false,
+      "boots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "benchFiles": [
+        "parking-bench-boot00-state01-game.json",
+        "parking-bench-boot01-state05-game.json",
+        "parking-bench-boot02-state08-game.json",
+        "parking-bench-boot03-state10-game.json",
+        "parking-bench-boot04-state12-game.json",
+        "parking-bench-boot05-state10-game.json",
+        "parking-bench-boot06-state06-game.json",
+        "parking-bench-boot07-state04-game.json",
+        "parking-bench-boot08-state02-game.json",
+        "parking-bench-boot09-state12-game.json",
+        "parking-bench-boot10-state08-game.json",
+        "parking-bench-boot11-state05-game.json",
+        "parking-bench-boot12-state03-game.json",
+        "parking-bench-boot13-state01-game.json",
+        "parking-bench-boot14-state03-game.json",
+        "parking-bench-boot15-state07-game.json",
+        "parking-bench-boot16-state09-game.json",
+        "parking-bench-boot17-state11-game.json"
+      ],
+      "avgFps": {
+        "median": 723.8,
+        "min": 720.1,
+        "max": 726.4,
+        "n": 18
+      },
+      "p50Ms": {
+        "median": 1.196,
+        "min": 1.188,
+        "max": 1.208,
+        "n": 18
+      },
+      "low1PctMs": {
+        "median": 3.947,
+        "min": 3.918,
+        "max": 3.968,
+        "n": 18
+      },
+      "low01PctMs": {
+        "median": 4.276,
+        "min": 4.228,
+        "max": 4.324,
+        "n": 18
+      },
+      "gpuBusyP50Ms": {
+        "median": 1.139,
+        "min": 1.134,
+        "max": 1.147,
+        "n": 18
+      },
+      "cpuBusyP50Ms": {
+        "median": 1.058,
+        "min": 1.019,
+        "max": 1.076,
+        "n": 18
+      },
+      "gpuBusySharePct": {
+        "median": 95.1088,
+        "min": 94.6147,
+        "max": 95.6376,
+        "n": 18
+      },
+      "parkedDuringRun": {
+        "median": 8.0,
+        "min": 8.0,
+        "max": 8.0,
+        "n": 18
+      },
+      "gameModeProfileSteps": {
+        "steps": 18,
+        "of": 18
+      }
+    },
+    {
+      "label": "min",
+      "step": "burst",
+      "ceiling": false,
+      "boots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "benchFiles": [
+        "parking-bench-boot00-state02-burst.json",
+        "parking-bench-boot01-state00-burst.json",
+        "parking-bench-boot02-state04-burst.json",
+        "parking-bench-boot03-state06-burst.json",
+        "parking-bench-boot04-state08-burst.json",
+        "parking-bench-boot05-state11-burst.json",
+        "parking-bench-boot06-state09-burst.json",
+        "parking-bench-boot07-state06-burst.json",
+        "parking-bench-boot08-state04-burst.json",
+        "parking-bench-boot09-state09-burst.json",
+        "parking-bench-boot10-state11-burst.json",
+        "parking-bench-boot11-state07-burst.json",
+        "parking-bench-boot12-state05-burst.json",
+        "parking-bench-boot13-state03-burst.json",
+        "parking-bench-boot14-state00-burst.json",
+        "parking-bench-boot15-state02-burst.json",
+        "parking-bench-boot16-state05-burst.json",
+        "parking-bench-boot17-state07-burst.json"
+      ],
+      "lastWorkerWakeMs": {
+        "median": 0.298,
+        "min": 0.282,
+        "max": 0.328,
+        "n": 18
+      },
+      "earlyCoreMs": {
+        "median": 22.16,
+        "min": 22.1,
+        "max": 22.28,
+        "n": 18
+      },
+      "totalCoreMs": {
+        "median": 4847.628,
+        "min": 4844.968,
+        "max": 4852.228,
+        "n": 18
+      },
+      "wakeP90Ms": {
+        "median": 0.837,
+        "min": 0.521,
+        "max": 5.228,
+        "n": 18
+      },
+      "slowestWakeMs": {
+        "median": 8.0445,
+        "min": 4.663,
+        "max": 31.712,
+        "n": 18
+      },
+      "parkedBeforeBurst": {
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n": 18
+      }
+    },
+    {
+      "label": "min",
+      "step": "game",
+      "ceiling": false,
+      "boots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "benchFiles": [
+        "parking-bench-boot00-state03-game.json",
+        "parking-bench-boot01-state01-game.json",
+        "parking-bench-boot02-state05-game.json",
+        "parking-bench-boot03-state07-game.json",
+        "parking-bench-boot04-state09-game.json",
+        "parking-bench-boot05-state12-game.json",
+        "parking-bench-boot06-state10-game.json",
+        "parking-bench-boot07-state07-game.json",
+        "parking-bench-boot08-state05-game.json",
+        "parking-bench-boot09-state10-game.json",
+        "parking-bench-boot10-state12-game.json",
+        "parking-bench-boot11-state08-game.json",
+        "parking-bench-boot12-state06-game.json",
+        "parking-bench-boot13-state04-game.json",
+        "parking-bench-boot14-state01-game.json",
+        "parking-bench-boot15-state03-game.json",
+        "parking-bench-boot16-state06-game.json",
+        "parking-bench-boot17-state08-game.json"
+      ],
+      "avgFps": {
+        "median": 719.6,
+        "min": 715.9,
+        "max": 723.5,
+        "n": 18
+      },
+      "p50Ms": {
+        "median": 1.201,
+        "min": 1.194,
+        "max": 1.204,
+        "n": 18
+      },
+      "low1PctMs": {
+        "median": 3.962,
+        "min": 3.942,
+        "max": 3.986,
+        "n": 18
+      },
+      "low01PctMs": {
+        "median": 4.2835,
+        "min": 4.265,
+        "max": 4.314,
+        "n": 18
+      },
+      "gpuBusyP50Ms": {
+        "median": 1.151,
+        "min": 1.146,
+        "max": 1.156,
+        "n": 18
+      },
+      "cpuBusyP50Ms": {
+        "median": 1.046,
+        "min": 1.022,
+        "max": 1.062,
+        "n": 18
+      },
+      "gpuBusySharePct": {
+        "median": 95.8768,
+        "min": 95.6739,
+        "max": 96.4137,
+        "n": 18
+      },
+      "parkedDuringRun": {
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n": 18
+      },
+      "gameModeProfileSteps": {
+        "steps": 18,
+        "of": 18
+      }
+    },
+    {
+      "label": "epp",
+      "step": "burst",
+      "ceiling": false,
+      "boots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "benchFiles": [
+        "parking-bench-boot00-state05-burst.json",
+        "parking-bench-boot01-state02-burst.json",
+        "parking-bench-boot02-state00-burst.json",
+        "parking-bench-boot03-state03-burst.json",
+        "parking-bench-boot04-state05-burst.json",
+        "parking-bench-boot05-state07-burst.json",
+        "parking-bench-boot06-state11-burst.json",
+        "parking-bench-boot07-state09-burst.json",
+        "parking-bench-boot08-state07-burst.json",
+        "parking-bench-boot09-state06-burst.json",
+        "parking-bench-boot10-state09-burst.json",
+        "parking-bench-boot11-state11-burst.json",
+        "parking-bench-boot12-state08-burst.json",
+        "parking-bench-boot13-state06-burst.json",
+        "parking-bench-boot14-state04-burst.json",
+        "parking-bench-boot15-state00-burst.json",
+        "parking-bench-boot16-state02-burst.json",
+        "parking-bench-boot17-state04-burst.json"
+      ],
+      "lastWorkerWakeMs": {
+        "median": 29.237,
+        "min": 19.883,
+        "max": 31.411,
+        "n": 18
+      },
+      "earlyCoreMs": {
+        "median": 86.121,
+        "min": 80.041,
+        "max": 91.821,
+        "n": 18
+      },
+      "totalCoreMs": {
+        "median": 4878.078,
+        "min": 4855.608,
+        "max": 4912.529,
+        "n": 18
+      },
+      "wakeP90Ms": {
+        "median": 32.0325,
+        "min": 31.47,
+        "max": 32.245,
+        "n": 18
+      },
+      "slowestWakeMs": {
+        "median": 32.555,
+        "min": 32.067,
+        "max": 33.063,
+        "n": 18
+      },
+      "parkedBeforeBurst": {
+        "median": 31.0,
+        "min": 31.0,
+        "max": 31.0,
+        "n": 18
+      }
+    },
+    {
+      "label": "epp",
+      "step": "game",
+      "ceiling": false,
+      "boots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "benchFiles": [
+        "parking-bench-boot00-state06-game.json",
+        "parking-bench-boot01-state03-game.json",
+        "parking-bench-boot02-state01-game.json",
+        "parking-bench-boot03-state04-game.json",
+        "parking-bench-boot04-state06-game.json",
+        "parking-bench-boot05-state08-game.json",
+        "parking-bench-boot06-state12-game.json",
+        "parking-bench-boot07-state10-game.json",
+        "parking-bench-boot08-state08-game.json",
+        "parking-bench-boot09-state07-game.json",
+        "parking-bench-boot10-state10-game.json",
+        "parking-bench-boot11-state12-game.json",
+        "parking-bench-boot12-state09-game.json",
+        "parking-bench-boot13-state07-game.json",
+        "parking-bench-boot14-state05-game.json",
+        "parking-bench-boot15-state01-game.json",
+        "parking-bench-boot16-state03-game.json",
+        "parking-bench-boot17-state05-game.json"
+      ],
+      "avgFps": {
+        "median": 723.4,
+        "min": 710.4,
+        "max": 725.6,
+        "n": 18
+      },
+      "p50Ms": {
+        "median": 1.197,
+        "min": 1.192,
+        "max": 1.216,
+        "n": 18
+      },
+      "low1PctMs": {
+        "median": 3.9465,
+        "min": 3.916,
+        "max": 3.968,
+        "n": 18
+      },
+      "low01PctMs": {
+        "median": 4.2615,
+        "min": 4.228,
+        "max": 4.334,
+        "n": 18
+      },
+      "gpuBusyP50Ms": {
+        "median": 1.139,
+        "min": 1.133,
+        "max": 1.158,
+        "n": 18
+      },
+      "cpuBusyP50Ms": {
+        "median": 1.057,
+        "min": 1.037,
+        "max": 1.07,
+        "n": 18
+      },
+      "gpuBusySharePct": {
+        "median": 95.1005,
+        "min": 94.6058,
+        "max": 95.5537,
+        "n": 18
+      },
+      "parkedDuringRun": {
+        "median": 8.0,
+        "min": 8.0,
+        "max": 8.0,
+        "n": 18
+      },
+      "gameModeProfileSteps": {
+        "steps": 18,
+        "of": 18
+      }
+    },
+    {
+      "label": "min-epp",
+      "step": "burst",
+      "ceiling": false,
+      "boots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "benchFiles": [
+        "parking-bench-boot00-state08-burst.json",
+        "parking-bench-boot01-state06-burst.json",
+        "parking-bench-boot02-state02-burst.json",
+        "parking-bench-boot03-state00-burst.json",
+        "parking-bench-boot04-state02-burst.json",
+        "parking-bench-boot05-state04-burst.json",
+        "parking-bench-boot06-state07-burst.json",
+        "parking-bench-boot07-state11-burst.json",
+        "parking-bench-boot08-state10-burst.json",
+        "parking-bench-boot09-state03-burst.json",
+        "parking-bench-boot10-state05-burst.json",
+        "parking-bench-boot11-state09-burst.json",
+        "parking-bench-boot12-state11-burst.json",
+        "parking-bench-boot13-state09-burst.json",
+        "parking-bench-boot14-state07-burst.json",
+        "parking-bench-boot15-state04-burst.json",
+        "parking-bench-boot16-state00-burst.json",
+        "parking-bench-boot17-state01-burst.json"
+      ],
+      "lastWorkerWakeMs": {
+        "median": 0.2505,
+        "min": 0.225,
+        "max": 0.279,
+        "n": 18
+      },
+      "earlyCoreMs": {
+        "median": 102.221,
+        "min": 101.161,
+        "max": 105.181,
+        "n": 18
+      },
+      "totalCoreMs": {
+        "median": 4954.759,
+        "min": 4951.609,
+        "max": 4960.149,
+        "n": 18
+      },
+      "wakeP90Ms": {
+        "median": 0.673,
+        "min": 0.389,
+        "max": 2.082,
+        "n": 18
+      },
+      "slowestWakeMs": {
+        "median": 3.2485,
+        "min": 1.748,
+        "max": 22.309,
+        "n": 18
+      },
+      "parkedBeforeBurst": {
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n": 18
+      }
+    },
+    {
+      "label": "min-epp",
+      "step": "game",
+      "ceiling": false,
+      "boots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "benchFiles": [
+        "parking-bench-boot00-state09-game.json",
+        "parking-bench-boot01-state07-game.json",
+        "parking-bench-boot02-state03-game.json",
+        "parking-bench-boot03-state01-game.json",
+        "parking-bench-boot04-state03-game.json",
+        "parking-bench-boot05-state05-game.json",
+        "parking-bench-boot06-state08-game.json",
+        "parking-bench-boot07-state12-game.json",
+        "parking-bench-boot08-state11-game.json",
+        "parking-bench-boot09-state04-game.json",
+        "parking-bench-boot10-state06-game.json",
+        "parking-bench-boot11-state10-game.json",
+        "parking-bench-boot12-state12-game.json",
+        "parking-bench-boot13-state10-game.json",
+        "parking-bench-boot14-state08-game.json",
+        "parking-bench-boot15-state05-game.json",
+        "parking-bench-boot16-state01-game.json",
+        "parking-bench-boot17-state02-game.json"
+      ],
+      "avgFps": {
+        "median": 719.5,
+        "min": 716.1,
+        "max": 724.7,
+        "n": 18
+      },
+      "p50Ms": {
+        "median": 1.1995,
+        "min": 1.192,
+        "max": 1.205,
+        "n": 18
+      },
+      "low1PctMs": {
+        "median": 3.959,
+        "min": 3.93,
+        "max": 4.02,
+        "n": 18
+      },
+      "low01PctMs": {
+        "median": 4.2845,
+        "min": 4.251,
+        "max": 4.353,
+        "n": 18
+      },
+      "gpuBusyP50Ms": {
+        "median": 1.1495,
+        "min": 1.142,
+        "max": 1.157,
+        "n": 18
+      },
+      "cpuBusyP50Ms": {
+        "median": 1.045,
+        "min": 1.026,
+        "max": 1.062,
+        "n": 18
+      },
+      "gpuBusySharePct": {
+        "median": 95.8368,
+        "min": 95.6811,
+        "max": 96.2531,
+        "n": 18
+      },
+      "parkedDuringRun": {
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n": 18
+      },
+      "gameModeProfileSteps": {
+        "steps": 18,
+        "of": 18
+      }
+    },
+    {
+      "label": "cap-stock",
+      "step": "game",
+      "ceiling": false,
+      "boots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "benchFiles": [
+        "parking-bench-boot00-state11-game.json",
+        "parking-bench-boot01-state09-game.json",
+        "parking-bench-boot02-state06-game.json",
+        "parking-bench-boot03-state02-game.json",
+        "parking-bench-boot04-state00-game.json",
+        "parking-bench-boot05-state02-game.json",
+        "parking-bench-boot06-state04-game.json",
+        "parking-bench-boot07-state08-game.json",
+        "parking-bench-boot08-state12-game.json",
+        "parking-bench-boot09-state01-game.json",
+        "parking-bench-boot10-state03-game.json",
+        "parking-bench-boot11-state06-game.json",
+        "parking-bench-boot12-state10-game.json",
+        "parking-bench-boot13-state12-game.json",
+        "parking-bench-boot14-state10-game.json",
+        "parking-bench-boot15-state08-game.json",
+        "parking-bench-boot16-state04-game.json",
+        "parking-bench-boot17-state00-game.json"
+      ],
+      "fpsMax": 144,
+      "avgFps": {
+        "median": 144.0,
+        "min": 144.0,
+        "max": 144.0,
+        "n": 18
+      },
+      "p50Ms": {
+        "median": 6.9665,
+        "min": 6.869,
+        "max": 6.984,
+        "n": 18
+      },
+      "low01PctMs": {
+        "median": 10.2115,
+        "min": 10.118,
+        "max": 10.436,
+        "n": 18
+      },
+      "low1PctMs": {
+        "median": 9.745,
+        "min": 9.722,
+        "max": 9.825,
+        "n": 18
+      },
+      "slowFrames": {
+        "median": 8.5,
+        "min": 4.0,
+        "max": 16.0,
+        "n": 18
+      },
+      "low01PctMsOverPeriod": {
+        "median": 3.2675,
+        "min": 3.174,
+        "max": 3.492,
+        "n": 18
+      },
+      "low1PctMsOverPeriod": {
+        "median": 2.801,
+        "min": 2.778,
+        "max": 2.881,
+        "n": 18
+      },
+      "parkedDuringRun": {
+        "median": 16.0,
+        "min": 16.0,
+        "max": 18.0,
+        "n": 18
+      }
+    },
+    {
+      "label": "cap-min",
+      "step": "game",
+      "ceiling": false,
+      "boots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "benchFiles": [
+        "parking-bench-boot00-state12-game.json",
+        "parking-bench-boot01-state11-game.json",
+        "parking-bench-boot02-state09-game.json",
+        "parking-bench-boot03-state05-game.json",
+        "parking-bench-boot04-state01-game.json",
+        "parking-bench-boot05-state00-game.json",
+        "parking-bench-boot06-state02-game.json",
+        "parking-bench-boot07-state05-game.json",
+        "parking-bench-boot08-state09-game.json",
+        "parking-bench-boot09-state00-game.json",
+        "parking-bench-boot10-state01-game.json",
+        "parking-bench-boot11-state03-game.json",
+        "parking-bench-boot12-state07-game.json",
+        "parking-bench-boot13-state11-game.json",
+        "parking-bench-boot14-state12-game.json",
+        "parking-bench-boot15-state10-game.json",
+        "parking-bench-boot16-state07-game.json",
+        "parking-bench-boot17-state03-game.json"
+      ],
+      "fpsMax": 144,
+      "avgFps": {
+        "median": 144.0,
+        "min": 144.0,
+        "max": 144.0,
+        "n": 18
+      },
+      "p50Ms": {
+        "median": 6.921,
+        "min": 6.867,
+        "max": 6.985,
+        "n": 18
+      },
+      "low01PctMs": {
+        "median": 10.255,
+        "min": 10.125,
+        "max": 10.358,
+        "n": 18
+      },
+      "low1PctMs": {
+        "median": 9.7265,
+        "min": 9.692,
+        "max": 9.794,
+        "n": 18
+      },
+      "slowFrames": {
+        "median": 9.0,
+        "min": 5.0,
+        "max": 12.0,
+        "n": 18
+      },
+      "low01PctMsOverPeriod": {
+        "median": 3.311,
+        "min": 3.181,
+        "max": 3.414,
+        "n": 18
+      },
+      "low1PctMsOverPeriod": {
+        "median": 2.7825,
+        "min": 2.748,
+        "max": 2.85,
+        "n": 18
+      },
+      "parkedDuringRun": {
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n": 18
+      }
+    },
+    {
+      "label": "cap-min-epp",
+      "step": "game",
+      "ceiling": false,
+      "boots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "benchFiles": [
+        "parking-bench-boot00-state10-game.json",
+        "parking-bench-boot01-state12-game.json",
+        "parking-bench-boot02-state11-game.json",
+        "parking-bench-boot03-state08-game.json",
+        "parking-bench-boot04-state04-game.json",
+        "parking-bench-boot05-state01-game.json",
+        "parking-bench-boot06-state00-game.json",
+        "parking-bench-boot07-state02-game.json",
+        "parking-bench-boot08-state06-game.json",
+        "parking-bench-boot09-state02-game.json",
+        "parking-bench-boot10-state00-game.json",
+        "parking-bench-boot11-state01-game.json",
+        "parking-bench-boot12-state04-game.json",
+        "parking-bench-boot13-state08-game.json",
+        "parking-bench-boot14-state11-game.json",
+        "parking-bench-boot15-state12-game.json",
+        "parking-bench-boot16-state10-game.json",
+        "parking-bench-boot17-state06-game.json"
+      ],
+      "fpsMax": 144,
+      "avgFps": {
+        "median": 144.0,
+        "min": 143.7,
+        "max": 144.0,
+        "n": 18
+      },
+      "p50Ms": {
+        "median": 6.9045,
+        "min": 6.868,
+        "max": 6.978,
+        "n": 18
+      },
+      "low01PctMs": {
+        "median": 10.243,
+        "min": 10.111,
+        "max": 10.354,
+        "n": 18
+      },
+      "low1PctMs": {
+        "median": 9.7345,
+        "min": 9.701,
+        "max": 9.769,
+        "n": 18
+      },
+      "slowFrames": {
+        "median": 9.0,
+        "min": 5.0,
+        "max": 13.0,
+        "n": 18
+      },
+      "low01PctMsOverPeriod": {
+        "median": 3.299,
+        "min": 3.167,
+        "max": 3.41,
+        "n": 18
+      },
+      "low1PctMsOverPeriod": {
+        "median": 2.7905,
+        "min": 2.757,
+        "max": 2.825,
+        "n": 18
+      },
+      "parkedDuringRun": {
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n": 18
+      }
+    },
+    {
+      "label": "gm-off-stock",
+      "step": "game",
+      "ceiling": false,
+      "boots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "benchFiles": [
+        "parking-bench-boot00-state07-game.json",
+        "parking-bench-boot01-state10-game.json",
+        "parking-bench-boot02-state12-game.json",
+        "parking-bench-boot03-state11-game.json",
+        "parking-bench-boot04-state07-game.json",
+        "parking-bench-boot05-state03-game.json",
+        "parking-bench-boot06-state01-game.json",
+        "parking-bench-boot07-state00-game.json",
+        "parking-bench-boot08-state03-game.json",
+        "parking-bench-boot09-state05-game.json",
+        "parking-bench-boot10-state02-game.json",
+        "parking-bench-boot11-state00-game.json",
+        "parking-bench-boot12-state01-game.json",
+        "parking-bench-boot13-state05-game.json",
+        "parking-bench-boot14-state09-game.json",
+        "parking-bench-boot15-state11-game.json",
+        "parking-bench-boot16-state12-game.json",
+        "parking-bench-boot17-state09-game.json"
+      ],
+      "avgFps": {
+        "median": 722.45,
+        "min": 719.9,
+        "max": 723.9,
+        "n": 18
+      },
+      "p50Ms": {
+        "median": 1.1965,
+        "min": 1.193,
+        "max": 1.205,
+        "n": 18
+      },
+      "low1PctMs": {
+        "median": 3.9485,
+        "min": 3.914,
+        "max": 4.0,
+        "n": 18
+      },
+      "low01PctMs": {
+        "median": 4.2725,
+        "min": 4.22,
+        "max": 4.313,
+        "n": 18
+      },
+      "gpuBusyP50Ms": {
+        "median": 1.141,
+        "min": 1.134,
+        "max": 1.146,
+        "n": 18
+      },
+      "cpuBusyP50Ms": {
+        "median": 1.058,
+        "min": 1.042,
+        "max": 1.073,
+        "n": 18
+      },
+      "gpuBusySharePct": {
+        "median": 95.2321,
+        "min": 94.7674,
+        "max": 95.5649,
+        "n": 18
+      },
+      "parkedDuringRun": {
+        "median": 8.0,
+        "min": 8.0,
+        "max": 8.0,
+        "n": 18
+      },
+      "gameModeProfileSteps": {
+        "steps": 0,
+        "of": 18
+      }
+    },
+    {
+      "label": "gm-off-epp",
+      "step": "game",
+      "ceiling": false,
+      "boots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "benchFiles": [
+        "parking-bench-boot00-state04-game.json",
+        "parking-bench-boot01-state08-game.json",
+        "parking-bench-boot02-state10-game.json",
+        "parking-bench-boot03-state12-game.json",
+        "parking-bench-boot04-state10-game.json",
+        "parking-bench-boot05-state06-game.json",
+        "parking-bench-boot06-state03-game.json",
+        "parking-bench-boot07-state01-game.json",
+        "parking-bench-boot08-state00-game.json",
+        "parking-bench-boot09-state08-game.json",
+        "parking-bench-boot10-state04-game.json",
+        "parking-bench-boot11-state02-game.json",
+        "parking-bench-boot12-state00-game.json",
+        "parking-bench-boot13-state02-game.json",
+        "parking-bench-boot14-state06-game.json",
+        "parking-bench-boot15-state09-game.json",
+        "parking-bench-boot16-state11-game.json",
+        "parking-bench-boot17-state12-game.json"
+      ],
+      "avgFps": {
+        "median": 723.15,
+        "min": 708.3,
+        "max": 728.2,
+        "n": 18
+      },
+      "p50Ms": {
+        "median": 1.1975,
+        "min": 1.191,
+        "max": 1.215,
+        "n": 18
+      },
+      "low1PctMs": {
+        "median": 3.9445,
+        "min": 3.908,
+        "max": 3.976,
+        "n": 18
+      },
+      "low01PctMs": {
+        "median": 4.262,
+        "min": 4.225,
+        "max": 4.319,
+        "n": 18
+      },
+      "gpuBusyP50Ms": {
+        "median": 1.14,
+        "min": 1.132,
+        "max": 1.158,
+        "n": 18
+      },
+      "cpuBusyP50Ms": {
+        "median": 1.06,
+        "min": 1.04,
+        "max": 1.084,
+        "n": 18
+      },
+      "gpuBusySharePct": {
+        "median": 95.1626,
+        "min": 94.6667,
+        "max": 95.7358,
+        "n": 18
+      },
+      "parkedDuringRun": {
+        "median": 8.0,
+        "min": 8.0,
+        "max": 8.0,
+        "n": 18
+      },
+      "gameModeProfileSteps": {
+        "steps": 0,
+        "of": 18
+      }
+    }
+  ],
+  "fileMap": [
+    {
+      "table": "Pre-registered tests and Described comparisons",
+      "files": "parking-bench-bootNN-stateNN-<step>.json",
+      "fields": "burst.lastWorkerWakeMs.median, frames.avgFps, frames.low1PctMs, frames.low01PctMs, parkedBeforeBurst.parked.median, parkedDuringRun.parked.median",
+      "runner": false
+    },
+    {
+      "table": "Burst",
+      "files": "parking-bench-bootNN-stateNN-burst.json, parking-bench-bootNN-stateNN-burst-wake.csv",
+      "fields": "burst.lastWorkerWakeMs, burst.earlyCoreMs, burst.totalCoreMs, parkedBeforeBurst.parked; wake.csv burst, wakeMs",
+      "runner": false
+    },
+    {
+      "table": "Uncapped game",
+      "files": "parking-bench-bootNN-stateNN-game.json",
+      "fields": "frames.*, parkedDuringRun.parked, ppm.captureProfile",
+      "runner": false
+    },
+    {
+      "table": "Capped game",
+      "files": "parking-bench-bootNN-stateNN-game.json",
+      "fields": "frames.avgFps, frames.p50Ms, frames.low01PctMs, frames.low1PctMs, cap.periodMs, cap.slowFrames, parkedDuringRun.parked",
+      "runner": false
+    },
+    {
+      "table": "Steps left out",
+      "files": "parking-bench-bootNN-stateNN-<step>.json",
+      "fields": "powerStateChanged, ppm.buffersLost, ppm.captureChanges, ppm.captureProfile",
+      "runner": false
+    },
+    {
+      "table": "Power profile changes before the capture window",
+      "files": "parking-bench-bootNN-stateNN-<step>.json",
+      "fields": "ppm.profileChanges",
+      "runner": false
+    },
+    {
+      "table": "Failed attempts",
+      "files": "journal.jsonl, failed\\<folder>\\...\\parking-bench-bootNN-stateNN-<step>.json",
+      "fields": "boot events startedAt, endedAt, outcome, states, failedDir; rejected",
+      "runner": true
+    },
+    {
+      "table": "Testbed: OS, power, load, PresentMon, burst",
+      "files": "parking-bench-bootNN-stateNN-<step>.json",
+      "fields": "metadata.*, frames.presentModes, frames.refreshHz, load, threads, bursts, burstMs, idleSeconds, parkedBeforeBurst.logicalCpus",
+      "runner": false
+    },
+    {
+      "table": "Testbed: CPU, BIOS, drivers, network adapters",
+      "files": "bootNN-stateNN-<step>.json",
+      "fields": "environment.*",
+      "runner": true
+    },
+    {
+      "table": "Testbed: counts of disabled services, tasks, startup items and network adapters",
+      "files": "journal.jsonl",
+      "fields": "start event services, tasks, startup, network",
+      "runner": true
+    },
+    {
+      "table": "State labels, power values, Game Mode and cap",
+      "files": "plan.json",
+      "fields": "boots[].states[]",
+      "runner": true
+    }
+  ]
+}

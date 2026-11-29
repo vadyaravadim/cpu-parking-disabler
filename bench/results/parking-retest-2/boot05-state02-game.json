@@ -1,0 +1,95 @@
+{
+    "series":  "parking-retest-2",
+    "boot":  5,
+    "stateIndex":  2,
+    "state":  {
+                  "kind":  "parking",
+                  "label":  "cap-stock",
+                  "scheme":  "381b4222-f694-41f0-9685-ff5bb260df2e",
+                  "settings":  {
+                                   "CPMAXCORES":  100,
+                                   "CPMINCORES":  4,
+                                   "CPMINCORES1":  0,
+                                   "PERFEPP":  33,
+                                   "PERFEPP1":  33
+                               },
+                  "gameMode":  1,
+                  "fpsMax":  144,
+                  "step":  "game"
+              },
+    "load":  "cs2",
+    "capturedAt":  "2026-11-25T19:47:32",
+    "bench":  {
+                  "exitCode":  0,
+                  "resultFile":  "parking-bench-boot05-state02-game.json",
+                  "files":  [
+                                "parking-bench-boot05-state02-game-parked.csv",
+                                "parking-bench-boot05-state02-game-presentmon.csv",
+                                "parking-bench-boot05-state02-game.json"
+                            ],
+                  "log":  "boot05-state02-game-bench.log"
+              },
+    "environment":  {
+                        "cpu":  {
+                                    "name":  "Intel(R) Core(TM) i9-14900F"
+                                },
+                        "microcodeRaw":  "37-01-00-00",
+                        "bios":  {
+                                     "version":  "1.C0",
+                                     "board":  "Micro-Star International Co., Ltd. MAG B760M MORTAR II (MS-7E13)"
+                                 },
+                        "drivers":  {
+                                        "gpu":  [
+                                                    {
+                                                        "device":  "AMD Radeon RX 7800 XT",
+                                                        "version":  "32.0.32029.2010"
+                                                    }
+                                                ],
+                                        "audio":  [
+                                                      {
+                                                          "device":  "Realtek High Definition Audio",
+                                                          "version":  "6.0.10007.1",
+                                                          "enumerator":  "HDAUDIO"
+                                                      },
+                                                      {
+                                                          "device":  "AMD High Definition Audio Device",
+                                                          "version":  "10.0.1.41",
+                                                          "enumerator":  "HDAUDIO"
+                                                      }
+                                                  ],
+                                        "chipset":  [
+                                                        {
+                                                            "device":  "High Definition Audio Controller",
+                                                            "version":  "10.0.26100.9818"
+                                                        },
+                                                        {
+                                                            "device":  "High Definition Audio Bus",
+                                                            "version":  "25.30.0.1"
+                                                        }
+                                                    ]
+                                    },
+                        "hvciEnabled":  1,
+                        "clockFlags":  {
+                                           "useplatformclock":  "not set",
+                                           "useplatformtick":  "not set",
+                                           "disabledynamictick":  "not set",
+                                           "tscsyncpolicy":  "not set",
+                                           "hypervisorlaunchtype":  "Auto"
+                                       },
+                        "powerExplicit":  [
+                                              "245d8541-3943-4422-b025-13a784f679b7:ac=2",
+                                              "245d8541-3943-4422-b025-13a784f679b7:dc=2",
+                                              "54533251-82be-4824-96c1-47b60b740d00\\0cc5b647-c1df-4637-891a-dec35c318583:ac=4",
+                                              "54533251-82be-4824-96c1-47b60b740d00\\0cc5b647-c1df-4637-891a-dec35c318583:dc=4",
+                                              "54533251-82be-4824-96c1-47b60b740d00\\0cc5b647-c1df-4637-891a-dec35c318584:ac=0",
+                                              "54533251-82be-4824-96c1-47b60b740d00\\0cc5b647-c1df-4637-891a-dec35c318584:dc=0",
+                                              "54533251-82be-4824-96c1-47b60b740d00\\36687f9e-e3a5-4dbf-b1dc-15eb381c6863:ac=33",
+                                              "54533251-82be-4824-96c1-47b60b740d00\\36687f9e-e3a5-4dbf-b1dc-15eb381c6863:dc=33",
+                                              "54533251-82be-4824-96c1-47b60b740d00\\36687f9e-e3a5-4dbf-b1dc-15eb381c6864:ac=33",
+                                              "54533251-82be-4824-96c1-47b60b740d00\\36687f9e-e3a5-4dbf-b1dc-15eb381c6864:dc=33",
+                                              "54533251-82be-4824-96c1-47b60b740d00\\ea062031-0e34-4ff1-9b6d-eb1059334028:ac=100",
+                                              "54533251-82be-4824-96c1-47b60b740d00\\ea062031-0e34-4ff1-9b6d-eb1059334028:dc=100"
+                                          ],
+                        "enabledNetworkAdapters":  0
+                    }
+}

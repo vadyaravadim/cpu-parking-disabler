@@ -1,0 +1,3414 @@
+{
+  "series": "parking-retest-2",
+  "benchPath": "E:\\Sources\\cpu-parking-disabler\\bench",
+  "settleSeconds": 300,
+  "load": "cs2",
+  "loadBuild": "1.42.0.0",
+  "captureSeconds": 100,
+  "allow": [],
+  "gameModeProfileId": 12,
+  "boots": [
+    {
+      "states": [
+        {
+          "kind": "parking",
+          "label": "stock",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 4,
+            "CPMINCORES1": 0,
+            "PERFEPP": 33,
+            "PERFEPP1": 33
+          },
+          "gameMode": 1,
+          "step": "burst"
+        },
+        {
+          "kind": "parking",
+          "label": "stock",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 4,
+            "CPMINCORES1": 0,
+            "PERFEPP": 33,
+            "PERFEPP1": 33
+          },
+          "gameMode": 1,
+          "step": "game"
+        },
+        {
+          "kind": "parking",
+          "label": "min",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 100,
+            "CPMINCORES1": 100,
+            "PERFEPP": 33,
+            "PERFEPP1": 33
+          },
+          "gameMode": 1,
+          "step": "burst"
+        },
+        {
+          "kind": "parking",
+          "label": "min",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 100,
+            "CPMINCORES1": 100,
+            "PERFEPP": 33,
+            "PERFEPP1": 33
+          },
+          "gameMode": 1,
+          "step": "game"
+        },
+        {
+          "kind": "parking",
+          "label": "gm-off-epp",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 4,
+            "CPMINCORES1": 0,
+            "PERFEPP": 0,
+            "PERFEPP1": 0
+          },
+          "gameMode": 0,
+          "step": "game"
+        },
+        {
+          "kind": "parking",
+          "label": "epp",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 4,
+            "CPMINCORES1": 0,
+            "PERFEPP": 0,
+            "PERFEPP1": 0
+          },
+          "gameMode": 1,
+          "step": "burst"
+        },
+        {
+          "kind": "parking",
+          "label": "epp",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 4,
+            "CPMINCORES1": 0,
+            "PERFEPP": 0,
+            "PERFEPP1": 0
+          },
+          "gameMode": 1,
+          "step": "game"
+        },
+        {
+          "kind": "parking",
+          "label": "gm-off-stock",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 4,
+            "CPMINCORES1": 0,
+            "PERFEPP": 33,
+            "PERFEPP1": 33
+          },
+          "gameMode": 0,
+          "step": "game"
+        },
+        {
+          "kind": "parking",
+          "label": "min-epp",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 100,
+            "CPMINCORES1": 100,
+            "PERFEPP": 0,
+            "PERFEPP1": 0
+          },
+          "gameMode": 1,
+          "step": "burst"
+        },
+        {
+          "kind": "parking",
+          "label": "min-epp",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 100,
+            "CPMINCORES1": 100,
+            "PERFEPP": 0,
+            "PERFEPP1": 0
+          },
+          "gameMode": 1,
+          "step": "game"
+        },
+        {
+          "kind": "parking",
+          "label": "cap-min-epp",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 100,
+            "CPMINCORES1": 100,
+            "PERFEPP": 0,
+            "PERFEPP1": 0
+          },
+          "gameMode": 1,
+          "fpsMax": 144,
+          "step": "game"
+        },
+        {
+          "kind": "parking",
+          "label": "cap-stock",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 4,
+            "CPMINCORES1": 0,
+            "PERFEPP": 33,
+            "PERFEPP1": 33
+          },
+          "gameMode": 1,
+          "fpsMax": 144,
+          "step": "game"
+        },
+        {
+          "kind": "parking",
+          "label": "cap-min",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 100,
+            "CPMINCORES1": 100,
+            "PERFEPP": 33,
+            "PERFEPP1": 33
+          },
+          "gameMode": 1,
+          "fpsMax": 144,
+          "step": "game"
+        }
+      ]
+    },
+    {
+      "states": [
+        {
+          "kind": "parking",
+          "label": "min",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 100,
+            "CPMINCORES1": 100,
+            "PERFEPP": 33,
+            "PERFEPP1": 33
+          },
+          "gameMode": 1,
+          "step": "burst"
+        },
+        {
+          "kind": "parking",
+          "label": "min",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 100,
+            "CPMINCORES1": 100,
+            "PERFEPP": 33,
+            "PERFEPP1": 33
+          },
+          "gameMode": 1,
+          "step": "game"
+        },
+        {
+          "kind": "parking",
+          "label": "epp",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 4,
+            "CPMINCORES1": 0,
+            "PERFEPP": 0,
+            "PERFEPP1": 0
+          },
+          "gameMode": 1,
+          "step": "burst"
+        },
+        {
+          "kind": "parking",
+          "label": "epp",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 4,
+            "CPMINCORES1": 0,
+            "PERFEPP": 0,
+            "PERFEPP1": 0
+          },
+          "gameMode": 1,
+          "step": "game"
+        },
+        {
+          "kind": "parking",
+          "label": "stock",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 4,
+            "CPMINCORES1": 0,
+            "PERFEPP": 33,
+            "PERFEPP1": 33
+          },
+          "gameMode": 1,
+          "step": "burst"
+        },
+        {
+          "kind": "parking",
+          "label": "stock",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 4,
+            "CPMINCORES1": 0,
+            "PERFEPP": 33,
+            "PERFEPP1": 33
+          },
+          "gameMode": 1,
+          "step": "game"
+        },
+        {
+          "kind": "parking",
+          "label": "min-epp",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 100,
+            "CPMINCORES1": 100,
+            "PERFEPP": 0,
+            "PERFEPP1": 0
+          },
+          "gameMode": 1,
+          "step": "burst"
+        },
+        {
+          "kind": "parking",
+          "label": "min-epp",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 100,
+            "CPMINCORES1": 100,
+            "PERFEPP": 0,
+            "PERFEPP1": 0
+          },
+          "gameMode": 1,
+          "step": "game"
+        },
+        {
+          "kind": "parking",
+          "label": "gm-off-epp",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 4,
+            "CPMINCORES1": 0,
+            "PERFEPP": 0,
+            "PERFEPP1": 0
+          },
+          "gameMode": 0,
+          "step": "game"
+        },
+        {
+          "kind": "parking",
+          "label": "cap-stock",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 4,
+            "CPMINCORES1": 0,
+            "PERFEPP": 33,
+            "PERFEPP1": 33
+          },
+          "gameMode": 1,
+          "fpsMax": 144,
+          "step": "game"
+        },
+        {
+          "kind": "parking",
+          "label": "gm-off-stock",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 4,
+            "CPMINCORES1": 0,
+            "PERFEPP": 33,
+            "PERFEPP1": 33
+          },
+          "gameMode": 0,
+          "step": "game"
+        },
+        {
+          "kind": "parking",
+          "label": "cap-min",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 100,
+            "CPMINCORES1": 100,
+            "PERFEPP": 33,
+            "PERFEPP1": 33
+          },
+          "gameMode": 1,
+          "fpsMax": 144,
+          "step": "game"
+        },
+        {
+          "kind": "parking",
+          "label": "cap-min-epp",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 100,
+            "CPMINCORES1": 100,
+            "PERFEPP": 0,
+            "PERFEPP1": 0
+          },
+          "gameMode": 1,
+          "fpsMax": 144,
+          "step": "game"
+        }
+      ]
+    },
+    {
+      "states": [
+        {
+          "kind": "parking",
+          "label": "epp",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 4,
+            "CPMINCORES1": 0,
+            "PERFEPP": 0,
+            "PERFEPP1": 0
+          },
+          "gameMode": 1,
+          "step": "burst"
+        },
+        {
+          "kind": "parking",
+          "label": "epp",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 4,
+            "CPMINCORES1": 0,
+            "PERFEPP": 0,
+            "PERFEPP1": 0
+          },
+          "gameMode": 1,
+          "step": "game"
+        },
+        {
+          "kind": "parking",
+          "label": "min-epp",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 100,
+            "CPMINCORES1": 100,
+            "PERFEPP": 0,
+            "PERFEPP1": 0
+          },
+          "gameMode": 1,
+          "step": "burst"
+        },
+        {
+          "kind": "parking",
+          "label": "min-epp",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 100,
+            "CPMINCORES1": 100,
+            "PERFEPP": 0,
+            "PERFEPP1": 0
+          },
+          "gameMode": 1,
+          "step": "game"
+        },
+        {
+          "kind": "parking",
+          "label": "min",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 100,
+            "CPMINCORES1": 100,
+            "PERFEPP": 33,
+            "PERFEPP1": 33
+          },
+          "gameMode": 1,
+          "step": "burst"
+        },
+        {
+          "kind": "parking",
+          "label": "min",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 100,
+            "CPMINCORES1": 100,
+            "PERFEPP": 33,
+            "PERFEPP1": 33
+          },
+          "gameMode": 1,
+          "step": "game"
+        },
+        {
+          "kind": "parking",
+          "label": "cap-stock",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 4,
+            "CPMINCORES1": 0,
+            "PERFEPP": 33,
+            "PERFEPP1": 33
+          },
+          "gameMode": 1,
+          "fpsMax": 144,
+          "step": "game"
+        },
+        {
+          "kind": "parking",
+          "label": "stock",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 4,
+            "CPMINCORES1": 0,
+            "PERFEPP": 33,
+            "PERFEPP1": 33
+          },
+          "gameMode": 1,
+          "step": "burst"
+        },
+        {
+          "kind": "parking",
+          "label": "stock",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 4,
+            "CPMINCORES1": 0,
+            "PERFEPP": 33,
+            "PERFEPP1": 33
+          },
+          "gameMode": 1,
+          "step": "game"
+        },
+        {
+          "kind": "parking",
+          "label": "cap-min",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 100,
+            "CPMINCORES1": 100,
+            "PERFEPP": 33,
+            "PERFEPP1": 33
+          },
+          "gameMode": 1,
+          "fpsMax": 144,
+          "step": "game"
+        },
+        {
+          "kind": "parking",
+          "label": "gm-off-epp",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 4,
+            "CPMINCORES1": 0,
+            "PERFEPP": 0,
+            "PERFEPP1": 0
+          },
+          "gameMode": 0,
+          "step": "game"
+        },
+        {
+          "kind": "parking",
+          "label": "cap-min-epp",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 100,
+            "CPMINCORES1": 100,
+            "PERFEPP": 0,
+            "PERFEPP1": 0
+          },
+          "gameMode": 1,
+          "fpsMax": 144,
+          "step": "game"
+        },
+        {
+          "kind": "parking",
+          "label": "gm-off-stock",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 4,
+            "CPMINCORES1": 0,
+            "PERFEPP": 33,
+            "PERFEPP1": 33
+          },
+          "gameMode": 0,
+          "step": "game"
+        }
+      ]
+    },
+    {
+      "states": [
+        {
+          "kind": "parking",
+          "label": "min-epp",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 100,
+            "CPMINCORES1": 100,
+            "PERFEPP": 0,
+            "PERFEPP1": 0
+          },
+          "gameMode": 1,
+          "step": "burst"
+        },
+        {
+          "kind": "parking",
+          "label": "min-epp",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 100,
+            "CPMINCORES1": 100,
+            "PERFEPP": 0,
+            "PERFEPP1": 0
+          },
+          "gameMode": 1,
+          "step": "game"
+        },
+        {
+          "kind": "parking",
+          "label": "cap-stock",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 4,
+            "CPMINCORES1": 0,
+            "PERFEPP": 33,
+            "PERFEPP1": 33
+          },
+          "gameMode": 1,
+          "fpsMax": 144,
+          "step": "game"
+        },
+        {
+          "kind": "parking",
+          "label": "epp",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 4,
+            "CPMINCORES1": 0,
+            "PERFEPP": 0,
+            "PERFEPP1": 0
+          },
+          "gameMode": 1,
+          "step": "burst"
+        },
+        {
+          "kind": "parking",
+          "label": "epp",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 4,
+            "CPMINCORES1": 0,
+            "PERFEPP": 0,
+            "PERFEPP1": 0
+          },
+          "gameMode": 1,
+          "step": "game"
+        },
+        {
+          "kind": "parking",
+          "label": "cap-min",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 100,
+            "CPMINCORES1": 100,
+            "PERFEPP": 33,
+            "PERFEPP1": 33
+          },
+          "gameMode": 1,
+          "fpsMax": 144,
+          "step": "game"
+        },
+        {
+          "kind": "parking",
+          "label": "min",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 100,
+            "CPMINCORES1": 100,
+            "PERFEPP": 33,
+            "PERFEPP1": 33
+          },
+          "gameMode": 1,
+          "step": "burst"
+        },
+        {
+          "kind": "parking",
+          "label": "min",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 100,
+            "CPMINCORES1": 100,
+            "PERFEPP": 33,
+            "PERFEPP1": 33
+          },
+          "gameMode": 1,
+          "step": "game"
+        },
+        {
+          "kind": "parking",
+          "label": "cap-min-epp",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 100,
+            "CPMINCORES1": 100,
+            "PERFEPP": 0,
+            "PERFEPP1": 0
+          },
+          "gameMode": 1,
+          "fpsMax": 144,
+          "step": "game"
+        },
+        {
+          "kind": "parking",
+          "label": "stock",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 4,
+            "CPMINCORES1": 0,
+            "PERFEPP": 33,
+            "PERFEPP1": 33
+          },
+          "gameMode": 1,
+          "step": "burst"
+        },
+        {
+          "kind": "parking",
+          "label": "stock",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 4,
+            "CPMINCORES1": 0,
+            "PERFEPP": 33,
+            "PERFEPP1": 33
+          },
+          "gameMode": 1,
+          "step": "game"
+        },
+        {
+          "kind": "parking",
+          "label": "gm-off-stock",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 4,
+            "CPMINCORES1": 0,
+            "PERFEPP": 33,
+            "PERFEPP1": 33
+          },
+          "gameMode": 0,
+          "step": "game"
+        },
+        {
+          "kind": "parking",
+          "label": "gm-off-epp",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 4,
+            "CPMINCORES1": 0,
+            "PERFEPP": 0,
+            "PERFEPP1": 0
+          },
+          "gameMode": 0,
+          "step": "game"
+        }
+      ]
+    },
+    {
+      "states": [
+        {
+          "kind": "parking",
+          "label": "cap-stock",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 4,
+            "CPMINCORES1": 0,
+            "PERFEPP": 33,
+            "PERFEPP1": 33
+          },
+          "gameMode": 1,
+          "fpsMax": 144,
+          "step": "game"
+        },
+        {
+          "kind": "parking",
+          "label": "cap-min",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 100,
+            "CPMINCORES1": 100,
+            "PERFEPP": 33,
+            "PERFEPP1": 33
+          },
+          "gameMode": 1,
+          "fpsMax": 144,
+          "step": "game"
+        },
+        {
+          "kind": "parking",
+          "label": "min-epp",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 100,
+            "CPMINCORES1": 100,
+            "PERFEPP": 0,
+            "PERFEPP1": 0
+          },
+          "gameMode": 1,
+          "step": "burst"
+        },
+        {
+          "kind": "parking",
+          "label": "min-epp",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 100,
+            "CPMINCORES1": 100,
+            "PERFEPP": 0,
+            "PERFEPP1": 0
+          },
+          "gameMode": 1,
+          "step": "game"
+        },
+        {
+          "kind": "parking",
+          "label": "cap-min-epp",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 100,
+            "CPMINCORES1": 100,
+            "PERFEPP": 0,
+            "PERFEPP1": 0
+          },
+          "gameMode": 1,
+          "fpsMax": 144,
+          "step": "game"
+        },
+        {
+          "kind": "parking",
+          "label": "epp",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 4,
+            "CPMINCORES1": 0,
+            "PERFEPP": 0,
+            "PERFEPP1": 0
+          },
+          "gameMode": 1,
+          "step": "burst"
+        },
+        {
+          "kind": "parking",
+          "label": "epp",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 4,
+            "CPMINCORES1": 0,
+            "PERFEPP": 0,
+            "PERFEPP1": 0
+          },
+          "gameMode": 1,
+          "step": "game"
+        },
+        {
+          "kind": "parking",
+          "label": "gm-off-stock",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 4,
+            "CPMINCORES1": 0,
+            "PERFEPP": 33,
+            "PERFEPP1": 33
+          },
+          "gameMode": 0,
+          "step": "game"
+        },
+        {
+          "kind": "parking",
+          "label": "min",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 100,
+            "CPMINCORES1": 100,
+            "PERFEPP": 33,
+            "PERFEPP1": 33
+          },
+          "gameMode": 1,
+          "step": "burst"
+        },
+        {
+          "kind": "parking",
+          "label": "min",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 100,
+            "CPMINCORES1": 100,
+            "PERFEPP": 33,
+            "PERFEPP1": 33
+          },
+          "gameMode": 1,
+          "step": "game"
+        },
+        {
+          "kind": "parking",
+          "label": "gm-off-epp",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 4,
+            "CPMINCORES1": 0,
+            "PERFEPP": 0,
+            "PERFEPP1": 0
+          },
+          "gameMode": 0,
+          "step": "game"
+        },
+        {
+          "kind": "parking",
+          "label": "stock",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 4,
+            "CPMINCORES1": 0,
+            "PERFEPP": 33,
+            "PERFEPP1": 33
+          },
+          "gameMode": 1,
+          "step": "burst"
+        },
+        {
+          "kind": "parking",
+          "label": "stock",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 4,
+            "CPMINCORES1": 0,
+            "PERFEPP": 33,
+            "PERFEPP1": 33
+          },
+          "gameMode": 1,
+          "step": "game"
+        }
+      ]
+    },
+    {
+      "states": [
+        {
+          "kind": "parking",
+          "label": "cap-min",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 100,
+            "CPMINCORES1": 100,
+            "PERFEPP": 33,
+            "PERFEPP1": 33
+          },
+          "gameMode": 1,
+          "fpsMax": 144,
+          "step": "game"
+        },
+        {
+          "kind": "parking",
+          "label": "cap-min-epp",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 100,
+            "CPMINCORES1": 100,
+            "PERFEPP": 0,
+            "PERFEPP1": 0
+          },
+          "gameMode": 1,
+          "fpsMax": 144,
+          "step": "game"
+        },
+        {
+          "kind": "parking",
+          "label": "cap-stock",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 4,
+            "CPMINCORES1": 0,
+            "PERFEPP": 33,
+            "PERFEPP1": 33
+          },
+          "gameMode": 1,
+          "fpsMax": 144,
+          "step": "game"
+        },
+        {
+          "kind": "parking",
+          "label": "gm-off-stock",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 4,
+            "CPMINCORES1": 0,
+            "PERFEPP": 33,
+            "PERFEPP1": 33
+          },
+          "gameMode": 0,
+          "step": "game"
+        },
+        {
+          "kind": "parking",
+          "label": "min-epp",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 100,
+            "CPMINCORES1": 100,
+            "PERFEPP": 0,
+            "PERFEPP1": 0
+          },
+          "gameMode": 1,
+          "step": "burst"
+        },
+        {
+          "kind": "parking",
+          "label": "min-epp",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 100,
+            "CPMINCORES1": 100,
+            "PERFEPP": 0,
+            "PERFEPP1": 0
+          },
+          "gameMode": 1,
+          "step": "game"
+        },
+        {
+          "kind": "parking",
+          "label": "gm-off-epp",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 4,
+            "CPMINCORES1": 0,
+            "PERFEPP": 0,
+            "PERFEPP1": 0
+          },
+          "gameMode": 0,
+          "step": "game"
+        },
+        {
+          "kind": "parking",
+          "label": "epp",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 4,
+            "CPMINCORES1": 0,
+            "PERFEPP": 0,
+            "PERFEPP1": 0
+          },
+          "gameMode": 1,
+          "step": "burst"
+        },
+        {
+          "kind": "parking",
+          "label": "epp",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 4,
+            "CPMINCORES1": 0,
+            "PERFEPP": 0,
+            "PERFEPP1": 0
+          },
+          "gameMode": 1,
+          "step": "game"
+        },
+        {
+          "kind": "parking",
+          "label": "stock",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 4,
+            "CPMINCORES1": 0,
+            "PERFEPP": 33,
+            "PERFEPP1": 33
+          },
+          "gameMode": 1,
+          "step": "burst"
+        },
+        {
+          "kind": "parking",
+          "label": "stock",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 4,
+            "CPMINCORES1": 0,
+            "PERFEPP": 33,
+            "PERFEPP1": 33
+          },
+          "gameMode": 1,
+          "step": "game"
+        },
+        {
+          "kind": "parking",
+          "label": "min",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 100,
+            "CPMINCORES1": 100,
+            "PERFEPP": 33,
+            "PERFEPP1": 33
+          },
+          "gameMode": 1,
+          "step": "burst"
+        },
+        {
+          "kind": "parking",
+          "label": "min",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 100,
+            "CPMINCORES1": 100,
+            "PERFEPP": 33,
+            "PERFEPP1": 33
+          },
+          "gameMode": 1,
+          "step": "game"
+        }
+      ]
+    },
+    {
+      "states": [
+        {
+          "kind": "parking",
+          "label": "cap-min-epp",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 100,
+            "CPMINCORES1": 100,
+            "PERFEPP": 0,
+            "PERFEPP1": 0
+          },
+          "gameMode": 1,
+          "fpsMax": 144,
+          "step": "game"
+        },
+        {
+          "kind": "parking",
+          "label": "gm-off-stock",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 4,
+            "CPMINCORES1": 0,
+            "PERFEPP": 33,
+            "PERFEPP1": 33
+          },
+          "gameMode": 0,
+          "step": "game"
+        },
+        {
+          "kind": "parking",
+          "label": "cap-min",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 100,
+            "CPMINCORES1": 100,
+            "PERFEPP": 33,
+            "PERFEPP1": 33
+          },
+          "gameMode": 1,
+          "fpsMax": 144,
+          "step": "game"
+        },
+        {
+          "kind": "parking",
+          "label": "gm-off-epp",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 4,
+            "CPMINCORES1": 0,
+            "PERFEPP": 0,
+            "PERFEPP1": 0
+          },
+          "gameMode": 0,
+          "step": "game"
+        },
+        {
+          "kind": "parking",
+          "label": "cap-stock",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 4,
+            "CPMINCORES1": 0,
+            "PERFEPP": 33,
+            "PERFEPP1": 33
+          },
+          "gameMode": 1,
+          "fpsMax": 144,
+          "step": "game"
+        },
+        {
+          "kind": "parking",
+          "label": "stock",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 4,
+            "CPMINCORES1": 0,
+            "PERFEPP": 33,
+            "PERFEPP1": 33
+          },
+          "gameMode": 1,
+          "step": "burst"
+        },
+        {
+          "kind": "parking",
+          "label": "stock",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 4,
+            "CPMINCORES1": 0,
+            "PERFEPP": 33,
+            "PERFEPP1": 33
+          },
+          "gameMode": 1,
+          "step": "game"
+        },
+        {
+          "kind": "parking",
+          "label": "min-epp",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 100,
+            "CPMINCORES1": 100,
+            "PERFEPP": 0,
+            "PERFEPP1": 0
+          },
+          "gameMode": 1,
+          "step": "burst"
+        },
+        {
+          "kind": "parking",
+          "label": "min-epp",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 100,
+            "CPMINCORES1": 100,
+            "PERFEPP": 0,
+            "PERFEPP1": 0
+          },
+          "gameMode": 1,
+          "step": "game"
+        },
+        {
+          "kind": "parking",
+          "label": "min",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 100,
+            "CPMINCORES1": 100,
+            "PERFEPP": 33,
+            "PERFEPP1": 33
+          },
+          "gameMode": 1,
+          "step": "burst"
+        },
+        {
+          "kind": "parking",
+          "label": "min",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 100,
+            "CPMINCORES1": 100,
+            "PERFEPP": 33,
+            "PERFEPP1": 33
+          },
+          "gameMode": 1,
+          "step": "game"
+        },
+        {
+          "kind": "parking",
+          "label": "epp",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 4,
+            "CPMINCORES1": 0,
+            "PERFEPP": 0,
+            "PERFEPP1": 0
+          },
+          "gameMode": 1,
+          "step": "burst"
+        },
+        {
+          "kind": "parking",
+          "label": "epp",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 4,
+            "CPMINCORES1": 0,
+            "PERFEPP": 0,
+            "PERFEPP1": 0
+          },
+          "gameMode": 1,
+          "step": "game"
+        }
+      ]
+    },
+    {
+      "states": [
+        {
+          "kind": "parking",
+          "label": "gm-off-stock",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 4,
+            "CPMINCORES1": 0,
+            "PERFEPP": 33,
+            "PERFEPP1": 33
+          },
+          "gameMode": 0,
+          "step": "game"
+        },
+        {
+          "kind": "parking",
+          "label": "gm-off-epp",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 4,
+            "CPMINCORES1": 0,
+            "PERFEPP": 0,
+            "PERFEPP1": 0
+          },
+          "gameMode": 0,
+          "step": "game"
+        },
+        {
+          "kind": "parking",
+          "label": "cap-min-epp",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 100,
+            "CPMINCORES1": 100,
+            "PERFEPP": 0,
+            "PERFEPP1": 0
+          },
+          "gameMode": 1,
+          "fpsMax": 144,
+          "step": "game"
+        },
+        {
+          "kind": "parking",
+          "label": "stock",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 4,
+            "CPMINCORES1": 0,
+            "PERFEPP": 33,
+            "PERFEPP1": 33
+          },
+          "gameMode": 1,
+          "step": "burst"
+        },
+        {
+          "kind": "parking",
+          "label": "stock",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 4,
+            "CPMINCORES1": 0,
+            "PERFEPP": 33,
+            "PERFEPP1": 33
+          },
+          "gameMode": 1,
+          "step": "game"
+        },
+        {
+          "kind": "parking",
+          "label": "cap-min",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 100,
+            "CPMINCORES1": 100,
+            "PERFEPP": 33,
+            "PERFEPP1": 33
+          },
+          "gameMode": 1,
+          "fpsMax": 144,
+          "step": "game"
+        },
+        {
+          "kind": "parking",
+          "label": "min",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 100,
+            "CPMINCORES1": 100,
+            "PERFEPP": 33,
+            "PERFEPP1": 33
+          },
+          "gameMode": 1,
+          "step": "burst"
+        },
+        {
+          "kind": "parking",
+          "label": "min",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 100,
+            "CPMINCORES1": 100,
+            "PERFEPP": 33,
+            "PERFEPP1": 33
+          },
+          "gameMode": 1,
+          "step": "game"
+        },
+        {
+          "kind": "parking",
+          "label": "cap-stock",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 4,
+            "CPMINCORES1": 0,
+            "PERFEPP": 33,
+            "PERFEPP1": 33
+          },
+          "gameMode": 1,
+          "fpsMax": 144,
+          "step": "game"
+        },
+        {
+          "kind": "parking",
+          "label": "epp",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 4,
+            "CPMINCORES1": 0,
+            "PERFEPP": 0,
+            "PERFEPP1": 0
+          },
+          "gameMode": 1,
+          "step": "burst"
+        },
+        {
+          "kind": "parking",
+          "label": "epp",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 4,
+            "CPMINCORES1": 0,
+            "PERFEPP": 0,
+            "PERFEPP1": 0
+          },
+          "gameMode": 1,
+          "step": "game"
+        },
+        {
+          "kind": "parking",
+          "label": "min-epp",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 100,
+            "CPMINCORES1": 100,
+            "PERFEPP": 0,
+            "PERFEPP1": 0
+          },
+          "gameMode": 1,
+          "step": "burst"
+        },
+        {
+          "kind": "parking",
+          "label": "min-epp",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 100,
+            "CPMINCORES1": 100,
+            "PERFEPP": 0,
+            "PERFEPP1": 0
+          },
+          "gameMode": 1,
+          "step": "game"
+        }
+      ]
+    },
+    {
+      "states": [
+        {
+          "kind": "parking",
+          "label": "gm-off-epp",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 4,
+            "CPMINCORES1": 0,
+            "PERFEPP": 0,
+            "PERFEPP1": 0
+          },
+          "gameMode": 0,
+          "step": "game"
+        },
+        {
+          "kind": "parking",
+          "label": "stock",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 4,
+            "CPMINCORES1": 0,
+            "PERFEPP": 33,
+            "PERFEPP1": 33
+          },
+          "gameMode": 1,
+          "step": "burst"
+        },
+        {
+          "kind": "parking",
+          "label": "stock",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 4,
+            "CPMINCORES1": 0,
+            "PERFEPP": 33,
+            "PERFEPP1": 33
+          },
+          "gameMode": 1,
+          "step": "game"
+        },
+        {
+          "kind": "parking",
+          "label": "gm-off-stock",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 4,
+            "CPMINCORES1": 0,
+            "PERFEPP": 33,
+            "PERFEPP1": 33
+          },
+          "gameMode": 0,
+          "step": "game"
+        },
+        {
+          "kind": "parking",
+          "label": "min",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 100,
+            "CPMINCORES1": 100,
+            "PERFEPP": 33,
+            "PERFEPP1": 33
+          },
+          "gameMode": 1,
+          "step": "burst"
+        },
+        {
+          "kind": "parking",
+          "label": "min",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 100,
+            "CPMINCORES1": 100,
+            "PERFEPP": 33,
+            "PERFEPP1": 33
+          },
+          "gameMode": 1,
+          "step": "game"
+        },
+        {
+          "kind": "parking",
+          "label": "cap-min-epp",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 100,
+            "CPMINCORES1": 100,
+            "PERFEPP": 0,
+            "PERFEPP1": 0
+          },
+          "gameMode": 1,
+          "fpsMax": 144,
+          "step": "game"
+        },
+        {
+          "kind": "parking",
+          "label": "epp",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 4,
+            "CPMINCORES1": 0,
+            "PERFEPP": 0,
+            "PERFEPP1": 0
+          },
+          "gameMode": 1,
+          "step": "burst"
+        },
+        {
+          "kind": "parking",
+          "label": "epp",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 4,
+            "CPMINCORES1": 0,
+            "PERFEPP": 0,
+            "PERFEPP1": 0
+          },
+          "gameMode": 1,
+          "step": "game"
+        },
+        {
+          "kind": "parking",
+          "label": "cap-min",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 100,
+            "CPMINCORES1": 100,
+            "PERFEPP": 33,
+            "PERFEPP1": 33
+          },
+          "gameMode": 1,
+          "fpsMax": 144,
+          "step": "game"
+        },
+        {
+          "kind": "parking",
+          "label": "min-epp",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 100,
+            "CPMINCORES1": 100,
+            "PERFEPP": 0,
+            "PERFEPP1": 0
+          },
+          "gameMode": 1,
+          "step": "burst"
+        },
+        {
+          "kind": "parking",
+          "label": "min-epp",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 100,
+            "CPMINCORES1": 100,
+            "PERFEPP": 0,
+            "PERFEPP1": 0
+          },
+          "gameMode": 1,
+          "step": "game"
+        },
+        {
+          "kind": "parking",
+          "label": "cap-stock",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 4,
+            "CPMINCORES1": 0,
+            "PERFEPP": 33,
+            "PERFEPP1": 33
+          },
+          "gameMode": 1,
+          "fpsMax": 144,
+          "step": "game"
+        }
+      ]
+    },
+    {
+      "states": [
+        {
+          "kind": "parking",
+          "label": "cap-min",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 100,
+            "CPMINCORES1": 100,
+            "PERFEPP": 33,
+            "PERFEPP1": 33
+          },
+          "gameMode": 1,
+          "fpsMax": 144,
+          "step": "game"
+        },
+        {
+          "kind": "parking",
+          "label": "cap-stock",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 4,
+            "CPMINCORES1": 0,
+            "PERFEPP": 33,
+            "PERFEPP1": 33
+          },
+          "gameMode": 1,
+          "fpsMax": 144,
+          "step": "game"
+        },
+        {
+          "kind": "parking",
+          "label": "cap-min-epp",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 100,
+            "CPMINCORES1": 100,
+            "PERFEPP": 0,
+            "PERFEPP1": 0
+          },
+          "gameMode": 1,
+          "fpsMax": 144,
+          "step": "game"
+        },
+        {
+          "kind": "parking",
+          "label": "min-epp",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 100,
+            "CPMINCORES1": 100,
+            "PERFEPP": 0,
+            "PERFEPP1": 0
+          },
+          "gameMode": 1,
+          "step": "burst"
+        },
+        {
+          "kind": "parking",
+          "label": "min-epp",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 100,
+            "CPMINCORES1": 100,
+            "PERFEPP": 0,
+            "PERFEPP1": 0
+          },
+          "gameMode": 1,
+          "step": "game"
+        },
+        {
+          "kind": "parking",
+          "label": "gm-off-stock",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 4,
+            "CPMINCORES1": 0,
+            "PERFEPP": 33,
+            "PERFEPP1": 33
+          },
+          "gameMode": 0,
+          "step": "game"
+        },
+        {
+          "kind": "parking",
+          "label": "epp",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 4,
+            "CPMINCORES1": 0,
+            "PERFEPP": 0,
+            "PERFEPP1": 0
+          },
+          "gameMode": 1,
+          "step": "burst"
+        },
+        {
+          "kind": "parking",
+          "label": "epp",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 4,
+            "CPMINCORES1": 0,
+            "PERFEPP": 0,
+            "PERFEPP1": 0
+          },
+          "gameMode": 1,
+          "step": "game"
+        },
+        {
+          "kind": "parking",
+          "label": "gm-off-epp",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 4,
+            "CPMINCORES1": 0,
+            "PERFEPP": 0,
+            "PERFEPP1": 0
+          },
+          "gameMode": 0,
+          "step": "game"
+        },
+        {
+          "kind": "parking",
+          "label": "min",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 100,
+            "CPMINCORES1": 100,
+            "PERFEPP": 33,
+            "PERFEPP1": 33
+          },
+          "gameMode": 1,
+          "step": "burst"
+        },
+        {
+          "kind": "parking",
+          "label": "min",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 100,
+            "CPMINCORES1": 100,
+            "PERFEPP": 33,
+            "PERFEPP1": 33
+          },
+          "gameMode": 1,
+          "step": "game"
+        },
+        {
+          "kind": "parking",
+          "label": "stock",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 4,
+            "CPMINCORES1": 0,
+            "PERFEPP": 33,
+            "PERFEPP1": 33
+          },
+          "gameMode": 1,
+          "step": "burst"
+        },
+        {
+          "kind": "parking",
+          "label": "stock",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 4,
+            "CPMINCORES1": 0,
+            "PERFEPP": 33,
+            "PERFEPP1": 33
+          },
+          "gameMode": 1,
+          "step": "game"
+        }
+      ]
+    },
+    {
+      "states": [
+        {
+          "kind": "parking",
+          "label": "cap-min-epp",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 100,
+            "CPMINCORES1": 100,
+            "PERFEPP": 0,
+            "PERFEPP1": 0
+          },
+          "gameMode": 1,
+          "fpsMax": 144,
+          "step": "game"
+        },
+        {
+          "kind": "parking",
+          "label": "cap-min",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 100,
+            "CPMINCORES1": 100,
+            "PERFEPP": 33,
+            "PERFEPP1": 33
+          },
+          "gameMode": 1,
+          "fpsMax": 144,
+          "step": "game"
+        },
+        {
+          "kind": "parking",
+          "label": "gm-off-stock",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 4,
+            "CPMINCORES1": 0,
+            "PERFEPP": 33,
+            "PERFEPP1": 33
+          },
+          "gameMode": 0,
+          "step": "game"
+        },
+        {
+          "kind": "parking",
+          "label": "cap-stock",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 4,
+            "CPMINCORES1": 0,
+            "PERFEPP": 33,
+            "PERFEPP1": 33
+          },
+          "gameMode": 1,
+          "fpsMax": 144,
+          "step": "game"
+        },
+        {
+          "kind": "parking",
+          "label": "gm-off-epp",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 4,
+            "CPMINCORES1": 0,
+            "PERFEPP": 0,
+            "PERFEPP1": 0
+          },
+          "gameMode": 0,
+          "step": "game"
+        },
+        {
+          "kind": "parking",
+          "label": "min-epp",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 100,
+            "CPMINCORES1": 100,
+            "PERFEPP": 0,
+            "PERFEPP1": 0
+          },
+          "gameMode": 1,
+          "step": "burst"
+        },
+        {
+          "kind": "parking",
+          "label": "min-epp",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 100,
+            "CPMINCORES1": 100,
+            "PERFEPP": 0,
+            "PERFEPP1": 0
+          },
+          "gameMode": 1,
+          "step": "game"
+        },
+        {
+          "kind": "parking",
+          "label": "stock",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 4,
+            "CPMINCORES1": 0,
+            "PERFEPP": 33,
+            "PERFEPP1": 33
+          },
+          "gameMode": 1,
+          "step": "burst"
+        },
+        {
+          "kind": "parking",
+          "label": "stock",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 4,
+            "CPMINCORES1": 0,
+            "PERFEPP": 33,
+            "PERFEPP1": 33
+          },
+          "gameMode": 1,
+          "step": "game"
+        },
+        {
+          "kind": "parking",
+          "label": "epp",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 4,
+            "CPMINCORES1": 0,
+            "PERFEPP": 0,
+            "PERFEPP1": 0
+          },
+          "gameMode": 1,
+          "step": "burst"
+        },
+        {
+          "kind": "parking",
+          "label": "epp",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 4,
+            "CPMINCORES1": 0,
+            "PERFEPP": 0,
+            "PERFEPP1": 0
+          },
+          "gameMode": 1,
+          "step": "game"
+        },
+        {
+          "kind": "parking",
+          "label": "min",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 100,
+            "CPMINCORES1": 100,
+            "PERFEPP": 33,
+            "PERFEPP1": 33
+          },
+          "gameMode": 1,
+          "step": "burst"
+        },
+        {
+          "kind": "parking",
+          "label": "min",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 100,
+            "CPMINCORES1": 100,
+            "PERFEPP": 33,
+            "PERFEPP1": 33
+          },
+          "gameMode": 1,
+          "step": "game"
+        }
+      ]
+    },
+    {
+      "states": [
+        {
+          "kind": "parking",
+          "label": "gm-off-stock",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 4,
+            "CPMINCORES1": 0,
+            "PERFEPP": 33,
+            "PERFEPP1": 33
+          },
+          "gameMode": 0,
+          "step": "game"
+        },
+        {
+          "kind": "parking",
+          "label": "cap-min-epp",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 100,
+            "CPMINCORES1": 100,
+            "PERFEPP": 0,
+            "PERFEPP1": 0
+          },
+          "gameMode": 1,
+          "fpsMax": 144,
+          "step": "game"
+        },
+        {
+          "kind": "parking",
+          "label": "gm-off-epp",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 4,
+            "CPMINCORES1": 0,
+            "PERFEPP": 0,
+            "PERFEPP1": 0
+          },
+          "gameMode": 0,
+          "step": "game"
+        },
+        {
+          "kind": "parking",
+          "label": "cap-min",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 100,
+            "CPMINCORES1": 100,
+            "PERFEPP": 33,
+            "PERFEPP1": 33
+          },
+          "gameMode": 1,
+          "fpsMax": 144,
+          "step": "game"
+        },
+        {
+          "kind": "parking",
+          "label": "stock",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 4,
+            "CPMINCORES1": 0,
+            "PERFEPP": 33,
+            "PERFEPP1": 33
+          },
+          "gameMode": 1,
+          "step": "burst"
+        },
+        {
+          "kind": "parking",
+          "label": "stock",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 4,
+            "CPMINCORES1": 0,
+            "PERFEPP": 33,
+            "PERFEPP1": 33
+          },
+          "gameMode": 1,
+          "step": "game"
+        },
+        {
+          "kind": "parking",
+          "label": "cap-stock",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 4,
+            "CPMINCORES1": 0,
+            "PERFEPP": 33,
+            "PERFEPP1": 33
+          },
+          "gameMode": 1,
+          "fpsMax": 144,
+          "step": "game"
+        },
+        {
+          "kind": "parking",
+          "label": "min",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 100,
+            "CPMINCORES1": 100,
+            "PERFEPP": 33,
+            "PERFEPP1": 33
+          },
+          "gameMode": 1,
+          "step": "burst"
+        },
+        {
+          "kind": "parking",
+          "label": "min",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 100,
+            "CPMINCORES1": 100,
+            "PERFEPP": 33,
+            "PERFEPP1": 33
+          },
+          "gameMode": 1,
+          "step": "game"
+        },
+        {
+          "kind": "parking",
+          "label": "min-epp",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 100,
+            "CPMINCORES1": 100,
+            "PERFEPP": 0,
+            "PERFEPP1": 0
+          },
+          "gameMode": 1,
+          "step": "burst"
+        },
+        {
+          "kind": "parking",
+          "label": "min-epp",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 100,
+            "CPMINCORES1": 100,
+            "PERFEPP": 0,
+            "PERFEPP1": 0
+          },
+          "gameMode": 1,
+          "step": "game"
+        },
+        {
+          "kind": "parking",
+          "label": "epp",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 4,
+            "CPMINCORES1": 0,
+            "PERFEPP": 0,
+            "PERFEPP1": 0
+          },
+          "gameMode": 1,
+          "step": "burst"
+        },
+        {
+          "kind": "parking",
+          "label": "epp",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 4,
+            "CPMINCORES1": 0,
+            "PERFEPP": 0,
+            "PERFEPP1": 0
+          },
+          "gameMode": 1,
+          "step": "game"
+        }
+      ]
+    },
+    {
+      "states": [
+        {
+          "kind": "parking",
+          "label": "gm-off-epp",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 4,
+            "CPMINCORES1": 0,
+            "PERFEPP": 0,
+            "PERFEPP1": 0
+          },
+          "gameMode": 0,
+          "step": "game"
+        },
+        {
+          "kind": "parking",
+          "label": "gm-off-stock",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 4,
+            "CPMINCORES1": 0,
+            "PERFEPP": 33,
+            "PERFEPP1": 33
+          },
+          "gameMode": 0,
+          "step": "game"
+        },
+        {
+          "kind": "parking",
+          "label": "stock",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 4,
+            "CPMINCORES1": 0,
+            "PERFEPP": 33,
+            "PERFEPP1": 33
+          },
+          "gameMode": 1,
+          "step": "burst"
+        },
+        {
+          "kind": "parking",
+          "label": "stock",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 4,
+            "CPMINCORES1": 0,
+            "PERFEPP": 33,
+            "PERFEPP1": 33
+          },
+          "gameMode": 1,
+          "step": "game"
+        },
+        {
+          "kind": "parking",
+          "label": "cap-min-epp",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 100,
+            "CPMINCORES1": 100,
+            "PERFEPP": 0,
+            "PERFEPP1": 0
+          },
+          "gameMode": 1,
+          "fpsMax": 144,
+          "step": "game"
+        },
+        {
+          "kind": "parking",
+          "label": "min",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 100,
+            "CPMINCORES1": 100,
+            "PERFEPP": 33,
+            "PERFEPP1": 33
+          },
+          "gameMode": 1,
+          "step": "burst"
+        },
+        {
+          "kind": "parking",
+          "label": "min",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 100,
+            "CPMINCORES1": 100,
+            "PERFEPP": 33,
+            "PERFEPP1": 33
+          },
+          "gameMode": 1,
+          "step": "game"
+        },
+        {
+          "kind": "parking",
+          "label": "cap-min",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 100,
+            "CPMINCORES1": 100,
+            "PERFEPP": 33,
+            "PERFEPP1": 33
+          },
+          "gameMode": 1,
+          "fpsMax": 144,
+          "step": "game"
+        },
+        {
+          "kind": "parking",
+          "label": "epp",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 4,
+            "CPMINCORES1": 0,
+            "PERFEPP": 0,
+            "PERFEPP1": 0
+          },
+          "gameMode": 1,
+          "step": "burst"
+        },
+        {
+          "kind": "parking",
+          "label": "epp",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 4,
+            "CPMINCORES1": 0,
+            "PERFEPP": 0,
+            "PERFEPP1": 0
+          },
+          "gameMode": 1,
+          "step": "game"
+        },
+        {
+          "kind": "parking",
+          "label": "cap-stock",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 4,
+            "CPMINCORES1": 0,
+            "PERFEPP": 33,
+            "PERFEPP1": 33
+          },
+          "gameMode": 1,
+          "fpsMax": 144,
+          "step": "game"
+        },
+        {
+          "kind": "parking",
+          "label": "min-epp",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 100,
+            "CPMINCORES1": 100,
+            "PERFEPP": 0,
+            "PERFEPP1": 0
+          },
+          "gameMode": 1,
+          "step": "burst"
+        },
+        {
+          "kind": "parking",
+          "label": "min-epp",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 100,
+            "CPMINCORES1": 100,
+            "PERFEPP": 0,
+            "PERFEPP1": 0
+          },
+          "gameMode": 1,
+          "step": "game"
+        }
+      ]
+    },
+    {
+      "states": [
+        {
+          "kind": "parking",
+          "label": "stock",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 4,
+            "CPMINCORES1": 0,
+            "PERFEPP": 33,
+            "PERFEPP1": 33
+          },
+          "gameMode": 1,
+          "step": "burst"
+        },
+        {
+          "kind": "parking",
+          "label": "stock",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 4,
+            "CPMINCORES1": 0,
+            "PERFEPP": 33,
+            "PERFEPP1": 33
+          },
+          "gameMode": 1,
+          "step": "game"
+        },
+        {
+          "kind": "parking",
+          "label": "gm-off-epp",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 4,
+            "CPMINCORES1": 0,
+            "PERFEPP": 0,
+            "PERFEPP1": 0
+          },
+          "gameMode": 0,
+          "step": "game"
+        },
+        {
+          "kind": "parking",
+          "label": "min",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 100,
+            "CPMINCORES1": 100,
+            "PERFEPP": 33,
+            "PERFEPP1": 33
+          },
+          "gameMode": 1,
+          "step": "burst"
+        },
+        {
+          "kind": "parking",
+          "label": "min",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 100,
+            "CPMINCORES1": 100,
+            "PERFEPP": 33,
+            "PERFEPP1": 33
+          },
+          "gameMode": 1,
+          "step": "game"
+        },
+        {
+          "kind": "parking",
+          "label": "gm-off-stock",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 4,
+            "CPMINCORES1": 0,
+            "PERFEPP": 33,
+            "PERFEPP1": 33
+          },
+          "gameMode": 0,
+          "step": "game"
+        },
+        {
+          "kind": "parking",
+          "label": "epp",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 4,
+            "CPMINCORES1": 0,
+            "PERFEPP": 0,
+            "PERFEPP1": 0
+          },
+          "gameMode": 1,
+          "step": "burst"
+        },
+        {
+          "kind": "parking",
+          "label": "epp",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 4,
+            "CPMINCORES1": 0,
+            "PERFEPP": 0,
+            "PERFEPP1": 0
+          },
+          "gameMode": 1,
+          "step": "game"
+        },
+        {
+          "kind": "parking",
+          "label": "cap-min-epp",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 100,
+            "CPMINCORES1": 100,
+            "PERFEPP": 0,
+            "PERFEPP1": 0
+          },
+          "gameMode": 1,
+          "fpsMax": 144,
+          "step": "game"
+        },
+        {
+          "kind": "parking",
+          "label": "min-epp",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 100,
+            "CPMINCORES1": 100,
+            "PERFEPP": 0,
+            "PERFEPP1": 0
+          },
+          "gameMode": 1,
+          "step": "burst"
+        },
+        {
+          "kind": "parking",
+          "label": "min-epp",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 100,
+            "CPMINCORES1": 100,
+            "PERFEPP": 0,
+            "PERFEPP1": 0
+          },
+          "gameMode": 1,
+          "step": "game"
+        },
+        {
+          "kind": "parking",
+          "label": "cap-min",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 100,
+            "CPMINCORES1": 100,
+            "PERFEPP": 33,
+            "PERFEPP1": 33
+          },
+          "gameMode": 1,
+          "fpsMax": 144,
+          "step": "game"
+        },
+        {
+          "kind": "parking",
+          "label": "cap-stock",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 4,
+            "CPMINCORES1": 0,
+            "PERFEPP": 33,
+            "PERFEPP1": 33
+          },
+          "gameMode": 1,
+          "fpsMax": 144,
+          "step": "game"
+        }
+      ]
+    },
+    {
+      "states": [
+        {
+          "kind": "parking",
+          "label": "min",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 100,
+            "CPMINCORES1": 100,
+            "PERFEPP": 33,
+            "PERFEPP1": 33
+          },
+          "gameMode": 1,
+          "step": "burst"
+        },
+        {
+          "kind": "parking",
+          "label": "min",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 100,
+            "CPMINCORES1": 100,
+            "PERFEPP": 33,
+            "PERFEPP1": 33
+          },
+          "gameMode": 1,
+          "step": "game"
+        },
+        {
+          "kind": "parking",
+          "label": "stock",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 4,
+            "CPMINCORES1": 0,
+            "PERFEPP": 33,
+            "PERFEPP1": 33
+          },
+          "gameMode": 1,
+          "step": "burst"
+        },
+        {
+          "kind": "parking",
+          "label": "stock",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 4,
+            "CPMINCORES1": 0,
+            "PERFEPP": 33,
+            "PERFEPP1": 33
+          },
+          "gameMode": 1,
+          "step": "game"
+        },
+        {
+          "kind": "parking",
+          "label": "epp",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 4,
+            "CPMINCORES1": 0,
+            "PERFEPP": 0,
+            "PERFEPP1": 0
+          },
+          "gameMode": 1,
+          "step": "burst"
+        },
+        {
+          "kind": "parking",
+          "label": "epp",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 4,
+            "CPMINCORES1": 0,
+            "PERFEPP": 0,
+            "PERFEPP1": 0
+          },
+          "gameMode": 1,
+          "step": "game"
+        },
+        {
+          "kind": "parking",
+          "label": "gm-off-epp",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 4,
+            "CPMINCORES1": 0,
+            "PERFEPP": 0,
+            "PERFEPP1": 0
+          },
+          "gameMode": 0,
+          "step": "game"
+        },
+        {
+          "kind": "parking",
+          "label": "min-epp",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 100,
+            "CPMINCORES1": 100,
+            "PERFEPP": 0,
+            "PERFEPP1": 0
+          },
+          "gameMode": 1,
+          "step": "burst"
+        },
+        {
+          "kind": "parking",
+          "label": "min-epp",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 100,
+            "CPMINCORES1": 100,
+            "PERFEPP": 0,
+            "PERFEPP1": 0
+          },
+          "gameMode": 1,
+          "step": "game"
+        },
+        {
+          "kind": "parking",
+          "label": "gm-off-stock",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 4,
+            "CPMINCORES1": 0,
+            "PERFEPP": 33,
+            "PERFEPP1": 33
+          },
+          "gameMode": 0,
+          "step": "game"
+        },
+        {
+          "kind": "parking",
+          "label": "cap-stock",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 4,
+            "CPMINCORES1": 0,
+            "PERFEPP": 33,
+            "PERFEPP1": 33
+          },
+          "gameMode": 1,
+          "fpsMax": 144,
+          "step": "game"
+        },
+        {
+          "kind": "parking",
+          "label": "cap-min-epp",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 100,
+            "CPMINCORES1": 100,
+            "PERFEPP": 0,
+            "PERFEPP1": 0
+          },
+          "gameMode": 1,
+          "fpsMax": 144,
+          "step": "game"
+        },
+        {
+          "kind": "parking",
+          "label": "cap-min",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 100,
+            "CPMINCORES1": 100,
+            "PERFEPP": 33,
+            "PERFEPP1": 33
+          },
+          "gameMode": 1,
+          "fpsMax": 144,
+          "step": "game"
+        }
+      ]
+    },
+    {
+      "states": [
+        {
+          "kind": "parking",
+          "label": "epp",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 4,
+            "CPMINCORES1": 0,
+            "PERFEPP": 0,
+            "PERFEPP1": 0
+          },
+          "gameMode": 1,
+          "step": "burst"
+        },
+        {
+          "kind": "parking",
+          "label": "epp",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 4,
+            "CPMINCORES1": 0,
+            "PERFEPP": 0,
+            "PERFEPP1": 0
+          },
+          "gameMode": 1,
+          "step": "game"
+        },
+        {
+          "kind": "parking",
+          "label": "min",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 100,
+            "CPMINCORES1": 100,
+            "PERFEPP": 33,
+            "PERFEPP1": 33
+          },
+          "gameMode": 1,
+          "step": "burst"
+        },
+        {
+          "kind": "parking",
+          "label": "min",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 100,
+            "CPMINCORES1": 100,
+            "PERFEPP": 33,
+            "PERFEPP1": 33
+          },
+          "gameMode": 1,
+          "step": "game"
+        },
+        {
+          "kind": "parking",
+          "label": "min-epp",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 100,
+            "CPMINCORES1": 100,
+            "PERFEPP": 0,
+            "PERFEPP1": 0
+          },
+          "gameMode": 1,
+          "step": "burst"
+        },
+        {
+          "kind": "parking",
+          "label": "min-epp",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 100,
+            "CPMINCORES1": 100,
+            "PERFEPP": 0,
+            "PERFEPP1": 0
+          },
+          "gameMode": 1,
+          "step": "game"
+        },
+        {
+          "kind": "parking",
+          "label": "stock",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 4,
+            "CPMINCORES1": 0,
+            "PERFEPP": 33,
+            "PERFEPP1": 33
+          },
+          "gameMode": 1,
+          "step": "burst"
+        },
+        {
+          "kind": "parking",
+          "label": "stock",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 4,
+            "CPMINCORES1": 0,
+            "PERFEPP": 33,
+            "PERFEPP1": 33
+          },
+          "gameMode": 1,
+          "step": "game"
+        },
+        {
+          "kind": "parking",
+          "label": "cap-stock",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 4,
+            "CPMINCORES1": 0,
+            "PERFEPP": 33,
+            "PERFEPP1": 33
+          },
+          "gameMode": 1,
+          "fpsMax": 144,
+          "step": "game"
+        },
+        {
+          "kind": "parking",
+          "label": "gm-off-epp",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 4,
+            "CPMINCORES1": 0,
+            "PERFEPP": 0,
+            "PERFEPP1": 0
+          },
+          "gameMode": 0,
+          "step": "game"
+        },
+        {
+          "kind": "parking",
+          "label": "cap-min",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 100,
+            "CPMINCORES1": 100,
+            "PERFEPP": 33,
+            "PERFEPP1": 33
+          },
+          "gameMode": 1,
+          "fpsMax": 144,
+          "step": "game"
+        },
+        {
+          "kind": "parking",
+          "label": "gm-off-stock",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 4,
+            "CPMINCORES1": 0,
+            "PERFEPP": 33,
+            "PERFEPP1": 33
+          },
+          "gameMode": 0,
+          "step": "game"
+        },
+        {
+          "kind": "parking",
+          "label": "cap-min-epp",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 100,
+            "CPMINCORES1": 100,
+            "PERFEPP": 0,
+            "PERFEPP1": 0
+          },
+          "gameMode": 1,
+          "fpsMax": 144,
+          "step": "game"
+        }
+      ]
+    },
+    {
+      "states": [
+        {
+          "kind": "parking",
+          "label": "min-epp",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 100,
+            "CPMINCORES1": 100,
+            "PERFEPP": 0,
+            "PERFEPP1": 0
+          },
+          "gameMode": 1,
+          "step": "burst"
+        },
+        {
+          "kind": "parking",
+          "label": "min-epp",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 100,
+            "CPMINCORES1": 100,
+            "PERFEPP": 0,
+            "PERFEPP1": 0
+          },
+          "gameMode": 1,
+          "step": "game"
+        },
+        {
+          "kind": "parking",
+          "label": "epp",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 4,
+            "CPMINCORES1": 0,
+            "PERFEPP": 0,
+            "PERFEPP1": 0
+          },
+          "gameMode": 1,
+          "step": "burst"
+        },
+        {
+          "kind": "parking",
+          "label": "epp",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 4,
+            "CPMINCORES1": 0,
+            "PERFEPP": 0,
+            "PERFEPP1": 0
+          },
+          "gameMode": 1,
+          "step": "game"
+        },
+        {
+          "kind": "parking",
+          "label": "cap-stock",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 4,
+            "CPMINCORES1": 0,
+            "PERFEPP": 33,
+            "PERFEPP1": 33
+          },
+          "gameMode": 1,
+          "fpsMax": 144,
+          "step": "game"
+        },
+        {
+          "kind": "parking",
+          "label": "min",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 100,
+            "CPMINCORES1": 100,
+            "PERFEPP": 33,
+            "PERFEPP1": 33
+          },
+          "gameMode": 1,
+          "step": "burst"
+        },
+        {
+          "kind": "parking",
+          "label": "min",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 100,
+            "CPMINCORES1": 100,
+            "PERFEPP": 33,
+            "PERFEPP1": 33
+          },
+          "gameMode": 1,
+          "step": "game"
+        },
+        {
+          "kind": "parking",
+          "label": "cap-min",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 100,
+            "CPMINCORES1": 100,
+            "PERFEPP": 33,
+            "PERFEPP1": 33
+          },
+          "gameMode": 1,
+          "fpsMax": 144,
+          "step": "game"
+        },
+        {
+          "kind": "parking",
+          "label": "stock",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 4,
+            "CPMINCORES1": 0,
+            "PERFEPP": 33,
+            "PERFEPP1": 33
+          },
+          "gameMode": 1,
+          "step": "burst"
+        },
+        {
+          "kind": "parking",
+          "label": "stock",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 4,
+            "CPMINCORES1": 0,
+            "PERFEPP": 33,
+            "PERFEPP1": 33
+          },
+          "gameMode": 1,
+          "step": "game"
+        },
+        {
+          "kind": "parking",
+          "label": "cap-min-epp",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 100,
+            "CPMINCORES1": 100,
+            "PERFEPP": 0,
+            "PERFEPP1": 0
+          },
+          "gameMode": 1,
+          "fpsMax": 144,
+          "step": "game"
+        },
+        {
+          "kind": "parking",
+          "label": "gm-off-epp",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 4,
+            "CPMINCORES1": 0,
+            "PERFEPP": 0,
+            "PERFEPP1": 0
+          },
+          "gameMode": 0,
+          "step": "game"
+        },
+        {
+          "kind": "parking",
+          "label": "gm-off-stock",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 4,
+            "CPMINCORES1": 0,
+            "PERFEPP": 33,
+            "PERFEPP1": 33
+          },
+          "gameMode": 0,
+          "step": "game"
+        }
+      ]
+    },
+    {
+      "states": [
+        {
+          "kind": "parking",
+          "label": "cap-stock",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 4,
+            "CPMINCORES1": 0,
+            "PERFEPP": 33,
+            "PERFEPP1": 33
+          },
+          "gameMode": 1,
+          "fpsMax": 144,
+          "step": "game"
+        },
+        {
+          "kind": "parking",
+          "label": "min-epp",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 100,
+            "CPMINCORES1": 100,
+            "PERFEPP": 0,
+            "PERFEPP1": 0
+          },
+          "gameMode": 1,
+          "step": "burst"
+        },
+        {
+          "kind": "parking",
+          "label": "min-epp",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 100,
+            "CPMINCORES1": 100,
+            "PERFEPP": 0,
+            "PERFEPP1": 0
+          },
+          "gameMode": 1,
+          "step": "game"
+        },
+        {
+          "kind": "parking",
+          "label": "cap-min",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 100,
+            "CPMINCORES1": 100,
+            "PERFEPP": 33,
+            "PERFEPP1": 33
+          },
+          "gameMode": 1,
+          "fpsMax": 144,
+          "step": "game"
+        },
+        {
+          "kind": "parking",
+          "label": "epp",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 4,
+            "CPMINCORES1": 0,
+            "PERFEPP": 0,
+            "PERFEPP1": 0
+          },
+          "gameMode": 1,
+          "step": "burst"
+        },
+        {
+          "kind": "parking",
+          "label": "epp",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 4,
+            "CPMINCORES1": 0,
+            "PERFEPP": 0,
+            "PERFEPP1": 0
+          },
+          "gameMode": 1,
+          "step": "game"
+        },
+        {
+          "kind": "parking",
+          "label": "cap-min-epp",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 100,
+            "CPMINCORES1": 100,
+            "PERFEPP": 0,
+            "PERFEPP1": 0
+          },
+          "gameMode": 1,
+          "fpsMax": 144,
+          "step": "game"
+        },
+        {
+          "kind": "parking",
+          "label": "min",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 100,
+            "CPMINCORES1": 100,
+            "PERFEPP": 33,
+            "PERFEPP1": 33
+          },
+          "gameMode": 1,
+          "step": "burst"
+        },
+        {
+          "kind": "parking",
+          "label": "min",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 100,
+            "CPMINCORES1": 100,
+            "PERFEPP": 33,
+            "PERFEPP1": 33
+          },
+          "gameMode": 1,
+          "step": "game"
+        },
+        {
+          "kind": "parking",
+          "label": "gm-off-stock",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 4,
+            "CPMINCORES1": 0,
+            "PERFEPP": 33,
+            "PERFEPP1": 33
+          },
+          "gameMode": 0,
+          "step": "game"
+        },
+        {
+          "kind": "parking",
+          "label": "stock",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 4,
+            "CPMINCORES1": 0,
+            "PERFEPP": 33,
+            "PERFEPP1": 33
+          },
+          "gameMode": 1,
+          "step": "burst"
+        },
+        {
+          "kind": "parking",
+          "label": "stock",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 4,
+            "CPMINCORES1": 0,
+            "PERFEPP": 33,
+            "PERFEPP1": 33
+          },
+          "gameMode": 1,
+          "step": "game"
+        },
+        {
+          "kind": "parking",
+          "label": "gm-off-epp",
+          "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "settings": {
+            "CPMAXCORES": 100,
+            "CPMINCORES": 4,
+            "CPMINCORES1": 0,
+            "PERFEPP": 0,
+            "PERFEPP1": 0
+          },
+          "gameMode": 0,
+          "step": "game"
+        }
+      ]
+    }
+  ]
+}
