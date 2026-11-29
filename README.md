@@ -150,19 +150,19 @@ Resource Monitor, CPU tab, on the same PC: seconds before the run above and a mi
 
 ## The Problem: Parked Cores and Bursty Load
 
-Windows parks cores to save power: a parked core generally gets no threads, and the cores still awake carry the load. When load rises, Windows unparks more of them, but no sooner than a policy-set number of performance check intervals (`CPIncreaseTime`), so a sudden burst lands on fewer cores first. On our i9-14900F desktop, stock Windows 11 kept 29 to 30 of 32 threads parked at desktop idle, and the last thread of a sudden burst woke about 16 ms late in a typical burst and up to 33 ms late. In CS2, the script's settings ran 0.34% slower than stock at the median of 8 same-boot comparisons, a gap 8 boots cannot tell apart from chance. Check yours with [`-Status`](#verify-check-if-your-cpu-cores-are-parked) before you change anything.
+Windows parks cores to save power: a parked core generally gets no threads, and the cores still awake carry the load. When load rises, Windows unparks more of them, but no sooner than a policy-set number of performance check intervals (`CPIncreaseTime`), so a sudden burst lands on fewer cores first. On our i9-14900F desktop, stock Windows 11 kept 29 to 30 of 32 threads parked at desktop idle. In our test, turning parking off cut the wait for the last thread of a sudden burst from about 30 ms to about 0.3 ms, and cost uncapped CS2 about 4 fps of 724 (0.55%). Check yours with [`-Status`](#verify-check-if-your-cpu-cores-are-parked) before you change anything.
 
 ## Measured Impact
 
-100 runs on an i9-14900F (8 P + 16 E cores, Windows 11 26H2) on Windows' default Balanced plan, where this CPU's E-cores can park down to 4% and its P-cores down to 0%. Each boot ran every state of its block once, in a balanced order: 8 boots of the four normal states and 6 boots of the three forced ones, giving 8 runs per state (6 for the forced states) in Counter-Strike 2 (CPU-bound, PresentMon) and in a 32-thread burst test after 2 s of idle:
+One i9-14900F desktop (8 P + 16 E cores, Windows 11 26H2) on Windows' default Balanced plan, where this CPU's E-cores can park down to 4% and its P-cores down to 0%. 18 boots ran every state once each, in a balanced order: a 32-thread burst test after 2 s of idle, and Counter-Strike 2 measured with PresentMon, uncapped and capped at 144 fps. 7 more boots forced parking, one of them a repeat boot for a single test. The tests, margins and verdict words were committed before the series ran.
 
-| State | CS2 avg fps, median [range] | Parked before a burst, after 2 s idle | Last thread of a burst awake after, median | Bursts with a wait over 20 ms |
-|-------|-----------------------------|---------------------------------------|--------------------------------------------|-------------------------------|
-| Stock | 770.0 [764.7-774.0] | 31 of 32 | 15.9 ms | 156 of 400 |
-| After this script (min cores 100%, EPP 0) | 769.0 [756.9-773.1] | 0 | 0.26 ms | 1 of 400 |
-| Parking forced (max cores 25%) | 783.6 [776.0-792.1] | 31 of 32 | 160 ms | 300 of 300 |
+- **Parking off (`CPMINCORES` 100)** cut the wait for the last thread of a burst from about 30 ms to about 0.3 ms. Verdict: `helped`.
+- **In uncapped CS2 it cost about 4 fps of 724 (0.55%), and the 1% low got about 0.5% worse.** Verdict: `hurt`. The cost is measurable and small, smaller than the 1% and 3.3% margins set in advance.
+- **EPP 0 alone, Game Mode off, and CS2 capped at 144 fps:** `no difference` in every CS2 test.
+- **Both of the script's changes together** read like parking off alone. That row measures the script, not either setting.
+- **Parking forced (`CPMAXCORES` 25)** is a ceiling, not what a PC does by itself: there the burst wait was 160 ms against 0.3 ms with parking off.
 
-Parking is real on a stock desktop, and the script makes idle threads wake up about 60 times sooner at the median. In CS2 the script's settings ran 0.34% slower than stock at the median when compared inside the same boot, slower in 6 of 8 boots, which 8 boots cannot tell apart from chance. With the script's settings, the 1% and 0.1% lows stayed within 1% of stock in every boot. Every run, the per-frame logs and the full table of seven states: [`bench/results`](bench/results/). Full write-up and the "check your own PC in 30 seconds" guide: **[the RigPolice deep dive](https://rigpolice.com/system/articles/disable-cpu-core-parking/?utm_source=github&utm_medium=readme&utm_campaign=cpu-parking-disabler)**. Reproduce it with [`bench/parking-bench.ps1`](bench/parking-bench.ps1).
+Every run, the rules, the full tables and the per-frame logs: [`bench/results`](bench/results/). Full write-up and the "check your own PC in 30 seconds" guide: **[the RigPolice deep dive](https://rigpolice.com/system/articles/disable-cpu-core-parking/?utm_source=github&utm_medium=readme&utm_campaign=cpu-parking-disabler)**. Reproduce it with [`bench/parking-bench.ps1`](bench/parking-bench.ps1).
 
 ## Verify: Check If Your CPU Cores Are Parked
 
@@ -211,7 +211,7 @@ A Windows power-management feature: the scheduler stops placing threads on some 
 Unparking means forcing Windows to keep every core active instead of parking idle ones. This script **unparks all CPU cores** by setting Core Parking Min Cores to 100%.
 
 ### Does disabling core parking increase FPS?
-Not in our tests. On an i9-14900F, stock Windows 11 kept 29 to 30 of 32 threads parked at desktop idle, yet CS2 averaged 770 fps at stock and 769 fps after the script across 16 runs (8 per state), and inside the same boot the script's settings ran 0.34% slower at the median (see [Measured Impact](#measured-impact)). What the script does change is how fast idle threads wake up in a burst. We have not measured input lag.
+Not in our tests. On an i9-14900F, stock Windows 11 kept 29 to 30 of 32 threads parked at desktop idle, yet turning parking off cost uncapped CS2 about 4 fps of 724 (0.55%), and with CS2 capped at 144 fps the frame times showed no difference (see [Measured Impact](#measured-impact)). What it does change is how fast idle threads wake up in a burst: from about 30 ms to about 0.3 ms. We have not measured input lag.
 
 ### Is it safe to unpark CPU cores?
 Yes. It only changes power settings and writes an undo file first, so you can always roll back with `-Undo`. The possible cost is higher idle power and temperatures, which we did not measure (see [Side Effects](#side-effects)), not hardware risk.
