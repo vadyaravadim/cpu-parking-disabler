@@ -276,7 +276,12 @@ Describe 'a ceiling top-up' {
     BeforeAll {
         $script:topupReference = [decimal]'1000.01'
         $script:topupState = [decimal]'990.005'
-        $script:topupBase = New-Series -Root (Join-Path $TestDrive 'topup-base') -Series 'parking-retest-2-ceiling' -Labels $seriesDesigns['parking-retest-2-ceiling'].units -Boots 6 -Mutate {
+        $script:topupBase = New-Series -Root (Join-Path $TestDrive 'topup-base') -Series 'parking-retest-2-ceiling' -Labels $seriesDesigns['parking-retest-2-ceiling'].units -Boots 6 -MutatePlan {
+            param($plan)
+            $states = @($plan.boots[1].states)
+            [array]::Reverse($states)
+            $plan.boots[1].states = $states
+        } -Mutate {
             param($ctx)
             if ($ctx.Boot -eq 0 -and $ctx.Label -eq 'maxcores25' -and $ctx.Step -eq 'burst') { $ctx.Bench.ppm.captureChanges = 1 }
         }
@@ -341,6 +346,36 @@ Describe 'a ceiling top-up' {
         { New-SeriesReport -SeriesPath $topupBase -TopUpSeriesPath $wrongOrder -ChecksOnly } | Should -Throw '*top-up*order*'
         $wrongConstant = New-Series -Root (Join-Path $TestDrive 'topup-wrong-constant') -Series 'parking-retest-2-ceiling-topup' -Labels $seriesDesigns['parking-retest-2-ceiling'].units -Boots 1 -MutatePlan { param($plan) $plan.captureSeconds = 90 }
         { New-SeriesReport -SeriesPath $topupBase -TopUpSeriesPath $wrongConstant -ChecksOnly } | Should -Throw '*top-up*captureSeconds*'
+    }
+    It 'compares the top-up order with boot 0 of the base, not with another boot' {
+        $report = New-SeriesReport -SeriesPath $topupBase -TopUpSeriesPath $topupSeries -ChecksOnly
+        $report.Summary.analysis.rowBoots[0].boots | Should -Be 6
+    }
+    It 'applies the step checks of the base series to <Name>' -ForEach @(
+        @{ Name = 'a wrapper of another series'; Message = "*wrapper field series is 'other'*"; Mutate = { param($ctx) if ($ctx.StateIndex -eq 1) { $ctx.Wrapper.series = 'other' } } }
+        @{ Name = 'a bench without high QoS'; Message = "*bench field highQos is 'False'*"; Mutate = { param($ctx) if ($ctx.StateIndex -eq 0) { $ctx.Bench.highQos = $false } } }
+        @{ Name = 'a Game Mode registry value off the state'; Message = '*bench field autoGameModeEnabled is*the state sets Game Mode*'; Mutate = { param($ctx) if ($ctx.StateIndex -eq 1) { $ctx.Bench.autoGameModeEnabled = 1 - [int]$ctx.Bench.autoGameModeEnabled } } }
+    ) {
+        $root = New-Series -Root (Join-Path $TestDrive ('topup-step-' + ($Name -replace '[^a-z]', ''))) -Series 'parking-retest-2-ceiling-topup' -Labels $seriesDesigns['parking-retest-2-ceiling'].units -Boots 1 -Mutate $Mutate
+        { New-SeriesReport -SeriesPath $topupBase -TopUpSeriesPath $root -ChecksOnly } | Should -Throw $Message
+    }
+    It 'refuses a top-up whose plan differs from the base in any pinned field' {
+        $pinned = @((Get-Content -Raw -LiteralPath (Join-Path $topupBase 'plan.json') | ConvertFrom-Json).PSObject.Properties.Name | Where-Object { $_ -notin @('series', 'boots') })
+        (@($topUpPlanFields) | Sort-Object) -join ',' | Should -Be (($pinned | Sort-Object) -join ',')
+        foreach ($field in $topUpPlanFields) {
+            $root = New-Series -Root (Join-Path $TestDrive ('topup-field-' + $field)) -Series 'parking-retest-2-ceiling-topup' -Labels $seriesDesigns['parking-retest-2-ceiling'].units -Boots 1 -MutatePlan {
+                param($plan)
+                $plan[$field] = @('changed')
+            }
+            { New-SeriesReport -SeriesPath $topupBase -TopUpSeriesPath $root -ChecksOnly } | Should -Throw "*top-up plan field $field*"
+        }
+    }
+    It 'reports the rows and pairs found when the base burst row holds no pair' {
+        $noPair = New-Series -Root (Join-Path $TestDrive 'topup-no-pair') -Series 'parking-retest-2-ceiling' -Labels $seriesDesigns['parking-retest-2-ceiling'].units -Boots 6 -Mutate {
+            param($ctx)
+            if ($ctx.Label -eq 'maxcores25' -and $ctx.Step -eq 'burst') { $ctx.Bench.ppm.captureChanges = 1 }
+        }
+        { New-SeriesReport -SeriesPath $noPair -TopUpSeriesPath $topupSeries -ChecksOnly } | Should -Throw '*found 1 row(s) and 0 pair(s)*'
     }
     It 'checks the environment of a step whose outcome is not consumed' {
         $drifted = New-Series -Root (Join-Path $TestDrive 'topup-drifted') -Series 'parking-retest-2-ceiling-topup' -Labels $seriesDesigns['parking-retest-2-ceiling'].units -Boots 1 -Mutate {
