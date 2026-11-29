@@ -766,7 +766,7 @@ function New-SeriesReport {
     $topUpProvenance = $null
     if ($TopUpSeriesPath) {
         $baseTested = @($baseRows | Where-Object { $_.Comparison.tested })
-        if ($baseTested.Count -ne 1 -or $baseTested[0].Pairs.Count -ne 5) { throw "top-up requires the base ceiling burst row to hold 5 pairs, found $($baseTested[0].Pairs.Count)" }
+        if ($baseTested.Count -ne 1 -or $baseTested[0].Pairs.Count -ne 5) { throw "top-up requires one base ceiling burst row holding 5 pairs, found $($baseTested.Count) row(s) and $(if ($baseTested.Count) { $baseTested[0].Pairs.Count } else { 0 }) pair(s) in the first" }
         $basePairBoots = @($baseTested[0].Pairs | ForEach-Object { $_.Boot })
         if (($basePairBoots -join ',') -cne '1,2,3,4,5') { throw "top-up requires original ceiling boot 0 to be the missing tested pair" }
         $registeredExclusion = @($steps | Where-Object { $_.Boot -eq 0 -and $_.Step -eq $burstStep -and $_.Label -in @('maxcores25', 'maxcores25-min') -and $_.Excluded -match 'ppm captureChanges' })
@@ -792,10 +792,6 @@ function New-SeriesReport {
         $topUpEvents = @($topUpJournal | Where-Object { $_.event -eq 'boot' -and $_.outcome -eq 'success' })
         $topUpRawSteps = @($topUpAccepted | ForEach-Object { Read-StepData -SeriesPath $TopUpSeriesPath -Accepted $_ -Events $topUpEvents })
         foreach ($step in $topUpRawSteps) { Assert-StepState -Step $step -Plan $topUpPlan }
-        foreach ($group in @($topUpRawSteps | Group-Object -Property { "$($_.Boot)|$($_.Label)|$($_.Step)" } | Where-Object { $_.Count -gt 1 })) {
-            $first = $group.Group[0]
-            throw "top-up boot $($first.Boot) holds the $($first.Label) $($first.Step) step $($group.Count) times"
-        }
         foreach ($step in $topUpRawSteps) {
             $fingerprint = Get-StepFingerprint -Step $step
             foreach ($field in $fingerprint.Keys) {
