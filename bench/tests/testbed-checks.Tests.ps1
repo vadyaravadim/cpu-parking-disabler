@@ -66,6 +66,21 @@ Describe 'bench/results/README.md quotes the testbed checks' {
         foreach ($mainQuote in $mainQuotes) { $mainQuote | Should -Be ('{0} to {1} of {2} threads parked at desktop idle' -f $balanced[0], $balanced[-1], $cpus) }
     }
 
+    It 'takes the High performance parking minimum in the main README from the captured Microsoft package' {
+        $source = Get-Content -Path (Join-Path $checksDir 'high-performance-parking-source.txt') -Raw
+        $m = [regex]::Match($source, '(?s)<Profile SchemeAlias="HighPerformance">.*?<CPMinCores>\s*<AcValue>(\d+)</AcValue>')
+        $m.Success | Should -BeTrue
+        $minimum = [int]$m.Groups[1].Value
+        $minimum | Should -Be (Get-QhAcValue 'qh-high-performance.txt' 'CPMINCORES')
+        $source | Should -Match "ProvAcSettingIndex : $minimum\b"
+        $source | Should -Match 'ACSettingIndex\s+: 100\b'
+        $source | Should -Match 'Family 6 Model 183 Stepping'
+        $source | Should -Match 'Family 6 Model 183\.\*'
+        $balanced = [regex]::Match($source, '(?s)<Profile SchemeAlias="Balanced">.*?<CPMinCores>\s*<AcValue>(\d+)</AcValue>')
+        [int]$balanced.Groups[1].Value | Should -Be (Get-QhAcValue 'qh-balanced.txt' 'CPMINCORES')
+        $flatMainReadme.Contains(('E-cores a core parking minimum of {0}% in that plan' -f $minimum)) | Should -BeTrue
+    }
+
     It 'quotes the profile count and the Default and GameMode ids from ppm-profiles.txt' {
         $rows = @(Get-PpmProfileRow)
         $default = @($rows | Where-Object { $_.name -eq 'Default' })
