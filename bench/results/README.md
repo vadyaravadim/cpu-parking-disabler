@@ -347,7 +347,9 @@ and High performance plans do on this CPU, and a run of the published script wit
 no user value for `CPMINCORES`, `CPMINCORES1`, `PERFEPP` or `PERFEPP1` in either plan, and the script run started from
 Balanced in the same state. The PC ran everyday desktop apps during the checks, so they are not bench conditions: read the
 parked counts as a snapshot of normal idle, not as bench data. On this CPU High performance does not turn parking off.
-Windows gives it the same 4% minimum as Balanced, and at idle it parked 31 of 32 logical CPUs in our check.
+Windows gives it the same 4% minimum as Balanced, and at idle it parked 31 of 32 logical CPUs in our check. The 4%
+comes from a settings package Microsoft ships in Windows, not from a setting of ours: see
+`high-performance-parking-source.txt`. We have not repeated the check on a clean install.
 
 - `qh-balanced.txt`, `qh-high-performance.txt`: `powercfg /qh` of every processor power setting of each plan.
 - `qa-balanced.txt`, `qa-high-performance.txt`: `powercfg /qa` of the same plans, which also shows where each value
@@ -370,6 +372,9 @@ Windows gives it the same 4% minimum as Balanced, and at idle it parked 31 of 32
   (build 26300.9818), 14 of them, with the id, name and GUID of each, and the Windows Performance Recorder profile
   and commands that read them. A bench result records a profile as its id only; on this PC id 0 is `Default` and
   id 12 is `GameMode`.
+- `high-performance-parking-source.txt`: where that 4% comes from, read on 2026-12-25, on a later build than the plan
+  checks. The Microsoft package matches this desktop CPU by vendor, family and model and sets `CPMinCores` to 4 in both plans. The
+  registry holds the plan's own default, 100, next to the provisioned 4 (`ProvAcSettingIndex`).
 - `sample-run.txt`: the run quoted in the main README. The published v1.3.2 one-liner, started from an admin terminal
   on Balanced after 120 s of idle. The user folder is shown as `you`.
 - `sample-undo.txt`: `-Undo` of that run, from the saved copy of the script.

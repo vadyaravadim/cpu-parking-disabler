@@ -1,0 +1,67 @@
+# Where the High performance parking minimum comes from (read 2026-12-25)
+
+## PC
+Windows 11 26H2, build 26300.10253
+CPU identifier (HKLM\HARDWARE\DESCRIPTION\System\CentralProcessor\0): Intel64 Family 6 Model 183 Stepping 1, GenuineIntel
+PowerDeterminePlatformRoleEx: 1 (desktop)
+
+## Package
+C:\Windows\Provisioning\Packages\Power.Settings.Processor.Intel.ppkg
+Hard link: C:\Windows\WinSxS\amd64_microsoft-windows-p..ng-client-overrides_31bf3856ad364e35_10.0.26100.9818_none_b53097b1a3288a72\Power.Settings.Processor.Intel.ppkg
+SHA256: 848B3234A6D8C689DBB9180A01AC5A25284D992AD6266289102CED79A5F29DA3
+Get-AuthenticodeSignature: Valid, Catalog, IsOSBinary True, CN=Microsoft Windows, O=Microsoft Corporation, L=Redmond, S=Washington, C=US
+Package header: Name Power.Settings.Processor.Intel, Version 17.16, OwnerType Microsoft, Rank 1
+
+## customizations.xml inside the package, excerpt ("..." marks cut lines)
+        <Target Id="ProcessorTypeNonMobileRaptorLake">
+          <TargetState>
+            <Condition Name="ProcessorType" Value="pattern:(.*Family 6 Model 183.*)" />
+            <Condition Name="ProcessorVendor" Value="pattern:(^GenuineIntel$)" />
+            <Condition Name="PowerPlatformRole" Value="pattern:[^(2|8)]" />
+          </TargetState>
+          <TargetState>
+            <Condition Name="ProcessorType" Value="pattern:(.*Family 6 Model 186.*)" />
+            <Condition Name="ProcessorVendor" Value="pattern:(^GenuineIntel$)" />
+            <Condition Name="PowerPlatformRole" Value="pattern:[^(2|8)]" />
+          </TargetState>
+          <TargetState>
+            <Condition Name="ProcessorType" Value="pattern:(.*Family 6 Model 191.*)" />
+            <Condition Name="ProcessorVendor" Value="pattern:(^GenuineIntel$)" />
+            <Condition Name="PowerPlatformRole" Value="pattern:[^(2|8)]" />
+          </TargetState>
+        </Target>
+        ...
+      <Variant>
+        <TargetRefs>
+          <TargetRef Id="ProcessorTypeNonMobileRaptorLake" />
+        </TargetRefs>
+          ...
+                    <Profile SchemeAlias="Balanced">
+                      ...
+                      <Setting ProfileAlias="Default">
+                        ...
+                        <CPMinCores>
+                          <AcValue>4</AcValue>
+                          <DcValue>4</DcValue>
+                        </CPMinCores>
+                        ...
+                      </Setting>
+                      ...
+                    </Profile>
+                    <Profile SchemeAlias="HighPerformance">
+                      <Setting ProfileAlias="Default">
+                        ...
+                        <CPMinCores>
+                          <AcValue>4</AcValue>
+                          <DcValue>4</DcValue>
+                        </CPMinCores>
+                        ...
+                      </Setting>
+                    </Profile>
+
+## Registry, CPMINCORES in High performance
+HKLM\SYSTEM\CurrentControlSet\Control\Power\PowerSettings\54533251-82be-4824-96c1-47b60b740d00\0cc5b647-c1df-4637-891a-dec35c318583\DefaultPowerSchemeValues\8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c
+ACSettingIndex     : 100
+DCSettingIndex     : 100
+ProvAcSettingIndex : 4
+ProvDcSettingIndex : 4
