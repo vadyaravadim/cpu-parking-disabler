@@ -4,8 +4,10 @@
 
 **Check whether Windows parks your cores. Unpark every core with one command.**
 
-Disables CPU core parking (a.k.a. **unparking your CPU cores**) and sets Energy Performance Preference to maximum on Windows 10/11.
-Zero install. Zero dependencies. Shows the parked-core count before and after. Built-in undo.
+A PowerShell script for Windows 10/11 that disables CPU core parking (**unparks all CPU cores**) and sets Energy Performance Preference (EPP) to maximum performance.
+No install, no dependencies, nothing left running. Shows the parked-core count before and after. Built-in undo.
+
+**Measured on one i9-14900F:** with parking off, in a synthetic 32-thread burst after 2 s of idle, the last thread started after about 0.3 ms instead of about 30 ms. Uncapped CS2 lost about 4 fps of 724 (0.55%), so do not expect more FPS. [See the results](#measured-impact).
 
 [![ci](https://img.shields.io/github/actions/workflow/status/vadyaravadim/cpu-parking-disabler/ci.yml?label=ci&logo=powershell)](https://github.com/vadyaravadim/cpu-parking-disabler/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
@@ -150,7 +152,7 @@ Resource Monitor, CPU tab, on the same PC: seconds before the run above and a mi
 
 ## The Problem: Parked Cores and Bursty Load
 
-Windows parks cores to save power: a parked core generally gets no threads, and the cores still awake carry the load. When load rises, Windows unparks more of them, but no sooner than a policy-set number of performance check intervals (`CPIncreaseTime`), so a sudden burst lands on fewer cores first. On our i9-14900F desktop, stock Windows 11 kept 29 to 30 of 32 threads parked at desktop idle. In our test, turning parking off cut the wait for the last thread of a sudden burst from about 30 ms to about 0.3 ms, and cost uncapped CS2 about 4 fps of 724 (0.55%). Check yours with [`-Status`](#verify-check-if-your-cpu-cores-are-parked) before you change anything.
+Windows parks cores to save power: a parked core generally gets no threads, and the cores still awake carry the load. When load rises, Windows unparks more of them, but no sooner than a policy-set number of performance check intervals (`CPIncreaseTime`), so a sudden burst lands on fewer cores first. On our i9-14900F desktop, Windows 11 on its default Balanced plan kept 29 to 30 of 32 threads parked at desktop idle. [Measured Impact](#measured-impact) shows what changed when we turned parking off. Check yours with [`-Status`](#verify-check-if-your-cpu-cores-are-parked) before you change anything.
 
 ## Measured Impact
 
@@ -194,9 +196,9 @@ powercfg -restoredefaultschemes
 
 | | Supported |
 |---|-----------|
-| **Intel** | 10th gen and newer (the P-core settings apply to hybrid chips with E-cores, 12th gen and newer) |
-| **AMD** | Ryzen 5000 / 7000 / 9000; **not recommended on X3D parts with V-Cache on one of two CCDs**, see below |
-| **Windows** | 10, 11, any display language |
+| **Intel** | Tested on one i9-14900F, no published test on other Intel CPUs yet. The P-core settings apply to hybrid chips with E-cores, 12th gen and newer |
+| **AMD** | Ryzen, no published test on an AMD CPU yet; **not recommended on X3D parts with V-Cache on one of two CCDs**, see below |
+| **Windows** | 10, 11, any display language. Our published tests ran on Windows 11 |
 | **PowerShell** | Windows PowerShell 5.1 (ships with Windows 10/11); PowerShell 7 works too |
 | **Rights** | Administrator (the script self-elevates via UAC); `-Status` needs none |
 
@@ -208,28 +210,37 @@ powercfg -restoredefaultschemes
 A Windows power-management feature: the scheduler stops placing threads on some cores (**parked**), and they drop into low power states while the awake cores carry the load. Windows unparks more cores as load rises, after a policy-set number of performance check intervals (`CPIncreaseTime`).
 
 ### What does "unpark CPU cores" mean?
-Unparking means forcing Windows to keep every core active instead of parking idle ones. This script **unparks all CPU cores** by setting Core Parking Min Cores to 100%.
+Unparking means telling Windows to keep every core available for threads instead of parking idle ones. This script **unparks all CPU cores** by setting Core Parking Min Cores to 100%.
+
+### Should I disable CPU core parking?
+Not for more FPS, going by [our test](#measured-impact). The gain we measured is in a synthetic test: after 2 s of idle, the last of 32 threads started sooner. We have not measured whether any everyday program gets faster. Leave parking on if your Ryzen X3D has V-Cache on only one of its two CCDs (see [Compatibility](#compatibility)), or if you run a laptop on battery.
 
 ### Does disabling core parking increase FPS?
-Not in our tests. On an i9-14900F, stock Windows 11 kept 29 to 30 of 32 threads parked at desktop idle, yet turning parking off cost uncapped CS2 about 4 fps of 724 (0.55%), and with CS2 capped at 144 fps the frame times showed no difference (see [Measured Impact](#measured-impact)). What it does change is how fast idle threads wake up in a burst: from about 30 ms to about 0.3 ms. We have not measured input lag.
+Not in our test. Turning parking off cost uncapped CS2 about 0.55% of its frame rate, and with CS2 capped at 144 fps the frame times showed no difference. That is one game on one i9-14900F. We have not measured input lag. See [Measured Impact](#measured-impact).
+
+### Does the High performance power plan disable core parking?
+Not on our i9-14900F. In that plan the core parking minimum was 4% for E-cores and 0% for P-cores, and `powercfg` listed neither value as set by a user. At idle, a median of 31 of 32 threads were parked ([testbed checks](bench/results/README.md#testbed-checks)). That PC is not a clean Windows install and we have not checked one. Other CPUs can get other defaults too, so check yours: switch to the plan and run the script with `-Status`.
+
+### Why are my cores still parked after I disabled core parking?
+Check the active power plan first. The settings belong to one plan, so switching plans brings in the other plan's values. Hybrid Intel CPUs also have two minimums, `CPMINCORES` for E-cores and `CPMINCORES1` for P-cores, and a guide that changes only the first one leaves the P-cores as they were. `-Status` shows both, plus the parked count. One 13900K owner [reports parked cores](https://www.reddit.com/r/intel/comments/11lww7m/how_do_you_disable_core_parking_now/) even with parking turned off in Windows. We have not reproduced that.
 
 ### Is it safe to unpark CPU cores?
-Yes. It only changes power settings and writes an undo file first, so you can always roll back with `-Undo`. The possible cost is higher idle power and temperatures, which we did not measure (see [Side Effects](#side-effects)), not hardware risk.
+Yes. It only changes power settings and writes an undo file first, so you can always roll back with `-Undo`. It does not touch voltages or clock limits. The possible cost is higher idle power and temperatures, which we did not measure (see [Side Effects](#side-effects)).
 
 ### Do the changes survive a reboot?
-Yes. The values are written into your active Windows power scheme, so they persist across reboots until you roll back (or a major Windows update resets power schemes).
+Yes. The values are written into your active Windows power scheme, so they persist across reboots until you roll back. After a major Windows update, run `-Status` to check that they are still in place.
 
 ### How do I check if my CPU cores are parked?
 Run the script with `-Status`, or open **Resource Monitor** (Win+R → `resmon`) → **CPU** tab: parked cores are labeled **Parked**. See [Verify](#verify-check-if-your-cpu-cores-are-parked).
 
 ### I have a 7950X3D / 9950X3D — should I run this?
-Probably not on a 7900X3D, 7950X3D, 9900X3D or 9950X3D, or the laptop 7945HX3D and 9955HX3D. In Game Mode, AMD's chipset driver parks the CCD without V-Cache so games stay on the cache; unparking everything lets game threads land on that CCD. See [Compatibility](#compatibility). If you have a specific reason (a workload that scales across both CCDs), the script asks for confirmation and `-Undo` puts it back. On a 9950X3D2 the script only prints a note.
+Probably not. In Windows Game Mode, AMD's chipset driver parks the CCD without V-Cache on purpose, and unparking it can make games slower. See [Compatibility](#compatibility) for the full list of models and the reason. If you have a specific reason (a workload that scales across both CCDs), the script asks for confirmation and `-Undo` puts it back. On a 9950X3D2 the script only prints a note.
 
 ### How is this different from ParkControl (Bitsum)?
-ParkControl is a GUI app; its free edition turns parking off per plan, and saving EPP changes needs ParkControl Pro. This is a zero-install, open-source PowerShell script that applies the core-parking and EPP tweak through `powercfg`, writes an undo file, and leaves **no background process** behind. Use whichever you prefer.
+ParkControl is a GUI app; its free edition turns parking off per plan, and saving EPP changes needs ParkControl Pro. This is a zero-install, open-source PowerShell script that applies the core-parking and EPP tweak through `powercfg`, writes an undo file, and leaves **no background process** behind. ParkControl is the better choice if you want a window with controls, different values for battery and plugged-in, or (in the Pro edition) control over how fast cores park and unpark.
 
 ### How is this different from Quick CPU?
-Quick CPU (Coder Bag) is a GUI app for monitoring and tuning many CPU parameters, core parking among them. This script does one thing, unpark all cores and max out EPP, with no install, no background process, and readable source. If you only want core parking gone, this is the smaller hammer.
+Quick CPU (Coder Bag) is a GUI app for monitoring and tuning many CPU parameters, core parking among them. This script does one thing, unpark all cores and max out EPP, with no install, no background process, and readable source. Quick CPU is the better choice if you also want temperature, clock and voltage monitoring.
 
 ### Can I disable core parking through the registry (ValueMax method)?
 Registry guides that tell you to search for `0cc5b647-c1df-4637-891a-dec35c318583` and edit `ValueMax`/`Attributes` are manipulating the same **Core Parking Min Cores** setting this script changes. `powercfg` is the documented interface for it — same result, no manual registry surgery, plus an undo file.
