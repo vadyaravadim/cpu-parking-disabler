@@ -24,7 +24,7 @@
 
 .EXTERNALSCRIPTDEPENDENCIES
 
-.RELEASENOTES https://github.com/vadyaravadim/cpu-parking-disabler/blob/main/CHANGELOG.md
+.RELEASENOTES https://github.com/vadyaravadim/cpu-parking-disabler/releases
 
 .PRIVATEDATA
 
