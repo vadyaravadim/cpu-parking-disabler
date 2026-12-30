@@ -39,7 +39,9 @@
     settings behind it, then sets Core Parking Min Cores (CPMINCORES /
     CPMINCORES1) to 100 and Energy Performance Preference (PERFEPP / PERFEPP1)
     to 0 on the active power scheme, for AC and DC, and shows the parked-core
-    count again so the effect is visible on screen.
+    count again so the effect is visible on screen. On Balanced and the plans
+    based on it, the same four values also go into the Best performance power
+    mode: while a mode is on, Windows puts its own values on top of the plan's.
 
     Supports hybrid Intel CPUs with E-cores, 12th gen and newer (separate
     P-core/E-core settings), and non-hybrid CPUs (AMD Ryzen, older Intel), where
@@ -47,9 +49,10 @@
     one of their two CCDs (7900X3D, 7950X3D, 9900X3D, 9950X3D, and the laptop
     7945HX3D and 9955HX3D) get a warning and a prompt first: in
     Windows Game Mode, which the Xbox Game Bar turns on when it detects a game,
-    AMD's chipset driver parks the other CCD so the game stays on the cache,
-    and this tweak defeats that. The 9950X3D2, with 3D V-Cache on both CCDs,
-    gets a note only.
+    AMD's chipset driver parks the other CCD so the game stays on the cache.
+    This script has not been tested on these CPUs: if it keeps that CCD awake,
+    games can run slower. The 9950X3D2, with 3D V-Cache on both CCDs, gets a
+    note only.
 
     The previous values are written to parking_undo_<stamp>.json next to the
     script before anything changes; -Undo puts back the values you had set
@@ -57,8 +60,8 @@
     itself as Administrator when needed.
 
 .PARAMETER Status
-    Show the parked-core count and the current settings, change nothing.
-    Does not need Administrator rights.
+    Show the parked-core count, the power mode and the current settings,
+    change nothing. Does not need Administrator rights.
 
 .PARAMETER Undo
     Put back what the newest parking_undo_*.json next to the script recorded:
@@ -160,13 +163,16 @@ function Invoke-Powercfg([string[]]$ArgumentList) {
 # $null when powercfg does not know the setting.
 # /qh includes hidden settings, so this works before the registry unhide too.
 # Labels are localized on non-English Windows, so they are not matched: the
-# last two hex values of the block are AC then DC on every locale.
-function Get-PowerSettingValue([string]$Setting, [string]$Scheme = 'SCHEME_CURRENT') {
-    $r = Invoke-Powercfg @('/qh', $Scheme, 'SUB_PROCESSOR', $Setting)
+# last two lines of the block are AC then DC on every locale. A power mode can
+# leave a value unset: powercfg then prints a word instead of the number, or no
+# block at all, and that side comes back as $null.
+function Get-PowerSettingValue([string]$Setting, [string]$Scheme = 'SCHEME_CURRENT', [string]$Subgroup = 'SUB_PROCESSOR') {
+    $r = Invoke-Powercfg @('/qh', $Scheme, $Subgroup, $Setting)
     if (-not $r.Ok) { return $null }
-    $hex = @([regex]::Matches($r.Text, '0x([0-9a-fA-F]{8})') | ForEach-Object { [Convert]::ToInt32($_.Groups[1].Value, 16) })
-    if ($hex.Count -lt 2) { throw "unexpected powercfg output for $Setting`n$($r.Text)" }
-    [pscustomobject]@{ AC = $hex[-2]; DC = $hex[-1] }
+    $index = @($r.Text -split "`n" | Where-Object { $_.Trim() } | Select-Object -Last 2 | ForEach-Object {
+        if ($_ -match '0x([0-9a-fA-F]{8})\s*$') { [Convert]::ToInt32($Matches[1], 16) } else { $null }
+    })
+    [pscustomobject]@{ AC = $index[0]; DC = $index[1]; Text = $r.Text }
 }
 
 function Set-PowerSettingValue([string]$Setting, [Nullable[int]]$AC, [Nullable[int]]$DC, [string]$Scheme = 'SCHEME_CURRENT') {
@@ -179,7 +185,10 @@ function Set-PowerSettingValue([string]$Setting, [Nullable[int]]$AC, [Nullable[i
 
 $ProcessorSubgroup = '54533251-82be-4824-96c1-47b60b740d00'
 $UserPowerSchemesKey = 'HKLM:\SYSTEM\CurrentControlSet\Control\Power\User\PowerSchemes'
-$UserIndexValue = @{ AC = 'ACSettingIndex'; DC = 'DCSettingIndex' }
+$BalancedPlanType = 2
+$BestPerformanceMode = 'ded574b5-45a0-4f42-8737-46345c09c238'
+$BestEfficiencyMode = '961cc777-2547-4f9d-8174-7d86181b8a7a'
+$PowerModeName = @{ $BestPerformanceMode = 'Best performance'; $BestEfficiencyMode = 'Best power efficiency' }
 
 # A hidden processor setting can be ignored by the OS even after powercfg
 # writes it, so Attributes = 0 comes BEFORE any write. Idempotent; the
@@ -190,19 +199,25 @@ function Show-PowerSetting([string]$Guid) {
 }
 
 function Get-UserPowerSettingKey([string]$Scheme, [string]$Guid) {
+    if ($Scheme -eq $BestPerformanceMode) { return "$PowerSettingsKey\$Guid\DefaultPowerSchemeValues\$Scheme" }
     "$UserPowerSchemesKey\$Scheme\$ProcessorSubgroup\$Guid"
+}
+
+function Get-UserPowerSettingName([string]$Scheme, [string]$Side) {
+    if ($Scheme -eq $BestPerformanceMode) { "Override${Side}SettingIndex" } else { "${Side}SettingIndex" }
 }
 
 function Get-UserPowerSettingIndex([string]$Scheme, [string]$Guid) {
     $item = Get-ItemProperty -LiteralPath (Get-UserPowerSettingKey $Scheme $Guid) -ErrorAction SilentlyContinue
-    [pscustomobject]@{ AC = $item.($UserIndexValue.AC); DC = $item.($UserIndexValue.DC) }
+    [pscustomobject]@{ AC = $item.(Get-UserPowerSettingName $Scheme 'AC'); DC = $item.(Get-UserPowerSettingName $Scheme 'DC') }
 }
 
 function Remove-UserPowerSettingIndex([string]$Scheme, [string]$Guid, [string]$Side) {
+    $name = Get-UserPowerSettingName $Scheme $Side
     try {
-        Remove-ItemProperty -LiteralPath (Get-UserPowerSettingKey $Scheme $Guid) -Name $UserIndexValue[$Side] -ErrorAction Stop
+        Remove-ItemProperty -LiteralPath (Get-UserPowerSettingKey $Scheme $Guid) -Name $name -ErrorAction Stop
     } catch [System.Management.Automation.PSArgumentException], [System.Management.Automation.ItemNotFoundException] {
-        Write-Verbose "$($UserIndexValue[$Side]) of $Guid on $Scheme was already gone"
+        Write-Verbose "$name of $Guid on $Scheme was already gone"
     }
 }
 
@@ -231,6 +246,15 @@ function Get-ActiveScheme {
     }
 }
 
+function Get-PowerMode {
+    $r = Invoke-Powercfg @('/qh', 'OVERLAY_SCHEME_CURRENT', 'SUB_PROCESSOR', 'PERFEPP')
+    $guid = if ($r.Ok) { [regex]::Match($r.Text, '[0-9a-fA-F-]{36}').Value }
+    [pscustomobject]@{
+        Guid = $guid
+        Name = if (-not $guid) { 'Balanced' } elseif ($PowerModeName[$guid]) { $PowerModeName[$guid] } else { $guid }
+    }
+}
+
 function Get-X3DParkingNote([string]$Name, [int]$Cores) {
     if ($Name -notmatch 'X3D' -or $Cores -lt 12) { return $null }
     $cpuName = $Name.Trim()
@@ -242,7 +266,7 @@ function Get-X3DParkingNote([string]$Name, [int]$Cores) {
     }
     [pscustomobject]@{
         Prompt = $true
-        Text   = "NOTE: $cpuName has 3D V-Cache on one of its two CCDs. In Windows Game Mode, which the Xbox Game Bar turns on when it detects a game, AMD's chipset driver parks the other CCD so the game stays on the cache. Keeping every core awake defeats that, and games can run slower."
+        Text   = "NOTE: $cpuName has 3D V-Cache on one of its two CCDs. In Windows Game Mode, which the Xbox Game Bar turns on when it detects a game, AMD's chipset driver parks the other CCD so the game stays on the cache. We have not tested this script on these CPUs: if it keeps that CCD awake, games can run slower."
     }
 }
 
@@ -255,6 +279,37 @@ $settingDefs = @(
     [pscustomobject]@{ Name = 'PERFEPP';     Guid = '36687f9e-e3a5-4dbf-b1dc-15eb381c6863'; Target = 0;   Label = 'energy performance preference, E-cores / all cores' }
     [pscustomobject]@{ Name = 'PERFEPP1';    Guid = '36687f9e-e3a5-4dbf-b1dc-15eb381c6864'; Target = 0;   Label = 'energy performance preference, P-cores on hybrid CPUs' }
 )
+
+function Get-SettingState([string]$Scheme) {
+    foreach ($d in $settingDefs) {
+        $v = Get-PowerSettingValue $d.Name $Scheme
+        if ($null -eq $v) { continue }
+        if ($Scheme -ne $BestPerformanceMode -and ($null -eq $v.AC -or $null -eq $v.DC)) { throw "unexpected powercfg output for $($d.Name)`n$($v.Text)" }
+        [pscustomobject]@{
+            Scheme = $Scheme; Name = $d.Name; Guid = $d.Guid; Target = $d.Target; Label = $d.Label
+            AC = $v.AC; DC = $v.DC; Ok = ($v.AC -eq $d.Target) -and ($v.DC -eq $d.Target)
+        }
+    }
+}
+
+function Format-SettingValue($Value) {
+    if ($null -eq $Value) { '-' } else { $Value }
+}
+
+function Write-SettingState($Settings) {
+    foreach ($s in $Settings) {
+        $mark = if ($s.Ok) { 'ok' } else { '->' }
+        Write-Host ("  {0,-12} {1,4} {2,4} {3,6}  {4} ({5})" -f $s.Name, (Format-SettingValue $s.AC), (Format-SettingValue $s.DC), $s.Target, $mark, $s.Label) -ForegroundColor $(if ($s.Ok) { 'DarkGray' } else { 'Yellow' })
+    }
+}
+
+function Set-SettingTarget($Settings) {
+    foreach ($s in $Settings) {
+        Show-PowerSetting $s.Guid
+        Set-PowerSettingValue $s.Name $s.Target $s.Target $s.Scheme
+        Write-Host ("  [OK ] {0,-12} AC {1,3} -> {2,-3}  DC {3,3} -> {4}" -f $s.Name, (Format-SettingValue $s.AC), $s.Target, (Format-SettingValue $s.DC), $s.Target) -ForegroundColor Green
+    }
+}
 
 function New-UndoSnapshot($Scheme, $Settings) {
     [ordered]@{
@@ -344,9 +399,13 @@ if ($MyInvocation.InvocationName -ne '.') {
         # user may have switched schemes since. Unhide first, as on apply: a major
         # Windows update can hide the settings again.
         Restore-UndoSnapshot $snap
+        if ($snap.PowerMode) {
+            Write-Host "Power mode    : $($snap.PowerMode.SchemeName) ($($snap.PowerMode.Scheme))"
+            Restore-UndoSnapshot $snap.PowerMode
+        }
         Rename-Item -LiteralPath $undoFile.FullName ($undoFile.FullName -replace '\.json$', '.applied.json')
         if ((Get-ActiveScheme).Guid -ne $snap.Scheme) {
-            Write-Host "That scheme is not the active one - the restored values take effect when you switch back to it." -ForegroundColor Yellow
+            Write-Host "That scheme is not the active one - its restored values take effect when you switch back to it." -ForegroundColor Yellow
         }
         $remaining = @(Get-ChildItem -LiteralPath $PSScriptRoot -Filter 'parking_undo_*.json' -ErrorAction SilentlyContinue |
             Where-Object { $_.Name -notmatch '\.applied\.json$' })
@@ -365,27 +424,32 @@ if ($MyInvocation.InvocationName -ne '.') {
     $cpu = Get-CimInstance Win32_Processor | Select-Object -First 1
     $scheme = Get-ActiveScheme
     $parkedBefore = Get-ParkedCoreCount
-    $settings = @(foreach ($d in $settingDefs) {
-        $v = Get-PowerSettingValue $d.Name
-        if ($null -ne $v) {
-            $d | Add-Member NoteProperty AC $v.AC -PassThru | Add-Member NoteProperty DC $v.DC -PassThru |
-                Add-Member NoteProperty Ok (($v.AC -eq $d.Target) -and ($v.DC -eq $d.Target)) -PassThru
-        }
-    })
+    $settings = @(Get-SettingState 'SCHEME_CURRENT')
+    $isBalancedPlan = (Get-PowerSettingValue 'PERSONALITY' 'SCHEME_CURRENT' 'SUB_NONE').AC -eq $BalancedPlanType
+    $modeSettings = @(if ($isBalancedPlan) { Get-SettingState $BestPerformanceMode })
+    $mode = if ($isBalancedPlan) { Get-PowerMode }
+    $modeNote = if ($mode.Guid -eq $BestEfficiencyMode) { 'The Best power efficiency mode is on. This script does not change it, and any parking or EPP value it sets wins over the ones above.' }
     $x3dNote = Get-X3DParkingNote $cpu.Name $cpu.NumberOfCores
 
     $parkedColor = if ($null -eq $parkedBefore) { 'Yellow' } elseif ($parkedBefore.Parked) { 'Red' } else { 'Green' }
     Write-Host ("CPU           : {0}  ({1} cores / {2} threads)" -f $cpu.Name.Trim(), $cpu.NumberOfCores, $cpu.NumberOfLogicalProcessors)
     Write-Host "Power scheme  : $($scheme.Name)"
+    if ($mode) { Write-Host "Power mode    : $($mode.Name)" }
     Write-Host "Parked cores  : " -NoNewline
     Write-Host (Format-ParkedCount $parkedBefore) -ForegroundColor $parkedColor
     Write-Host ""
     Write-Host ("  {0,-12} {1,4} {2,4} {3,6}" -f 'Setting', 'AC', 'DC', 'Target') -ForegroundColor DarkGray
-    foreach ($s in $settings) {
-        $mark = if ($s.Ok) { 'ok' } else { '->' }
-        Write-Host ("  {0,-12} {1,4} {2,4} {3,6}  {4} ({5})" -f $s.Name, $s.AC, $s.DC, $s.Target, $mark, $s.Label) -ForegroundColor $(if ($s.Ok) { 'DarkGray' } else { 'Yellow' })
+    Write-SettingState $settings
+    if ($modeSettings) {
+        Write-Host ""
+        Write-Host "  In the Best performance power mode ('-': not set there, so the scheme's value counts)" -ForegroundColor DarkGray
+        Write-SettingState $modeSettings
     }
     Write-Host ""
+    if ($modeNote) {
+        Write-Host "NOTE: $modeNote" -ForegroundColor Yellow
+        Write-Host ""
+    }
     if ($x3dNote) {
         Write-Host $x3dNote.Text -ForegroundColor Yellow
         Write-Host ""
@@ -396,7 +460,7 @@ if ($MyInvocation.InvocationName -ne '.') {
     # Nothing to change -> no undo file: a repeat-run snapshot would record the
     # already-tweaked state, and the next -Undo would "revert" to it instead of
     # the original.
-    if (-not ($settings | Where-Object { -not $_.Ok })) {
+    if (-not ($settings + $modeSettings | Where-Object { -not $_.Ok })) {
         Write-Host "All values already at target - nothing to do, no undo file written." -ForegroundColor Green
         Wait-IfElevatedWindow
         return
@@ -419,16 +483,18 @@ if ($MyInvocation.InvocationName -ne '.') {
     $n = 1
     while (Test-Path -LiteralPath (Join-Path $PSScriptRoot "parking_undo_$stamp.json")) { $stamp = '{0}_{1}' -f $base, $n++ }
     $undoPath = Join-Path $PSScriptRoot "parking_undo_$stamp.json"
-    ConvertTo-Json (New-UndoSnapshot $scheme $settings) -Depth 4 | Set-Content -LiteralPath $undoPath -Encoding UTF8
+    $snap = New-UndoSnapshot $scheme $settings
+    if ($modeSettings) { $snap.PowerMode = New-UndoSnapshot ([pscustomobject]@{ Guid = $BestPerformanceMode; Name = $PowerModeName[$BestPerformanceMode] }) $modeSettings }
+    ConvertTo-Json $snap -Depth 4 | Set-Content -LiteralPath $undoPath -Encoding UTF8
     Write-Host "Undo file saved: $undoPath (revert with -Undo)" -ForegroundColor Cyan
     Write-Host ""
 
     # ---- Apply ----
     Write-Host "Applying..."
-    foreach ($s in $settings) {
-        Show-PowerSetting $s.Guid
-        Set-PowerSettingValue $s.Name $s.Target $s.Target
-        Write-Host ("  [OK ] {0,-12} AC {1,3} -> {2,-3}  DC {3,3} -> {4}" -f $s.Name, $s.AC, $s.Target, $s.DC, $s.Target) -ForegroundColor Green
+    Set-SettingTarget $settings
+    if ($modeSettings) {
+        Write-Host "  In the Best performance power mode:"
+        Set-SettingTarget $modeSettings
     }
     $r = Invoke-Powercfg @('/setactive', 'SCHEME_CURRENT')
     if (-not $r.Ok) { throw "powercfg /setactive failed: $($r.Text)" }
@@ -447,9 +513,14 @@ if ($MyInvocation.InvocationName -ne '.') {
     Write-Host " -> " -NoNewline
     Write-Host (Format-ParkedCount $parkedAfter) -ForegroundColor $(if ($null -eq $parkedAfter) { 'Yellow' } elseif ($parkedAfter.Parked) { 'Red' } else { 'Green' })
     Write-Host ""
-    Write-Host "Applied to power scheme '$($scheme.Name)':"
-    Write-Host "  - CPU parking: DISABLED (no core is parked)"
-    Write-Host "  - EPP: 0 (max performance)"
+    Write-Host "Applied to power scheme '$($scheme.Name)'$(if ($modeSettings) { ' and the Best performance power mode' }):"
+    if ($modeNote) {
+        Write-Host "  - Core parking minimum 100, EPP 0"
+        Write-Host "  - $modeNote" -ForegroundColor Yellow
+    } else {
+        Write-Host "  - CPU parking: DISABLED$(if ($parkedAfter.Parked -eq 0) { ' (no core is parked)' })"
+        Write-Host "  - EPP: 0 (max performance)"
+    }
     # DC is set too, so on a laptop the battery profile changes. A note, not a
     # prompt or a skip: an always-plugged-in gaming laptop may want exactly this.
     if (Get-CimInstance Win32_Battery) {

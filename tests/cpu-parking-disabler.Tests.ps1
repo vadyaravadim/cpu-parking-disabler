@@ -56,7 +56,8 @@ Describe 'X3D parking note' {
         switch ($Expect) {
             'nonVCacheCcd' {
                 $note.Text | Should -Match 'V-Cache on one of its two CCDs'
-                $note.Prompt | Should -BeTrue -Because 'unparking moves game threads onto the CCD without V-Cache'
+                $note.Prompt | Should -BeTrue -Because 'a game that leaves the V-Cache CCD can run slower'
+                $note.Text | Should -Match 'We have not tested this script on these CPUs' -Because 'nobody measured whether it keeps that CCD awake in Game Mode'
             }
             'vCacheOnBothCcds' {
                 $note.Text | Should -Match 'V-Cache on both CCDs' -Because 'the 9950X3D2 carries 3D V-Cache on both CCDs'
@@ -91,6 +92,8 @@ Describe '-Undo keeps Windows defaults that had no user value' {
         $script:subgroup = '54533251-82be-4824-96c1-47b60b740d00'
         $script:minCoresGuid = '0cc5b647-c1df-4637-891a-dec35c318583'
         $script:userKey = "HKLM:\SYSTEM\CurrentControlSet\Control\Power\User\PowerSchemes\$balanced\$subgroup\$minCoresGuid"
+        $script:bestPerformance = 'ded574b5-45a0-4f42-8737-46345c09c238'
+        $script:modeKey = "HKLM:\SYSTEM\CurrentControlSet\Control\Power\PowerSettings\$subgroup\$minCoresGuid\DefaultPowerSchemeValues\$bestPerformance"
     }
 
     BeforeEach {
@@ -103,6 +106,13 @@ Describe '-Undo keeps Windows defaults that had no user value' {
         Mock Get-ItemProperty { [pscustomobject]@{ ACSettingIndex = 100 } } -ParameterFilter { "$Path" -eq $userKey -or "$LiteralPath" -eq $userKey }
         $index = Get-UserPowerSettingIndex -Scheme $balanced -Guid $minCoresGuid
         $index.AC | Should -Be 100
+        $index.DC | Should -BeNullOrEmpty
+    }
+
+    It 'reads the user values of the Best performance power mode from the Override values, not from what Windows provisioned' {
+        Mock Get-ItemProperty { [pscustomobject]@{ ProvAcSettingIndex = 50; ProvDcSettingIndex = 50; OverrideACSettingIndex = 25 } } -ParameterFilter { "$Path$LiteralPath" -eq $modeKey }
+        $index = Get-UserPowerSettingIndex -Scheme $bestPerformance -Guid $minCoresGuid
+        $index.AC | Should -Be 25
         $index.DC | Should -BeNullOrEmpty
     }
 
@@ -122,6 +132,15 @@ Describe '-Undo keeps Windows defaults that had no user value' {
         Should -Invoke Invoke-Powercfg -Times 0 -Exactly -ParameterFilter { $ArgumentList[0] -match '^/set(ac|dc)valueindex$' -and $ArgumentList -contains 'CPMINCORES' }
         Should -Invoke Remove-ItemProperty -Times 1 -Exactly -ParameterFilter { "$Path$LiteralPath" -eq $userKey -and $Name -eq 'ACSettingIndex' }
         Should -Invoke Remove-ItemProperty -Times 1 -Exactly -ParameterFilter { "$Path$LiteralPath" -eq $userKey -and $Name -eq 'DCSettingIndex' }
+    }
+
+    It 'deletes the Override values it created in the Best performance power mode' {
+        $snap = [pscustomobject]@{ Scheme = $bestPerformance; SchemeName = 'Best performance'; Values = @([pscustomobject]@{ Setting = 'CPMINCORES'; AC = 50; DC = $null; UserAC = $false; UserDC = $false }) }
+        Restore-UndoSnapshot -Snapshot $snap
+        Should -Invoke Invoke-Powercfg -Times 0 -Exactly -ParameterFilter { $ArgumentList[0] -match '^/set(ac|dc)valueindex$' }
+        Should -Invoke Remove-ItemProperty -Times 2 -Exactly
+        Should -Invoke Remove-ItemProperty -Times 1 -Exactly -ParameterFilter { "$Path$LiteralPath" -eq $modeKey -and $Name -eq 'OverrideACSettingIndex' }
+        Should -Invoke Remove-ItemProperty -Times 1 -Exactly -ParameterFilter { "$Path$LiteralPath" -eq $modeKey -and $Name -eq 'OverrideDCSettingIndex' }
     }
 
     It 'writes back a value that had an explicit user value and deletes only the one that had none' {
@@ -283,6 +302,240 @@ Describe 'repeat run on an X3D with one V-Cache CCD' {
         & $copy
         Should -Invoke Read-Host -Times 0 -Exactly -Because 'a run that will change nothing has nothing to confirm'
         Should -Invoke Write-Host -Times 1 -Exactly -ParameterFilter { "$Object" -like 'All values already at target*' }
+    }
+}
+
+Describe 'the Best performance power mode of a Balanced plan' {
+    BeforeAll {
+        $script:copy = Join-Path $TestDrive 'cpu-parking-disabler.ps1'
+        Copy-Item -LiteralPath $scriptPath -Destination $copy
+        $script:savedPath = $env:PATH
+        $script:callLog = Join-Path $TestDrive 'powercfg.log'
+        $script:plan = '5f0d9a3c-1b7e-4c52-9a64-2e8b7c1d0f36'
+        $script:highPerformance = '8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c'
+        $script:bestPerformance = 'ded574b5-45a0-4f42-8737-46345c09c238'
+        $script:bestEfficiency = '961cc777-2547-4f9d-8174-7d86181b8a7a'
+        $script:modeKeyFormat = "HKLM:\SYSTEM\CurrentControlSet\Control\Power\PowerSettings\54533251-82be-4824-96c1-47b60b740d00\{0}\DefaultPowerSchemeValues\$bestPerformance"
+        $script:targets = [ordered]@{ CPMINCORES = 100; CPMINCORES1 = 100; PERFEPP = 0; PERFEPP1 = 0 }
+        Install-PowercfgStub @(
+            '@echo off'
+            '>>"%~dp0powercfg.log" echo %*'
+            'if /i "%~1"=="/getactivescheme" goto scheme'
+            'if /i not "%~1"=="/qh" exit /b 0'
+            'if /i "%~2 %~3 %~4"=="SCHEME_CURRENT SUB_NONE PERSONALITY" goto plantype'
+            'if /i not "%~3"=="SUB_PROCESSOR" exit /b 1'
+            'if /i "%~2"=="OVERLAY_SCHEME_CURRENT" goto current'
+            'set target=0x00000064'
+            'if /i "%~4"=="PERFEPP" set target=0x00000000'
+            'if /i "%~4"=="PERFEPP1" set target=0x00000000'
+            'if /i "%~2"=="ded574b5-45a0-4f42-8737-46345c09c238" goto %STUB_MODE_VALUES%'
+            'goto %STUB_PLAN_VALUES%'
+            ':scheme'
+            'echo Power Scheme GUID: %STUB_ACTIVE_PLAN%  (Test plan)'
+            'exit /b 0'
+            ':plantype'
+            'echo     Current AC Power Setting Index: 0x0000000%STUB_PLAN_TYPE%'
+            'echo     Current DC Power Setting Index: 0x0000000%STUB_PLAN_TYPE%'
+            'exit /b 0'
+            ':current'
+            'if "%STUB_MODE_IN_USE%"=="" exit /b 1'
+            'echo Power Scheme GUID: %STUB_MODE_IN_USE%  (Test overlay)'
+            'exit /b 0'
+            ':target'
+            'echo     Current AC Power Setting Index: %target%'
+            'echo     Current DC Power Setting Index: %target%'
+            'exit /b 0'
+            ':acOnly'
+            'echo     Current AC Power Setting Index: %target%'
+            'echo     Current DC Power Setting Index: None'
+            'exit /b 0'
+            ':dcOnly'
+            'echo     Current AC Power Setting Index: None'
+            'echo     Current DC Power Setting Index: %target%'
+            'exit /b 0'
+            ':parked'
+            'echo     Current AC Power Setting Index: 0x00000021'
+            'echo     Current DC Power Setting Index: 0x00000021'
+            'exit /b 0'
+            ':empty'
+            'exit /b 1'
+            ':shipped'
+            'echo Power Scheme GUID: ded574b5-45a0-4f42-8737-46345c09c238  (Max Performance Overlay)'
+            'echo   GUID Alias: OVERLAY_SCHEME_MAX'
+            'if /i "%~4"=="CPMINCORES1" exit /b 0'
+            'set own=0x00000021'
+            'if /i "%~4"=="CPMINCORES" set own=0x00000032'
+            'echo       Possible Settings increment: 0x00000001'
+            'echo     Current AC Power Setting Index: %own%'
+            'echo     Current DC Power Setting Index: None'
+            'exit /b 0'
+        )
+    }
+
+    BeforeEach {
+        Get-ChildItem -LiteralPath $TestDrive -Filter 'parking_undo_*.json' | Remove-Item
+        Set-Content -LiteralPath $callLog -Value $null
+        $env:STUB_ACTIVE_PLAN = $plan
+        $env:STUB_PLAN_TYPE = '2'
+        $env:STUB_PLAN_VALUES = 'target'
+        $env:STUB_MODE_VALUES = 'shipped'
+        $env:STUB_MODE_IN_USE = $bestPerformance
+        $script:shownLines = [System.Collections.Generic.List[string]]::new()
+        Mock Get-CimInstance { [pscustomobject]@{ Name = 'Intel(R) Core(TM) Ultra 9 285K'; NumberOfCores = 24; NumberOfLogicalProcessors = 24 } } -ParameterFilter { $ClassName -eq 'Win32_Processor' }
+        Mock Get-CimInstance { }
+        Mock Read-Host { 'n' }
+        Mock Write-Host { $shownLines.Add("$Object") }
+        Mock Start-Process { }
+        Mock Start-Sleep { }
+        Mock Set-ItemProperty { }
+        Mock Remove-ItemProperty { }
+        Mock Get-ItemProperty { }
+        Mock Get-ItemProperty { [pscustomobject]@{ OverrideACSettingIndex = 50 } } -ParameterFilter { "$Path$LiteralPath" -eq ($modeKeyFormat -f '0cc5b647-c1df-4637-891a-dec35c318583') }
+    }
+
+    AfterAll {
+        $env:PATH = $savedPath
+        Remove-Item -Path 'Env:STUB_*'
+    }
+
+    It '-Status names the mode in use and shows which values it sets on its own' {
+        & $copy -Status
+        @($shownLines -match '^Power mode\s+: Best performance$').Count | Should -Be 1
+        $shownLines -match 'Best power efficiency' | Should -BeNullOrEmpty
+        @($shownLines -match '^\s+CPMINCORES\s+50\s+-\s+100\s+->').Count | Should -Be 1 -Because 'the mode sets AC only, and a word instead of a number is no value'
+        @($shownLines -match '^\s+CPMINCORES1\s+-\s+-\s+100\s+->').Count | Should -Be 1 -Because 'the mode does not carry this setting'
+        @($shownLines -match '^\s+PERFEPP\s+33\s+-\s+0\s+->').Count | Should -Be 1
+        @(Get-Content -LiteralPath $callLog) -match '^/set' | Should -BeNullOrEmpty
+    }
+
+    It '-Status calls the mode Balanced when none is picked' {
+        $env:STUB_MODE_IN_USE = ''
+        & $copy -Status
+        $shownLines -match '^ERROR' | Should -BeNullOrEmpty
+        @($shownLines -match '^Power mode\s+: Balanced$').Count | Should -Be 1
+        $shownLines -match 'Best power efficiency' | Should -BeNullOrEmpty
+    }
+
+    It 'stops when a setting of the plan has no <Missing> value, which only a mode may leave out' -ForEach @(
+        @{ Missing = 'AC or DC'; PlanValues = 'scheme' }
+        @{ Missing = 'DC'; PlanValues = 'acOnly' }
+        @{ Missing = 'AC'; PlanValues = 'dcOnly' }
+    ) {
+        $env:STUB_PLAN_VALUES = $PlanValues
+        & $copy -Status
+        @($shownLines -match '^ERROR: unexpected powercfg output for CPMINCORES').Count | Should -Be 1
+    }
+
+    It '-Status says the script leaves the Best power efficiency mode alone while that mode is on' {
+        $env:STUB_MODE_IN_USE = $bestEfficiency
+        & $copy -Status
+        @($shownLines -match '^Power mode\s+: Best power efficiency$').Count | Should -Be 1
+        @($shownLines -match 'Best power efficiency mode is on.*any parking or EPP value it sets wins').Count | Should -Be 1
+    }
+
+    It 'writes the four values to the plan and to the mode <When>, and the undo file records both' -Skip:(-not $isAdmin) -ForEach @(
+        @{ When = 'while it is on'; InUse = $true }
+        @{ When = 'before anyone picks it'; InUse = $false }
+    ) {
+        if (-not $InUse) { $env:STUB_MODE_IN_USE = '' }
+        & $copy
+        $shownLines -match '^ERROR' | Should -BeNullOrEmpty
+        $calls = @(Get-Content -LiteralPath $callLog)
+        foreach ($scheme in 'SCHEME_CURRENT', $bestPerformance) {
+            foreach ($setting in $targets.Keys) {
+                $calls | Should -Contain "/setacvalueindex $scheme SUB_PROCESSOR $setting $($targets[$setting])"
+                $calls | Should -Contain "/setdcvalueindex $scheme SUB_PROCESSOR $setting $($targets[$setting])"
+            }
+        }
+        $calls[-1] | Should -Be '/setactive SCHEME_CURRENT' -Because 'Windows applies the values of a mode only when the plan is set again'
+        $shownLines | Should -Contain "Applied to power scheme 'Test plan' and the Best performance power mode:"
+        $undo = Get-ChildItem -LiteralPath $TestDrive -Filter 'parking_undo_*.json' | Get-Content -Raw | ConvertFrom-Json
+        $undo.Scheme | Should -Be $plan
+        @($undo.Values).Count | Should -Be 4
+        $undo.PowerMode.Scheme | Should -Be $bestPerformance
+        $undo.PowerMode.SchemeName | Should -Be 'Best performance'
+        @($undo.PowerMode.Values).Count | Should -Be 4
+        $minCores = $undo.PowerMode.Values | Where-Object Setting -eq 'CPMINCORES'
+        $minCores.AC | Should -Be 50
+        $minCores.DC | Should -BeNullOrEmpty
+        $minCores.UserAC | Should -BeTrue
+        $minCores.UserDC | Should -BeFalse
+        ($undo.PowerMode.Values | Where-Object Setting -eq 'PERFEPP').UserAC | Should -BeFalse
+    }
+
+    It '-Undo puts the plan and the mode back while <Active> is active' -Skip:(-not $isAdmin) -ForEach @(
+        @{ Active = 'that plan'; Switched = 0 }
+        @{ Active = 'High performance'; Switched = 1 }
+    ) {
+        & $copy
+        Set-Content -LiteralPath $callLog -Value $null
+        if ($Switched) {
+            $env:STUB_ACTIVE_PLAN = $highPerformance
+            $env:STUB_PLAN_TYPE = '1'
+        }
+        & $copy -Undo
+        $shownLines -match '^ERROR' | Should -BeNullOrEmpty
+        @($shownLines -match '^That scheme is not the active one').Count | Should -Be $Switched
+        $calls = @(Get-Content -LiteralPath $callLog)
+        @($calls -match '^/set(ac|dc)valueindex') | Should -Be @("/setacvalueindex $bestPerformance SUB_PROCESSOR CPMINCORES 50") -Because 'that is the only value the user had set'
+        Should -Invoke Remove-ItemProperty -Times 8 -Exactly -ParameterFilter { "$Path$LiteralPath" -like "*\User\PowerSchemes\$plan\*" -and $Name -match '^(AC|DC)SettingIndex$' }
+        Should -Invoke Remove-ItemProperty -Times 7 -Exactly -ParameterFilter { "$Path$LiteralPath" -like "*\DefaultPowerSchemeValues\$bestPerformance" -and $Name -match '^Override(AC|DC)SettingIndex$' }
+        Should -Invoke Remove-ItemProperty -Times 0 -Exactly -ParameterFilter { "$Path$LiteralPath" -eq ($modeKeyFormat -f '0cc5b647-c1df-4637-891a-dec35c318583') -and $Name -eq 'OverrideACSettingIndex' }
+        @(Get-ChildItem -LiteralPath $TestDrive -Filter 'parking_undo_*.applied.json').Count | Should -Be 1
+    }
+
+    It '-Undo of a file from before the script knew the mode touches only the plan' -Skip:(-not $isAdmin) {
+        $old = @{ Scheme = $plan; SchemeName = 'Test plan'; Values = @(@{ Setting = 'CPMINCORES'; AC = 4; DC = 4; UserAC = $true; UserDC = $true }) }
+        ConvertTo-Json $old -Depth 4 | Set-Content -LiteralPath (Join-Path $TestDrive 'parking_undo_20260101_000000.json') -Encoding UTF8
+        & $copy -Undo
+        $shownLines -match '^ERROR' | Should -BeNullOrEmpty
+        $calls = @(Get-Content -LiteralPath $callLog)
+        @($calls -match '^/set(ac|dc)valueindex').Count | Should -Be 2
+        $calls -match $bestPerformance | Should -BeNullOrEmpty
+        Should -Invoke Remove-ItemProperty -Times 0 -Exactly
+    }
+
+    It 'changes only the plan when <Case>, and names the mode in use only where a mode counts' -Skip:(-not $isAdmin) -ForEach @(
+        @{ Case = 'the plan is of the High performance type'; PlanType = '1'; ModeValues = 'shipped'; ModeCounts = 0 }
+        @{ Case = 'the plan is of the Power saver type'; PlanType = '0'; ModeValues = 'shipped'; ModeCounts = 0 }
+        @{ Case = 'Windows has nothing in the Best performance mode'; PlanType = '2'; ModeValues = 'empty'; ModeCounts = 1 }
+    ) {
+        $env:STUB_PLAN_TYPE = $PlanType
+        $env:STUB_MODE_VALUES = $ModeValues
+        $env:STUB_PLAN_VALUES = 'parked'
+        $env:STUB_MODE_IN_USE = $bestEfficiency
+        & $copy
+        $shownLines -match '^ERROR' | Should -BeNullOrEmpty
+        @($shownLines -match '^Power mode\s+: Best power efficiency$').Count | Should -Be $ModeCounts
+        @($shownLines -match 'Best power efficiency mode is on').Count | Should -Be (2 * $ModeCounts) -Because 'a run says it with the current values and again with the result'
+        @($shownLines -match 'CPU parking: DISABLED|EPP: 0 \(max performance\)').Count | Should -Be (2 - 2 * $ModeCounts) -Because 'the values of the mode in use win over the written ones'
+        $shownLines | Should -Contain "Applied to power scheme 'Test plan':"
+        $writes = @(@(Get-Content -LiteralPath $callLog) -match '^/set(ac|dc)valueindex')
+        $writes.Count | Should -Be 8
+        $writes -notmatch ' SCHEME_CURRENT ' | Should -BeNullOrEmpty
+        $undo = Get-ChildItem -LiteralPath $TestDrive -Filter 'parking_undo_*.json' | Get-Content -Raw | ConvertFrom-Json
+        $undo.PSObject.Properties.Name | Should -Not -Contain 'PowerMode'
+    }
+
+    It '<Says> that no core is parked when Windows <Counts>' -Skip:(-not $isAdmin) -ForEach @(
+        @{ Says = 'says'; Counts = 'counts none'; ParkingStatus = 0; Lines = 1 }
+        @{ Says = 'does not say'; Counts = 'counts one'; ParkingStatus = 1; Lines = 0 }
+        @{ Says = 'does not say'; Counts = 'has no counters'; ParkingStatus = $null; Lines = 0 }
+    ) {
+        Mock Get-CimInstance { if ($null -ne $ParkingStatus) { [pscustomobject]@{ Name = '0,0'; ParkingStatus = $ParkingStatus } } } -ParameterFilter { $ClassName -eq 'Win32_PerfFormattedData_Counters_ProcessorInformation' }
+        & $copy
+        $shownLines -match '^ERROR' | Should -BeNullOrEmpty
+        @($shownLines -match 'CPU parking: DISABLED').Count | Should -Be 1
+        @($shownLines -match 'no core is parked').Count | Should -Be $Lines
+    }
+
+    It 'has nothing to do when the plan and the mode are both at target' -Skip:(-not $isAdmin) {
+        $env:STUB_MODE_VALUES = 'target'
+        & $copy
+        @($shownLines -match '^All values already at target').Count | Should -Be 1
+        @($shownLines -match '^Power mode\s+: Best performance$').Count | Should -Be 1
+        @(Get-Content -LiteralPath $callLog) -match '^/set' | Should -BeNullOrEmpty
+        @(Get-ChildItem -LiteralPath $TestDrive -Filter 'parking_undo_*.json').Count | Should -Be 0
     }
 }
 

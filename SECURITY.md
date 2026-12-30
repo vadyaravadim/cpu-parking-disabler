@@ -17,7 +17,8 @@ newest version before reporting.
 ## Scope
 
 This script runs **with administrator rights** and modifies the active Windows
-power scheme via `powercfg`. That is its intended purpose, not a vulnerability.
+power scheme and, on Balanced and the plans based on it, the Best performance
+power mode via `powercfg`. That is its intended purpose, not a vulnerability.
 
 In scope:
 
@@ -25,7 +26,7 @@ In scope:
   from there) — e.g. a way to make it execute attacker-controlled content
 - The saved-copy / `.bak` handling — e.g. a path that overwrites an unrelated file
 - The undo file (`parking_undo_*.json`) — e.g. a crafted file that makes `-Undo`
-  write outside the recorded power scheme or settings
+  write outside the recorded power scheme, power mode or settings
 - The release pipeline — checksums, provenance, or the PowerShell Gallery package
   not matching the tagged source
 

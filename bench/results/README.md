@@ -381,3 +381,9 @@ comes from a settings package Microsoft ships in Windows, not from a setting of 
 - `undo-check.txt`: Balanced right after that undo. No user value is left for the four settings (`reg query`),
   `CPMINCORES` reads 4 from `Provisioning` and the other three come from `OS Default` (`powercfg /qa`), and the
   effective values are back to 4, 0, 33 and 33 on AC (`powercfg /qh`). The last part is `-Status` after 30 s of idle.
+- `power-mode-check.txt`: the Best performance power mode on top of Balanced, checked on 2026-12-30 on build
+  26300.10253. On this CPU Windows sets no parking minimum in that mode, so we set one of 50%, which its settings
+  package ships for desktop Arrow Lake (excerpt in the file, with the 10% it ships there for Best power efficiency).
+  With the plan at 100% and the mode on, 16 of 32 logical CPUs stayed parked, and v1.4.0 reported every value at
+  target. A development build that writes the mode too brought that to 0 of 32, and its undo brought back 16 of 32.
+  The two versions ran from separate folders, both shown as `C:\Users\you`.
