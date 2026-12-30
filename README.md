@@ -89,18 +89,19 @@ That's it. No other power settings change. The four settings also show up under 
 
 **Best performance power mode:** on Balanced and the plans based on it, the script writes the same four values to this Windows power mode too (Settings → System → Power). A mode carries [CPU settings of its own](https://learn.microsoft.com/windows-hardware/customize/desktop/customize-power-slider#configure-power-settings-and-ppm-options-engaged-by-the-slider), and while it is on they win over the plan's. We gave that mode a parking minimum of 50%, the value Windows ships for desktop Arrow Lake CPUs (Core Ultra 200S), and our i9-14900F kept 16 of 32 threads parked although the plan said 100% ([power mode check](bench/results/README.md#testbed-checks)). The script does not change the Best power efficiency mode: while that one is on, any parking or EPP value it sets wins, and `-Status` says so.
 
-A full one-liner run of v1.3.2, which did not show the power mode yet, on our i9-14900F on Windows' default Balanced plan, started from an admin terminal, so no new window opened (2026-11-07, also in [`bench/results/testbed-checks/sample-run.txt`](bench/results/testbed-checks/sample-run.txt)):
+A full one-liner run of v1.5.0 on our i9-14900F on Windows' default Balanced plan, started from an admin terminal, so no new window opened (2026-12-30, also in [`bench/results/testbed-checks/sample-run.txt`](bench/results/testbed-checks/sample-run.txt)):
 
 ```
 Script saved to: C:\Users\you\cpu-parking-disabler.ps1 (the undo file will be written next to it)
 
 ===================================
-  CPU PARKING DISABLER v1.3.2
+  CPU PARKING DISABLER v1.5.0
 ===================================
 
 CPU           : Intel(R) Core(TM) i9-14900F  (24 cores / 32 threads)
 Power scheme  : Balanced
-Parked cores  : 27 of 32
+Power mode    : Balanced
+Parked cores  : 28 of 32
 
   Setting        AC   DC Target
   CPMINCORES      4    4    100  -> (core parking min cores, E-cores / all cores)
@@ -108,21 +109,32 @@ Parked cores  : 27 of 32
   PERFEPP        33   50      0  -> (energy performance preference, E-cores / all cores)
   PERFEPP1       33   50      0  -> (energy performance preference, P-cores on hybrid CPUs)
 
-Undo file saved: C:\Users\you\parking_undo_20261107_222735.json (revert with -Undo)
+  In the Best performance power mode ('-': not set there, so the scheme's value counts)
+  CPMINCORES      -    -    100  -> (core parking min cores, E-cores / all cores)
+  CPMINCORES1     -    -    100  -> (core parking min cores, P-cores on hybrid CPUs)
+  PERFEPP        33    -      0  -> (energy performance preference, E-cores / all cores)
+  PERFEPP1       33    -      0  -> (energy performance preference, P-cores on hybrid CPUs)
+
+Undo file saved: C:\Users\you\parking_undo_20261230_191431.json (revert with -Undo)
 
 Applying...
   [OK ] CPMINCORES   AC   4 -> 100  DC   4 -> 100
   [OK ] CPMINCORES1  AC   0 -> 100  DC   0 -> 100
   [OK ] PERFEPP      AC  33 -> 0    DC  50 -> 0
   [OK ] PERFEPP1     AC  33 -> 0    DC  50 -> 0
+  In the Best performance power mode:
+  [OK ] CPMINCORES   AC   - -> 100  DC   - -> 100
+  [OK ] CPMINCORES1  AC   - -> 100  DC   - -> 100
+  [OK ] PERFEPP      AC  33 -> 0    DC   - -> 0
+  [OK ] PERFEPP1     AC  33 -> 0    DC   - -> 0
 
 ===================================
   DONE
 ===================================
 
-Parked cores  : 27 of 32 -> 0 of 32
+Parked cores  : 28 of 32 -> 0 of 32
 
-Applied to power scheme 'Balanced':
+Applied to power scheme 'Balanced' and the Best performance power mode:
   - CPU parking: DISABLED (no core is parked)
   - EPP: 0 (max performance)
 
@@ -133,7 +145,7 @@ Useful? A star on GitHub helps others find it: https://github.com/vadyaravadim/c
 
 ## Before & After
 
-Resource Monitor, CPU tab, on the same PC: seconds before the run above and a minute after it (2026-11-07).
+Resource Monitor, CPU tab, on the same PC: seconds before the v1.3.2 run of 2026-11-07 and a minute after it. The v1.5.0 run above ends with the same result.
 
 | Before | After |
 |--------|-------|
