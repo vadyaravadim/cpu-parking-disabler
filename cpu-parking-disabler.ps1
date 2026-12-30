@@ -52,7 +52,9 @@
     AMD's chipset driver parks the other CCD so the game stays on the cache.
     This script has not been tested on these CPUs: if it keeps that CCD awake,
     games can run slower. The 9950X3D2, with 3D V-Cache on both CCDs, gets a
-    note only.
+    note only. So do the Ryzen 9 CPUs without V-Cache on which AMD's driver can
+    park a CCD in Game Mode too, such as the 9950X and the laptop 7945HX and
+    9955HX.
 
     The previous values are written to parking_undo_<stamp>.json next to the
     script before anything changes; -Undo puts back the values you had set
@@ -255,13 +257,19 @@ function Get-PowerMode {
     }
 }
 
-function Get-X3DParkingNote([string]$Name, [int]$Cores) {
-    if ($Name -notmatch 'X3D' -or $Cores -lt 12) { return $null }
+function Get-GameModeParkingNote([string]$Name, [int]$Cores) {
+    if ($Name -notmatch 'X3D|Ryzen 9 (PRO )?9\d{3}|Ryzen 9 [78]\d{3}HX' -or $Cores -lt 12) { return $null }
     $cpuName = $Name.Trim()
     if ($Name -match 'X3D2') {
         return [pscustomobject]@{
             Prompt = $false
             Text   = "NOTE: $cpuName has 3D V-Cache on both CCDs, so keeping every core awake cannot move a game off the cache."
+        }
+    }
+    if ($Name -notmatch 'X3D') {
+        return [pscustomobject]@{
+            Prompt = $false
+            Text   = "NOTE: $cpuName has two CCDs. In Windows Game Mode, which the Xbox Game Bar turns on when it detects a game, AMD's chipset driver can park one of them so the game stays on the other. We have not tested this script on these CPUs: if it keeps both CCDs awake, games can run slower."
         }
     }
     [pscustomobject]@{
@@ -429,7 +437,7 @@ if ($MyInvocation.InvocationName -ne '.') {
     $modeSettings = @(if ($isBalancedPlan) { Get-SettingState $BestPerformanceMode })
     $mode = if ($isBalancedPlan) { Get-PowerMode }
     $modeNote = if ($mode.Guid -eq $BestEfficiencyMode) { 'The Best power efficiency mode is on. This script does not change it, and any parking or EPP value it sets wins over the ones above.' }
-    $x3dNote = Get-X3DParkingNote $cpu.Name $cpu.NumberOfCores
+    $gameModeNote = Get-GameModeParkingNote $cpu.Name $cpu.NumberOfCores
 
     $parkedColor = if ($null -eq $parkedBefore) { 'Yellow' } elseif ($parkedBefore.Parked) { 'Red' } else { 'Green' }
     Write-Host ("CPU           : {0}  ({1} cores / {2} threads)" -f $cpu.Name.Trim(), $cpu.NumberOfCores, $cpu.NumberOfLogicalProcessors)
@@ -450,8 +458,8 @@ if ($MyInvocation.InvocationName -ne '.') {
         Write-Host "NOTE: $modeNote" -ForegroundColor Yellow
         Write-Host ""
     }
-    if ($x3dNote) {
-        Write-Host $x3dNote.Text -ForegroundColor Yellow
+    if ($gameModeNote) {
+        Write-Host $gameModeNote.Text -ForegroundColor Yellow
         Write-Host ""
     }
 
@@ -466,7 +474,7 @@ if ($MyInvocation.InvocationName -ne '.') {
         return
     }
 
-    if ($x3dNote.Prompt) {
+    if ($gameModeNote.Prompt) {
         $answer = Read-Host "Continue anyway? [y/N]"
         if ($answer -notmatch '^y') {
             Write-Host "Nothing changed." -ForegroundColor Green
