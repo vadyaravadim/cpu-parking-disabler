@@ -8,4 +8,4 @@ jobs:
   ci:
     permissions:
       contents: read
-    uses: vadyaravadim/latency-toolbox-ci/.github/workflows/pipeline.yml@eb57c37d2e087f14c2b93b22a8c4d204c701d1e8 # v1.3.0
+    uses: vadyaravadim/latency-toolbox-ci/.github/workflows/pipeline.yml@b744f368b8ef85cb85eea0a2aa866b0c5d1a2897 # v1.5.0
