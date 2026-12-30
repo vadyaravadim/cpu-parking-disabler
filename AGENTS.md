@@ -50,6 +50,15 @@ packaged 33, 0 after the run), so a later package cannot bring parking back.
 - **The mode is an optional `PowerMode` section of the undo file, a snapshot of the same shape as the scheme's.**
   A file without it (1.4.0 and older, or a run that left the mode alone) restores only the scheme. A mode has one set of
   values for every Balanced-type scheme, so these take effect at once, whichever of those schemes is active.
+- **That deletion opens the key with the restore privilege, never `Remove-ItemProperty`.** Administrators can hold
+  read-only access to `Power\User\PowerSchemes\<scheme>\<subgroup>\<setting>`: on the GitHub runner images
+  (Server 2022, Server 2025, Windows 11 ARM) v1.3.1 to v1.4.0 ended `-Undo` with `ERROR: Requested registry
+  access is not allowed.` and left the scheme at the tweak, while this PC's keys grant full access, which hid the
+  bug. `Remove-UserPowerSettingValue` enables `SeRestorePrivilege` and opens the key with
+  `RegCreateKeyEx(REG_OPTION_BACKUP_RESTORE)`; a missing key or value is fine, any other error stops the undo
+  before the file is renamed. The whole-script tests cannot mock a function of a script run with `&`, so they
+  mock `Test-Path` to `false` for `HKLM:` paths and count the `Write-Verbose` lines; the read-only key is
+  covered by a test of the function itself, skipped without elevation.
 - **The run sits under `$MyInvocation.InvocationName -ne '.'`; tests dot-source the functions.** The
   `irm | iex` bootstrap stays above the helpers, so a piped run defines nothing beyond it in the caller's
   session. The whole-script tests run a copy in `TestDrive`: `powercfg` is a stub on `PATH`, CIM, registry

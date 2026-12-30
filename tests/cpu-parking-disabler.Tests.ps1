@@ -101,12 +101,12 @@ Describe '-Undo keeps Windows defaults that had no user value' {
         Mock Invoke-RestMethod { }
         Mock Set-ItemProperty { }
         Mock New-ItemProperty { }
-        Mock Remove-ItemProperty { }
         Mock Set-Content { }
         Mock Rename-Item { }
         Mock Start-Sleep { }
         Mock Write-Host { }
         . $scriptPath
+        Mock Remove-UserPowerSettingValue { }
         $script:balanced = '381b4222-f694-41f0-9685-ff5bb260df2e'
         $script:subgroup = '54533251-82be-4824-96c1-47b60b740d00'
         $script:minCoresGuid = '0cc5b647-c1df-4637-891a-dec35c318583'
@@ -118,7 +118,7 @@ Describe '-Undo keeps Windows defaults that had no user value' {
     BeforeEach {
         Mock Invoke-Powercfg { [pscustomobject]@{ Ok = $true; Text = '' } }
         Mock Show-PowerSetting { }
-        Mock Remove-ItemProperty { }
+        Mock Test-Path { $true } -ParameterFilter { $LiteralPath -like 'HKLM:\*' }
     }
 
     It 'reads the explicit AC and DC user values of a setting from the user power scheme key' {
@@ -149,17 +149,17 @@ Describe '-Undo keeps Windows defaults that had no user value' {
         $snap = [pscustomobject]@{ Scheme = $balanced; SchemeName = 'Balanced'; Values = @([pscustomobject]@{ Setting = 'CPMINCORES'; AC = 4; DC = 10; UserAC = $false; UserDC = $false }) }
         Restore-UndoSnapshot -Snapshot $snap
         Should -Invoke Invoke-Powercfg -Times 0 -Exactly -ParameterFilter { $ArgumentList[0] -match '^/set(ac|dc)valueindex$' -and $ArgumentList -contains 'CPMINCORES' }
-        Should -Invoke Remove-ItemProperty -Times 1 -Exactly -ParameterFilter { "$Path$LiteralPath" -eq $userKey -and $Name -eq 'ACSettingIndex' }
-        Should -Invoke Remove-ItemProperty -Times 1 -Exactly -ParameterFilter { "$Path$LiteralPath" -eq $userKey -and $Name -eq 'DCSettingIndex' }
+        Should -Invoke Remove-UserPowerSettingValue -Times 1 -Exactly -ParameterFilter { $Path -eq $userKey -and $Name -eq 'ACSettingIndex' }
+        Should -Invoke Remove-UserPowerSettingValue -Times 1 -Exactly -ParameterFilter { $Path -eq $userKey -and $Name -eq 'DCSettingIndex' }
     }
 
     It 'deletes the Override values it created in the Best performance power mode' {
         $snap = [pscustomobject]@{ Scheme = $bestPerformance; SchemeName = 'Best performance'; Values = @([pscustomobject]@{ Setting = 'CPMINCORES'; AC = 50; DC = $null; UserAC = $false; UserDC = $false }) }
         Restore-UndoSnapshot -Snapshot $snap
         Should -Invoke Invoke-Powercfg -Times 0 -Exactly -ParameterFilter { $ArgumentList[0] -match '^/set(ac|dc)valueindex$' }
-        Should -Invoke Remove-ItemProperty -Times 2 -Exactly
-        Should -Invoke Remove-ItemProperty -Times 1 -Exactly -ParameterFilter { "$Path$LiteralPath" -eq $modeKey -and $Name -eq 'OverrideACSettingIndex' }
-        Should -Invoke Remove-ItemProperty -Times 1 -Exactly -ParameterFilter { "$Path$LiteralPath" -eq $modeKey -and $Name -eq 'OverrideDCSettingIndex' }
+        Should -Invoke Remove-UserPowerSettingValue -Times 2 -Exactly
+        Should -Invoke Remove-UserPowerSettingValue -Times 1 -Exactly -ParameterFilter { $Path -eq $modeKey -and $Name -eq 'OverrideACSettingIndex' }
+        Should -Invoke Remove-UserPowerSettingValue -Times 1 -Exactly -ParameterFilter { $Path -eq $modeKey -and $Name -eq 'OverrideDCSettingIndex' }
     }
 
     It 'writes back a value that had an explicit user value and deletes only the one that had none' {
@@ -167,15 +167,15 @@ Describe '-Undo keeps Windows defaults that had no user value' {
         Restore-UndoSnapshot -Snapshot $snap
         Should -Invoke Invoke-Powercfg -Times 1 -Exactly -ParameterFilter { $ArgumentList[0] -eq '/setacvalueindex' -and $ArgumentList[1] -eq $balanced -and $ArgumentList -contains 'CPMINCORES' -and "$($ArgumentList[-1])" -eq '25' }
         Should -Invoke Invoke-Powercfg -Times 0 -Exactly -ParameterFilter { $ArgumentList[0] -eq '/setdcvalueindex' -and $ArgumentList -contains 'CPMINCORES' }
-        Should -Invoke Remove-ItemProperty -Times 1 -Exactly -ParameterFilter { "$Path$LiteralPath" -eq $userKey -and $Name -eq 'DCSettingIndex' }
-        Should -Invoke Remove-ItemProperty -Times 0 -Exactly -ParameterFilter { $Name -eq 'ACSettingIndex' }
+        Should -Invoke Remove-UserPowerSettingValue -Times 1 -Exactly -ParameterFilter { $Path -eq $userKey -and $Name -eq 'DCSettingIndex' }
+        Should -Invoke Remove-UserPowerSettingValue -Times 0 -Exactly -ParameterFilter { $Name -eq 'ACSettingIndex' }
     }
 
     It 'unhides the setting before it writes or deletes a value and reapplies the scheme after the restore' {
         $script:calls = [System.Collections.Generic.List[string]]::new()
         Mock Show-PowerSetting { $script:calls.Add('show') }
         Mock Invoke-Powercfg { $script:calls.Add($ArgumentList[0]); [pscustomobject]@{ Ok = $true; Text = '' } }
-        Mock Remove-ItemProperty { $script:calls.Add('remove') }
+        Mock Remove-UserPowerSettingValue { $script:calls.Add('remove') }
         $snap = [pscustomobject]@{ Scheme = $balanced; SchemeName = 'Balanced'; Values = @([pscustomobject]@{ Setting = 'CPMINCORES'; AC = 25; DC = 10; UserAC = $true; UserDC = $false }) }
         Restore-UndoSnapshot -Snapshot $snap
         Should -Invoke Show-PowerSetting -Times 1 -Exactly
@@ -191,7 +191,63 @@ Describe '-Undo keeps Windows defaults that had no user value' {
         Restore-UndoSnapshot -Snapshot $snap
         Should -Invoke Invoke-Powercfg -Times 1 -Exactly -ParameterFilter { $ArgumentList[0] -eq '/setacvalueindex' -and $ArgumentList -contains 'CPMINCORES' -and "$($ArgumentList[-1])" -eq '4' }
         Should -Invoke Invoke-Powercfg -Times 1 -Exactly -ParameterFilter { $ArgumentList[0] -eq '/setdcvalueindex' -and $ArgumentList -contains 'CPMINCORES' -and "$($ArgumentList[-1])" -eq '10' }
-        Should -Invoke Remove-ItemProperty -Times 0 -Exactly
+        Should -Invoke Remove-UserPowerSettingValue -Times 0 -Exactly
+    }
+
+    It 'stops with the Windows error when a value cannot be deleted, instead of reporting it as restored' {
+        Mock Remove-UserPowerSettingValue { throw 'Deleting ACSettingIndex under the scheme failed (Windows error 5).' }
+        $snap = [pscustomobject]@{ Scheme = $balanced; SchemeName = 'Balanced'; Values = @([pscustomobject]@{ Setting = 'CPMINCORES'; AC = 4; DC = 10; UserAC = $false; UserDC = $false }) }
+        { Restore-UndoSnapshot -Snapshot $snap } | Should -Throw -ExpectedMessage '*Windows error 5*'
+    }
+}
+
+Describe 'Remove-UserPowerSettingValue' {
+    BeforeAll {
+        . $scriptPath
+    }
+
+    It 'deletes a value of a registry key itself, and a value that is already gone is no error' {
+        $path = "HKCU:\Software\cpu-parking-disabler-tests-$PID"
+        $subPath = $path -replace '^HKCU:\\?', ''
+        $key = [Microsoft.Win32.Registry]::CurrentUser.CreateSubKey($subPath)
+        $key.SetValue('ACSettingIndex', 100, [Microsoft.Win32.RegistryValueKind]::DWord)
+        $key.Close()
+        Remove-UserPowerSettingValue ([Microsoft.Win32.Registry]::CurrentUser) $path 'ACSettingIndex'
+        $key = [Microsoft.Win32.Registry]::CurrentUser.OpenSubKey($subPath)
+        $key.GetValueNames() | Should -BeNullOrEmpty
+        $key.Close()
+        { Remove-UserPowerSettingValue ([Microsoft.Win32.Registry]::CurrentUser) $path 'ACSettingIndex' } | Should -Not -Throw
+        [Microsoft.Win32.Registry]::CurrentUser.DeleteSubKey($subPath)
+    }
+
+    It 'deletes a value of a key that grants Administrators read access only, as the runner images do' -Skip:(-not $isAdmin) {
+        $path = "HKCU:\Software\cpu-parking-disabler-tests-$PID"
+        $subPath = $path -replace '^HKCU:\\?', ''
+        $key = [Microsoft.Win32.Registry]::CurrentUser.CreateSubKey($subPath)
+        $key.SetValue('ACSettingIndex', 100, [Microsoft.Win32.RegistryValueKind]::DWord)
+        $key.Close()
+        $key = [Microsoft.Win32.Registry]::CurrentUser.OpenSubKey($subPath, [Microsoft.Win32.RegistryKeyPermissionCheck]::ReadWriteSubTree, [System.Security.AccessControl.RegistryRights]::ChangePermissions)
+        $acl = New-Object Security.AccessControl.RegistrySecurity
+        $acl.SetSecurityDescriptorSddlForm('O:BAG:SYD:P(A;;KA;;;SY)(A;;KR;;;BA)(A;;KR;;;BU)')
+        $key.SetAccessControl($acl)
+        $key.Close()
+        { Remove-ItemProperty -LiteralPath $path -Name ACSettingIndex -ErrorAction Stop } | Should -Throw -Because 'without the restore privilege Windows refuses this key, as it did on the runner images'
+        Remove-UserPowerSettingValue ([Microsoft.Win32.Registry]::CurrentUser) $path 'ACSettingIndex'
+        $key = [Microsoft.Win32.Registry]::CurrentUser.OpenSubKey($subPath)
+        $key.GetValueNames() | Should -BeNullOrEmpty
+        $key.Close()
+        $key = [Microsoft.Win32.Registry]::CurrentUser.OpenSubKey($subPath, [Microsoft.Win32.RegistryKeyPermissionCheck]::ReadWriteSubTree, [System.Security.AccessControl.RegistryRights]::ChangePermissions)
+        $acl = $key.GetAccessControl()
+        $acl.AddAccessRule((New-Object Security.AccessControl.RegistryAccessRule([Security.Principal.SecurityIdentifier]'S-1-5-32-545', 'FullControl', 'Allow')))
+        $key.SetAccessControl($acl)
+        $key.Close()
+        [Microsoft.Win32.Registry]::CurrentUser.DeleteSubKey($subPath)
+    }
+
+    It 'leaves no key behind when the path is wrong' {
+        $path = "HKCU:\Software\cpu-parking-disabler-tests-$PID\absent"
+        { Remove-UserPowerSettingValue ([Microsoft.Win32.Registry]::CurrentUser) $path 'ACSettingIndex' } | Should -Not -Throw
+        Test-Path -LiteralPath $path | Should -BeFalse
     }
 }
 
@@ -270,7 +326,6 @@ Describe '-Status only reads' {
         Mock Write-Host { if ("$Object" -like 'ERROR:*') { "$Object" } }
         Mock Start-Process { }
         Mock Set-ItemProperty { }
-        Mock Remove-ItemProperty { }
         Mock Start-Sleep { }
         $output = & $copy -Status -Undo
         ($output | Where-Object { "$_" -like 'ERROR:*' }) -join "`n" | Should -BeNullOrEmpty -Because 'the run must not end in the trap'
@@ -438,7 +493,9 @@ Describe 'the Best performance power mode of a Balanced plan' {
         Mock Start-Sleep { }
         Mock Set-ItemProperty { }
         Mock Set-ItemProperty { Add-Content -LiteralPath $callLog -Value "unhide $(Split-Path -Leaf $Path)" -Encoding Ascii } -ParameterFilter { $Name -eq 'Attributes' -and $Value -eq 0 }
-        Mock Remove-ItemProperty { }
+        $script:goneLines = [System.Collections.Generic.List[string]]::new()
+        Mock Test-Path { $false } -ParameterFilter { $LiteralPath -like 'HKLM:\*' }
+        Mock Write-Verbose { $goneLines.Add("$Message") }
         Mock Get-ItemProperty { }
         Mock Get-ItemProperty { [pscustomobject]@{ OverrideACSettingIndex = 50 } } -ParameterFilter { "$Path$LiteralPath" -eq ($modeKeyFormat -f $settingIds.CPMINCORES) }
     }
@@ -532,9 +589,11 @@ Describe 'the Best performance power mode of a Balanced plan' {
         @($shownLines -match '^That scheme is not the active one').Count | Should -Be $Switched
         $calls = @(Get-Content -LiteralPath $callLog)
         @($calls -match '^/set(ac|dc)valueindex') | Should -Be @("/setacvalueindex $bestPerformance SUB_PROCESSOR CPMINCORES 50") -Because 'that is the only value the user had set'
-        Should -Invoke Remove-ItemProperty -Times 8 -Exactly -ParameterFilter { "$Path$LiteralPath" -like "*\User\PowerSchemes\$plan\*" -and $Name -match '^(AC|DC)SettingIndex$' }
-        Should -Invoke Remove-ItemProperty -Times 7 -Exactly -ParameterFilter { "$Path$LiteralPath" -like "*\DefaultPowerSchemeValues\$bestPerformance" -and $Name -match '^Override(AC|DC)SettingIndex$' }
-        Should -Invoke Remove-ItemProperty -Times 0 -Exactly -ParameterFilter { "$Path$LiteralPath" -eq ($modeKeyFormat -f $settingIds.CPMINCORES) -and $Name -eq 'OverrideACSettingIndex' }
+        $planGone = @($goneLines | Where-Object { $_ -match '^(AC|DC)SettingIndex under .+\\User\\PowerSchemes\\' + $plan + '\\.+ was already gone$' })
+        $planGone.Count | Should -Be 8 -Because 'no side of the plan held a value the user had set'
+        $modeGone = @($goneLines | Where-Object { $_ -match '^Override(AC|DC)SettingIndex under .+\\DefaultPowerSchemeValues\\' + $bestPerformance + ' was already gone$' })
+        $modeGone.Count | Should -Be 7 -Because 'CPMINCORES AC in the mode was a value the user had set, so it is written back instead'
+        $goneLines | Where-Object { $_ -like 'OverrideACSettingIndex under *\0cc5b647-c1df-4637-891a-dec35c318583\DefaultPowerSchemeValues*' } | Should -BeNullOrEmpty
         @(Get-ChildItem -LiteralPath $TestDrive -Filter 'parking_undo_*.applied.json').Count | Should -Be 1
     }
 
@@ -554,7 +613,7 @@ Describe 'the Best performance power mode of a Balanced plan' {
         $calls = @(Get-Content -LiteralPath $callLog)
         @($calls -match '^/set(ac|dc)valueindex').Count | Should -Be 2
         $calls -match $bestPerformance | Should -BeNullOrEmpty
-        Should -Invoke Remove-ItemProperty -Times 0 -Exactly
+        $goneLines | Should -BeNullOrEmpty -Because 'a file from before the script knew the mode carries user values only'
     }
 
     It 'changes only the plan when <Case>, and names the mode in use only where a mode counts' -Skip:(-not $isAdmin) -ForEach @(
