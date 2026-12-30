@@ -155,11 +155,14 @@ if (-not $PSCommandPath) {
 # powercfg reports failure by exit code and writes the reason to stderr. Under
 # Windows PowerShell 5.1 a stderr line captured with 2>&1 becomes a terminating
 # error while $ErrorActionPreference is Stop, so the call runs with Continue
-# and the caller decides what a failure means (absent setting vs. real error).
+# and the caller decides what a failure means (absent setting vs. real error)
+# from Ok alone: $LASTEXITCODE is reset, or a good run would leave a failed query's 1.
 function Invoke-Powercfg([string[]]$ArgumentList) {
     $ErrorActionPreference = 'Continue'
     $out = & powercfg @ArgumentList 2>&1
-    [pscustomobject]@{ Ok = ($LASTEXITCODE -eq 0); Text = (@($out | ForEach-Object { "$_" }) -join "`n") }
+    $ok = $LASTEXITCODE -eq 0
+    $global:LASTEXITCODE = 0
+    [pscustomobject]@{ Ok = $ok; Text = (@($out | ForEach-Object { "$_" }) -join "`n") }
 }
 
 # $null when powercfg does not know the setting.

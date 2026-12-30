@@ -358,10 +358,15 @@ Describe 'the Best performance power mode of a Balanced plan' {
         $script:bestEfficiency = '961cc777-2547-4f9d-8174-7d86181b8a7a'
         $script:modeKeyFormat = "HKLM:\SYSTEM\CurrentControlSet\Control\Power\PowerSettings\54533251-82be-4824-96c1-47b60b740d00\{0}\DefaultPowerSchemeValues\$bestPerformance"
         $script:targets = [ordered]@{ CPMINCORES = 100; CPMINCORES1 = 100; PERFEPP = 0; PERFEPP1 = 0 }
+        $script:settingIds = @{
+            CPMINCORES = '0cc5b647-c1df-4637-891a-dec35c318583'; CPMINCORES1 = '0cc5b647-c1df-4637-891a-dec35c318584'
+            PERFEPP = '36687f9e-e3a5-4dbf-b1dc-15eb381c6863'; PERFEPP1 = '36687f9e-e3a5-4dbf-b1dc-15eb381c6864'
+        }
         Install-PowercfgStub @(
             '@echo off'
             '>>"%~dp0powercfg.log" echo %*'
             'if /i "%~1"=="/getactivescheme" goto scheme'
+            'if /i "%~1 %~2"=="/setacvalueindex ded574b5-45a0-4f42-8737-46345c09c238" exit /b %STUB_MODE_WRITE_EXIT%'
             'if /i not "%~1"=="/qh" exit /b 0'
             'if /i "%~2 %~3 %~4"=="SCHEME_CURRENT SUB_NONE PERSONALITY" goto plantype'
             'if /i not "%~3"=="SUB_PROCESSOR" exit /b 1'
@@ -385,6 +390,7 @@ Describe 'the Best performance power mode of a Balanced plan' {
             ':target'
             'echo     Current AC Power Setting Index: %target%'
             'echo     Current DC Power Setting Index: %target%'
+            'echo.'
             'exit /b 0'
             ':acOnly'
             'echo     Current AC Power Setting Index: %target%'
@@ -409,6 +415,7 @@ Describe 'the Best performance power mode of a Balanced plan' {
             'echo       Possible Settings increment: 0x00000001'
             'echo     Current AC Power Setting Index: %own%'
             'echo     Current DC Power Setting Index: None'
+            'echo.'
             'exit /b 0'
         )
     }
@@ -421,6 +428,7 @@ Describe 'the Best performance power mode of a Balanced plan' {
         $env:STUB_PLAN_VALUES = 'target'
         $env:STUB_MODE_VALUES = 'shipped'
         $env:STUB_MODE_IN_USE = $bestPerformance
+        $env:STUB_MODE_WRITE_EXIT = '0'
         $script:shownLines = [System.Collections.Generic.List[string]]::new()
         Mock Get-CimInstance { [pscustomobject]@{ Name = 'Intel(R) Core(TM) Ultra 9 285K'; NumberOfCores = 24; NumberOfLogicalProcessors = 24 } } -ParameterFilter { $ClassName -eq 'Win32_Processor' }
         Mock Get-CimInstance { }
@@ -429,9 +437,10 @@ Describe 'the Best performance power mode of a Balanced plan' {
         Mock Start-Process { }
         Mock Start-Sleep { }
         Mock Set-ItemProperty { }
+        Mock Set-ItemProperty { Add-Content -LiteralPath $callLog -Value "unhide $(Split-Path -Leaf $Path)" -Encoding Ascii } -ParameterFilter { $Name -eq 'Attributes' -and $Value -eq 0 }
         Mock Remove-ItemProperty { }
         Mock Get-ItemProperty { }
-        Mock Get-ItemProperty { [pscustomobject]@{ OverrideACSettingIndex = 50 } } -ParameterFilter { "$Path$LiteralPath" -eq ($modeKeyFormat -f '0cc5b647-c1df-4637-891a-dec35c318583') }
+        Mock Get-ItemProperty { [pscustomobject]@{ OverrideACSettingIndex = 50 } } -ParameterFilter { "$Path$LiteralPath" -eq ($modeKeyFormat -f $settingIds.CPMINCORES) }
     }
 
     AfterAll {
@@ -452,6 +461,7 @@ Describe 'the Best performance power mode of a Balanced plan' {
     It '-Status calls the mode Balanced when none is picked' {
         $env:STUB_MODE_IN_USE = ''
         & $copy -Status
+        $LASTEXITCODE | Should -Be 0 -Because 'powercfg answers exit 1 when no mode is picked, and that is no failure of -Status'
         $shownLines -match '^ERROR' | Should -BeNullOrEmpty
         @($shownLines -match '^Power mode\s+: Balanced$').Count | Should -Be 1
         $shownLines -match 'Best power efficiency' | Should -BeNullOrEmpty
@@ -481,11 +491,14 @@ Describe 'the Best performance power mode of a Balanced plan' {
         if (-not $InUse) { $env:STUB_MODE_IN_USE = '' }
         & $copy
         $shownLines -match '^ERROR' | Should -BeNullOrEmpty
-        $calls = @(Get-Content -LiteralPath $callLog)
-        foreach ($scheme in 'SCHEME_CURRENT', $bestPerformance) {
-            foreach ($setting in $targets.Keys) {
-                $calls | Should -Contain "/setacvalueindex $scheme SUB_PROCESSOR $setting $($targets[$setting])"
-                $calls | Should -Contain "/setdcvalueindex $scheme SUB_PROCESSOR $setting $($targets[$setting])"
+        [string[]]$calls = Get-Content -LiteralPath $callLog
+        foreach ($setting in $targets.Keys) {
+            $unhidden = [array]::IndexOf($calls, "unhide $($settingIds[$setting])")
+            $unhidden | Should -BeGreaterOrEqual 0 -Because "$setting is hidden by default"
+            foreach ($scheme in 'SCHEME_CURRENT', $bestPerformance) {
+                foreach ($side in 'ac', 'dc') {
+                    [array]::IndexOf($calls, "/set${side}valueindex $scheme SUB_PROCESSOR $setting $($targets[$setting])") | Should -BeGreaterThan $unhidden -Because "Windows can ignore a value of a hidden setting ($scheme $setting $side)"
+                }
             }
         }
         $calls[-1] | Should -Be '/setactive SCHEME_CURRENT' -Because 'Windows applies the values of a mode only when the plan is set again'
@@ -521,8 +534,16 @@ Describe 'the Best performance power mode of a Balanced plan' {
         @($calls -match '^/set(ac|dc)valueindex') | Should -Be @("/setacvalueindex $bestPerformance SUB_PROCESSOR CPMINCORES 50") -Because 'that is the only value the user had set'
         Should -Invoke Remove-ItemProperty -Times 8 -Exactly -ParameterFilter { "$Path$LiteralPath" -like "*\User\PowerSchemes\$plan\*" -and $Name -match '^(AC|DC)SettingIndex$' }
         Should -Invoke Remove-ItemProperty -Times 7 -Exactly -ParameterFilter { "$Path$LiteralPath" -like "*\DefaultPowerSchemeValues\$bestPerformance" -and $Name -match '^Override(AC|DC)SettingIndex$' }
-        Should -Invoke Remove-ItemProperty -Times 0 -Exactly -ParameterFilter { "$Path$LiteralPath" -eq ($modeKeyFormat -f '0cc5b647-c1df-4637-891a-dec35c318583') -and $Name -eq 'OverrideACSettingIndex' }
+        Should -Invoke Remove-ItemProperty -Times 0 -Exactly -ParameterFilter { "$Path$LiteralPath" -eq ($modeKeyFormat -f $settingIds.CPMINCORES) -and $Name -eq 'OverrideACSettingIndex' }
         @(Get-ChildItem -LiteralPath $TestDrive -Filter 'parking_undo_*.applied.json').Count | Should -Be 1
+    }
+
+    It '-Undo keeps the undo file when the mode cannot be put back' -Skip:(-not $isAdmin) {
+        & $copy
+        $env:STUB_MODE_WRITE_EXIT = '1'
+        & $copy -Undo
+        @($shownLines -match '^ERROR: powercfg /setacvalueindex CPMINCORES failed').Count | Should -Be 1
+        @(Get-ChildItem -LiteralPath $TestDrive -Filter 'parking_undo_*.applied.json').Count | Should -Be 0 -Because 'a file marked as applied is never undone again'
     }
 
     It '-Undo of a file from before the script knew the mode touches only the plan' -Skip:(-not $isAdmin) {
