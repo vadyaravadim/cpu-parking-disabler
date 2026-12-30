@@ -86,11 +86,16 @@ packaged 33, 0 after the run), so a later package cannot bring parking back.
 - **`parking-bench.ps1` opts its own process out of power throttling (`SetHighQos`) and records the CPU each
   burst thread ran on.** Without it a background burst can measure Windows QoS instead of parking, whatever
   the power state. `coreClass` in the result shows where the threads actually ran.
-- **`Get-X3DParkingNote` owns the X3D rule: a 12+ core X3D with V-Cache on one CCD gets the prompt, an X3D2
-  a note only, a single-CCD part nothing.** In Game Mode AMD's chipset driver parks the CCD without V-Cache;
-  the X3D2 has V-Cache on both, so unparking cannot move a game off the cache. AMD's settings package (chipset
-  8.11.26.148) sets that minimum in the `GameMode` profile only, which this script never writes, and we have not
-  tested what a run does to it: no text may claim that the script cancels AMD's parking, or that it does not.
+- **`Get-GameModeParkingNote` owns the two-CCD rule: a 12+ core X3D with V-Cache on one CCD gets the prompt; an
+  X3D2 and the other Ryzen 9 chips that AMD parks in Game Mode a note only; the rest nothing.** In Game Mode AMD's
+  chipset driver parks the CCD without V-Cache; the X3D2 has V-Cache on both, so unparking cannot move a game off
+  the cache. AMD's settings package (chipset 8.11.26.148) sets that minimum, 50%, in the `GameMode` profile only and
+  picks the CPU by model and name: every `AMD Ryzen 9` on Zen 5 (Family 26 Model 64 or 68), every laptop one on
+  Zen 4 (Family 25 Model 96 or 97), and a desktop one on Zen 4 only with `X3D` in the name. The name patterns in the
+  script mirror that list, so a 7900X or 7950X gets no note. They see no more than the name: a desktop board with a
+  laptop chip (7945HX) gets the note as well, which is why its text says "can park". This script never writes that
+  profile, and we have not tested what a run does to it: no text may claim that the script cancels AMD's parking, or
+  that it does not.
   The prompt comes after the "all values already at target" check: a run that will change nothing asks nothing
   (1.3.2 and earlier asked first).
 - **`-Status` skips elevation on purpose** - it only reads, and a UAC prompt for a read-only check is what

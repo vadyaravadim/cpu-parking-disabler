@@ -1,5 +1,5 @@
 BeforeDiscovery {
-    $script:x3dCases = @(
+    $script:noteCases = @(
         @{ Name = 'AMD Ryzen 9 7900X3D 12-Core Processor'; Cores = 12; Expect = 'nonVCacheCcd' }
         @{ Name = 'AMD Ryzen 9 7950X3D 16-Core Processor'; Cores = 16; Expect = 'nonVCacheCcd' }
         @{ Name = 'AMD Ryzen 9 9900X3D 12-Core Processor'; Cores = 12; Expect = 'nonVCacheCcd' }
@@ -7,6 +7,19 @@ BeforeDiscovery {
         @{ Name = 'AMD Ryzen 9 7945HX3D with Radeon Graphics'; Cores = 16; Expect = 'nonVCacheCcd' }
         @{ Name = 'AMD Ryzen 9 9955HX3D 16-Core Processor'; Cores = 16; Expect = 'nonVCacheCcd' }
         @{ Name = 'AMD Ryzen 9 9950X3D2 16-Core Processor'; Cores = 16; Expect = 'vCacheOnBothCcds' }
+        @{ Name = 'AMD Ryzen 9 9900X 12-Core Processor'; Cores = 12; Expect = 'twoCcds' }
+        @{ Name = 'AMD Ryzen 9 9950X 16-Core Processor'; Cores = 16; Expect = 'twoCcds' }
+        @{ Name = 'AMD Ryzen 9 PRO 9945 12-Core Processor'; Cores = 12; Expect = 'twoCcds' }
+        @{ Name = 'AMD Ryzen 9 9955HX 16-Core Processor'; Cores = 16; Expect = 'twoCcds' }
+        @{ Name = 'AMD Ryzen 9 7845HX with Radeon Graphics'; Cores = 12; Expect = 'twoCcds' }
+        @{ Name = 'AMD Ryzen 9 8940HX with Radeon Graphics'; Cores = 16; Expect = 'twoCcds' }
+        @{ Name = 'AMD Ryzen 9 9950X 16-Core Processor'; Cores = 8; Expect = 'none' }
+        @{ Name = 'AMD Ryzen 9 7950X 16-Core Processor'; Cores = 16; Expect = 'none' }
+        @{ Name = 'AMD Ryzen 9 PRO 7945 12-Core Processor'; Cores = 12; Expect = 'none' }
+        @{ Name = 'AMD Ryzen 9 5950X 16-Core Processor'; Cores = 16; Expect = 'none' }
+        @{ Name = 'AMD Ryzen 7 8840HX with Radeon Graphics'; Cores = 12; Expect = 'none' }
+        @{ Name = 'AMD Ryzen AI 9 HX 370 w/ Radeon 890M'; Cores = 12; Expect = 'none' }
+        @{ Name = 'AMD Ryzen Threadripper 9970X 32-Cores'; Cores = 32; Expect = 'none' }
         @{ Name = 'AMD Ryzen 7 7800X3D 8-Core Processor'; Cores = 8; Expect = 'none' }
         @{ Name = 'AMD Ryzen 7 9800X3D 8-Core Processor'; Cores = 8; Expect = 'none' }
         @{ Name = 'Intel(R) Core(TM) i9-14900F'; Cores = 24; Expect = 'none' }
@@ -22,12 +35,12 @@ BeforeAll {
         $scriptAst.Find($Predicate, $true)
     }
 
-    function Get-ShippedX3DNote {
+    function Get-ShippedNote {
         param([string]$Name, [int]$Cores)
-        $fn = Find-ScriptNode { param($n) $n -is [System.Management.Automation.Language.FunctionDefinitionAst] -and $n.Name -eq 'Get-X3DParkingNote' }
-        if (-not $fn) { throw 'cpu-parking-disabler.ps1 defines no Get-X3DParkingNote' }
+        $fn = Find-ScriptNode { param($n) $n -is [System.Management.Automation.Language.FunctionDefinitionAst] -and $n.Name -eq 'Get-GameModeParkingNote' }
+        if (-not $fn) { throw 'cpu-parking-disabler.ps1 defines no Get-GameModeParkingNote' }
         . ([scriptblock]::Create($fn.Extent.Text))
-        Get-X3DParkingNote -Name $Name -Cores $Cores
+        Get-GameModeParkingNote -Name $Name -Cores $Cores
     }
 
     # A whole-script run (& $copy) may reach only this powercfg stub and Pester's
@@ -50,9 +63,9 @@ BeforeAll {
     }
 }
 
-Describe 'X3D parking note' {
-    It '<Name> (<Cores> cores) gets the <Expect> note' -ForEach $x3dCases {
-        $note = Get-ShippedX3DNote -Name $Name -Cores $Cores
+Describe 'Game Mode parking note' {
+    It '<Name> (<Cores> cores) gets the <Expect> note' -ForEach $noteCases {
+        $note = Get-ShippedNote -Name $Name -Cores $Cores
         switch ($Expect) {
             'nonVCacheCcd' {
                 $note.Text | Should -Match 'V-Cache on one of its two CCDs'
@@ -63,6 +76,12 @@ Describe 'X3D parking note' {
                 $note.Text | Should -Match 'V-Cache on both CCDs' -Because 'the 9950X3D2 carries 3D V-Cache on both CCDs'
                 $note.Text | Should -Not -Match 'one of its two CCDs|non-V-Cache'
                 $note.Prompt | Should -BeFalse -Because 'the 9950X3D2 gets a note only, no prompt'
+            }
+            'twoCcds' {
+                $note.Text | Should -Match 'has two CCDs\. .*AMD''s chipset driver can park one of them'
+                $note.Text | Should -Not -Match 'V-Cache'
+                $note.Text | Should -Match 'We have not tested this script on these CPUs' -Because 'nobody measured whether it keeps both CCDs awake in Game Mode'
+                $note.Prompt | Should -BeFalse -Because 'both CCDs have the same cache, so a run cannot cost a game its V-Cache'
             }
             'none' { $note | Should -BeNullOrEmpty }
         }
@@ -265,7 +284,7 @@ Describe '-Status only reads' {
     }
 }
 
-Describe 'repeat run on an X3D with one V-Cache CCD' {
+Describe 'a whole run on a Ryzen 9 with two CCDs' {
     BeforeAll {
         $script:copy = Join-Path $TestDrive 'cpu-parking-disabler.ps1'
         Copy-Item -LiteralPath $scriptPath -Destination $copy
@@ -275,8 +294,8 @@ Describe 'repeat run on an X3D with one V-Cache CCD' {
             'if /i "%~1"=="/getactivescheme" goto scheme'
             'if /i "%~4"=="PERFEPP" goto zero'
             'if /i "%~4"=="PERFEPP1" goto zero'
-            'echo     0x00000064'
-            'echo     0x00000064'
+            'echo     %STUB_MIN_CORES%'
+            'echo     %STUB_MIN_CORES%'
             'exit /b 0'
             ':scheme'
             'echo Power Scheme GUID: 381b4222-f694-41f0-9685-ff5bb260df2e  (Balanced)'
@@ -288,20 +307,42 @@ Describe 'repeat run on an X3D with one V-Cache CCD' {
         )
     }
 
+    BeforeEach {
+        Get-ChildItem -LiteralPath $TestDrive -Filter 'parking_undo_*.json' | Remove-Item
+        $script:shownLines = [System.Collections.Generic.List[string]]::new()
+        Mock Get-CimInstance { }
+        Mock Get-ItemProperty { }
+        Mock Read-Host { 'n' }
+        Mock Write-Host { $shownLines.Add("$Object") }
+        Mock Set-ItemProperty { }
+        Mock Start-Sleep { }
+    }
+
     AfterAll {
         $env:PATH = $savedPath
+        Remove-Item -Path 'Env:STUB_MIN_CORES'
     }
 
     It 'says there is nothing to do without asking' -Skip:(-not $isAdmin) {
+        $env:STUB_MIN_CORES = '0x00000064'
         Mock Get-CimInstance { [pscustomobject]@{ Name = 'AMD Ryzen 9 7950X3D 16-Core Processor'; NumberOfCores = 16; NumberOfLogicalProcessors = 32 } } -ParameterFilter { $ClassName -eq 'Win32_Processor' }
-        Mock Get-CimInstance { }
-        Mock Read-Host { 'n' }
-        Mock Write-Host { }
-        Mock Set-ItemProperty { }
-        Mock Start-Sleep { }
         & $copy
         Should -Invoke Read-Host -Times 0 -Exactly -Because 'a run that will change nothing has nothing to confirm'
-        Should -Invoke Write-Host -Times 1 -Exactly -ParameterFilter { "$Object" -like 'All values already at target*' }
+        @($shownLines -like 'All values already at target*').Count | Should -Be 1
+    }
+
+    It '<Does> on an <Cpu>' -Skip:(-not $isAdmin) -ForEach @(
+        @{ Cpu = 'AMD Ryzen 9 7950X3D 16-Core Processor'; Does = 'prints the note, asks and takes no for an answer'; Asks = 1; UndoFiles = 0 }
+        @{ Cpu = 'AMD Ryzen 9 9950X 16-Core Processor'; Does = 'prints the note and goes on without asking'; Asks = 0; UndoFiles = 1 }
+    ) {
+        $env:STUB_MIN_CORES = '0x00000032'
+        Mock Get-CimInstance { [pscustomobject]@{ Name = $Cpu; NumberOfCores = 16; NumberOfLogicalProcessors = 32 } } -ParameterFilter { $ClassName -eq 'Win32_Processor' }
+        & $copy
+        $shownLines -match '^ERROR' | Should -BeNullOrEmpty
+        @($shownLines -like "NOTE: $Cpu has *").Count | Should -Be 1
+        Should -Invoke Read-Host -Times $Asks -Exactly
+        @($shownLines -eq 'Nothing changed.').Count | Should -Be $Asks
+        @(Get-ChildItem -LiteralPath $TestDrive -Filter 'parking_undo_*.json').Count | Should -Be $UndoFiles
     }
 }
 

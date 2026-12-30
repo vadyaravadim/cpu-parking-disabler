@@ -200,12 +200,14 @@ We have not checked whether it also resets the Best performance power mode, so r
 | | Supported |
 |---|-----------|
 | **Intel** | Tested on one i9-14900F, no published test on other Intel CPUs yet. The P-core settings apply to hybrid chips with E-cores, 12th gen and newer |
-| **AMD** | Ryzen, no published test on an AMD CPU yet; **not recommended on X3D parts with V-Cache on one of two CCDs**, see below |
+| **AMD** | Ryzen, no published test on an AMD CPU yet; **not recommended on X3D parts with V-Cache on one of two CCDs**. The notes below cover these and other Ryzen 9 chips with two CCDs |
 | **Windows** | 10, 11, any display language. Our published tests ran on Windows 11 |
 | **PowerShell** | Windows PowerShell 5.1 (ships with Windows 10/11); PowerShell 7 works too |
 | **Rights** | Administrator (the script self-elevates via UAC); `-Status` needs none |
 
 > **Ryzen 9 7900X3D / 7950X3D / 9900X3D / 9950X3D, and the laptop 7945HX3D / 9955HX3D:** these chips carry 3D V-Cache on one of their two CCDs. When the Xbox Game Bar detects a game, Windows turns on Game Mode, and AMD's chipset driver then parks the standard CCD so the game stays on the V-Cache chiplet ([Tom's Hardware](https://www.tomshardware.com/reviews/amd-ryzen-9-7950x3d-cpu-review)). The script does not write the separate values Windows uses in Game Mode, so AMD's parking may stay in force, but we have not tested it on these CPUs: if the script does keep that CCD awake, games can run slower. It detects these CPUs and asks before continuing. Single-CCD X3D parts, such as the 5800X3D, 7800X3D and 9800X3D, are unaffected. The 9950X3D2 has V-Cache on both CCDs, so unparking cannot move a game off the cache, and [TechPowerUp](https://www.techpowerup.com/review/amd-ryzen-9-9950x3d2-dual-edition/28.html) measured nearly the same gaming performance with all 16 cores active. The script only prints a note there.
+
+> **Other Ryzen 9 chips with two CCDs: 9900X / 9950X / PRO 9945, and the laptop 7845HX / 7940HX / 7945HX / 8940HX / 8945HX / 9850HX / 9955HX:** they have no V-Cache, but AMD's chipset driver can park one of the two CCDs in Game Mode here too. AMD brought that to the 9900X and 9950X so a game stays on one CCD, and left the desktop 7900X and 7950X out ([Tom's Hardware](https://www.tomshardware.com/pc-components/cpus/amd-ryzen-9-9950x-cpu-review)). AMD's settings package (chipset driver 8.11.26.148) sets the same parking for the laptop chips. We have not tested the script on any of them: if it keeps both CCDs awake, games can run slower. The script prints a note and does not ask.
 
 ## FAQ
 
@@ -237,7 +239,7 @@ Yes. Windows keeps the values of your power scheme and of the Best performance p
 Run the script with `-Status`, or open **Resource Monitor** (Win+R → `resmon`) → **CPU** tab: parked cores are labeled **Parked**. See [Verify](#verify-check-if-your-cpu-cores-are-parked).
 
 ### I have a 7950X3D / 9950X3D — should I run this?
-Probably not. In Windows Game Mode, AMD's chipset driver parks the CCD without V-Cache on purpose. We have not tested whether this script gets in the way of that; if it does, games can run slower. See [Compatibility](#compatibility) for the full list of models and the reason. If you have a specific reason (a workload that scales across both CCDs), the script asks for confirmation and `-Undo` puts it back. On a 9950X3D2 the script only prints a note.
+Probably not. In Windows Game Mode, AMD's chipset driver parks the CCD without V-Cache on purpose. We have not tested whether this script gets in the way of that; if it does, games can run slower. See [Compatibility](#compatibility) for the full list of models and the reason. If you have a specific reason (a workload that scales across both CCDs), the script asks for confirmation and `-Undo` puts it back. On a 9950X3D2, and on the Ryzen 9 chips without V-Cache listed there, the script only prints a note.
 
 ### How is this different from ParkControl (Bitsum)?
 ParkControl is a GUI app; its free edition turns parking off per plan, and saving EPP changes needs ParkControl Pro. This is a zero-install, open-source PowerShell script that applies the core-parking and EPP tweak through `powercfg`, writes an undo file, and leaves **no background process** behind. ParkControl is the better choice if you want a window with controls, different values for battery and plugged-in, or (in the Pro edition) control over how fast cores park and unpark.

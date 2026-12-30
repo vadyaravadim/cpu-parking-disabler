@@ -5,7 +5,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        **Not a bug:** no FPS change after unparking, see the [FAQ](https://github.com/vadyaravadim/cpu-parking-disabler#faq). We have not tested the 7900X3D / 7950X3D / 9900X3D / 9950X3D: if games got slower on one of them, run `-Undo` and report it here.
+        **Not a bug:** no FPS change after unparking, see the [FAQ](https://github.com/vadyaravadim/cpu-parking-disabler#faq). We have not tested Ryzen 9 CPUs with two CCDs, such as the 7950X3D, 9950X3D, 9950X or 7945HX: if games got slower on one of them, run `-Undo` and report it here.
   - type: textarea
     id: what-happened
     attributes:
