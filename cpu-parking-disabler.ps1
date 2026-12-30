@@ -217,13 +217,49 @@ function Get-UserPowerSettingIndex([string]$Scheme, [string]$Guid) {
     [pscustomobject]@{ AC = $item.(Get-UserPowerSettingName $Scheme 'AC'); DC = $item.(Get-UserPowerSettingName $Scheme 'DC') }
 }
 
-function Remove-UserPowerSettingIndex([string]$Scheme, [string]$Guid, [string]$Side) {
-    $name = Get-UserPowerSettingName $Scheme $Side
-    try {
-        Remove-ItemProperty -LiteralPath (Get-UserPowerSettingKey $Scheme $Guid) -Name $name -ErrorAction Stop
-    } catch [System.Management.Automation.PSArgumentException], [System.Management.Automation.ItemNotFoundException] {
-        Write-Verbose "$name of $Guid on $Scheme was already gone"
+function Remove-UserPowerSettingValue([Microsoft.Win32.RegistryKey]$Hive, [string]$Path, [string]$Name) {
+    if (-not (Test-Path -LiteralPath $Path)) {
+        Write-Verbose "$Name under $Path was already gone"
+        return
     }
+    if (-not ('CpuParkingDisabler.UserPowerSettingIndex' -as [type])) {
+        Add-Type -Namespace CpuParkingDisabler -Name UserPowerSettingIndex -MemberDefinition @'
+[StructLayout(LayoutKind.Sequential, Pack = 4)]
+struct TokenPrivilege { public int Count; public long Luid; public int Attributes; }
+[DllImport("kernel32.dll")] static extern IntPtr GetCurrentProcess();
+[DllImport("kernel32.dll")] static extern bool CloseHandle(IntPtr handle);
+[DllImport("advapi32.dll")] static extern bool OpenProcessToken(IntPtr process, int access, out IntPtr token);
+[DllImport("advapi32.dll", CharSet = CharSet.Unicode)] static extern bool LookupPrivilegeValue(string host, string name, out long luid);
+[DllImport("advapi32.dll")] static extern bool AdjustTokenPrivileges(IntPtr token, bool disableAll, ref TokenPrivilege state, int length, IntPtr previous, IntPtr needed);
+[DllImport("advapi32.dll", CharSet = CharSet.Unicode)] static extern int RegCreateKeyEx(Microsoft.Win32.SafeHandles.SafeRegistryHandle root, string path, int reserved, string type, int options, int access, IntPtr security, out Microsoft.Win32.SafeHandles.SafeRegistryHandle key, out int disposition);
+[DllImport("advapi32.dll", CharSet = CharSet.Unicode)] static extern int RegDeleteValue(Microsoft.Win32.SafeHandles.SafeRegistryHandle key, string name);
+public static int Delete(Microsoft.Win32.SafeHandles.SafeRegistryHandle root, string path, string name) {
+    IntPtr token;
+    Microsoft.Win32.SafeHandles.SafeRegistryHandle key;
+    int disposition;
+    var state = new TokenPrivilege { Count = 1, Attributes = 2 };
+    OpenProcessToken(GetCurrentProcess(), 0x20, out token);
+    LookupPrivilegeValue(null, "SeRestorePrivilege", out state.Luid);
+    AdjustTokenPrivileges(token, false, ref state, 0, IntPtr.Zero, IntPtr.Zero);
+    int error = RegCreateKeyEx(root, path, 0, null, 4, 0, IntPtr.Zero, out key, out disposition);
+    if (error == 0) { error = RegDeleteValue(key, name); key.Dispose(); }
+    state.Attributes = 0;
+    AdjustTokenPrivileges(token, false, ref state, 0, IntPtr.Zero, IntPtr.Zero);
+    CloseHandle(token);
+    return error;
+}
+'@
+    }
+    $code = [CpuParkingDisabler.UserPowerSettingIndex]::Delete($Hive.Handle, ($Path -replace '^HK[A-Z]{2}:\\?', ''), $Name)
+    if ($code -eq 2) {
+        Write-Verbose "$Name under $Path was already gone"
+    } elseif ($code -ne 0) {
+        throw "Deleting $Name under $Path failed (Windows error $code)."
+    }
+}
+
+function Remove-UserPowerSettingIndex([string]$Scheme, [string]$Guid, [string]$Side) {
+    Remove-UserPowerSettingValue ([Microsoft.Win32.Registry]::LocalMachine) (Get-UserPowerSettingKey $Scheme $Guid) (Get-UserPowerSettingName $Scheme $Side)
 }
 
 # Language-independent, unlike the '\Processor Information(*)\Parking Status'
