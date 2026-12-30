@@ -87,7 +87,9 @@ Calling `.\cpu-parking-disabler.ps1` directly only works if your execution polic
 
 That's it. No other power settings change. The four settings also show up under Power Options, Processor power management, and stay there (see [Settings Changed](#settings-changed)). Your current power scheme is modified in-place, for both AC and battery; on a laptop the run says so at the end. A second run on an already-tweaked machine changes nothing and writes no undo file.
 
-A full one-liner run on our i9-14900F on Windows' default Balanced plan, started from an admin terminal, so no new window opened (2026-11-07, also in [`bench/results/testbed-checks/sample-run.txt`](bench/results/testbed-checks/sample-run.txt)):
+**Best performance power mode:** on Balanced and the plans based on it, the script writes the same four values to this Windows power mode too (Settings → System → Power). A mode carries [CPU settings of its own](https://learn.microsoft.com/windows-hardware/customize/desktop/customize-power-slider#configure-power-settings-and-ppm-options-engaged-by-the-slider), and while it is on they win over the plan's. We gave that mode a parking minimum of 50%, the value Windows ships for desktop Arrow Lake CPUs (Core Ultra 200S), and our i9-14900F kept 16 of 32 threads parked although the plan said 100% ([power mode check](bench/results/README.md#testbed-checks)). The script does not change the Best power efficiency mode: while that one is on, any parking or EPP value it sets wins, and `-Status` says so.
+
+A full one-liner run of v1.3.2, which did not show the power mode yet, on our i9-14900F on Windows' default Balanced plan, started from an admin terminal, so no new window opened (2026-11-07, also in [`bench/results/testbed-checks/sample-run.txt`](bench/results/testbed-checks/sample-run.txt)):
 
 ```
 Script saved to: C:\Users\you\cpu-parking-disabler.ps1 (the undo file will be written next to it)
@@ -172,7 +174,7 @@ Every run, the rules, the full tables and the per-frame logs: [`bench/results`](
 .\Run.bat -Status
 ```
 
-([Other install methods](#quick-start) pass the switch differently.) Prints the parked-core count and the four settings without changing anything (no admin prompt). Or open **Resource Monitor** (`resmon`) → **CPU** tab: parked cores are labeled **Parked** next to the core graph; after running the script every core should say **Running**.
+([Other install methods](#quick-start) pass the switch differently.) Prints the parked-core count and the four settings without changing anything (no admin prompt). Or open **Resource Monitor** (`resmon`) → **CPU** tab: parked cores are labeled **Parked** next to the core graph; after running the script every core should say **Running**; if not, see [why cores can stay parked](#why-are-my-cores-still-parked-after-i-disabled-core-parking).
 
 ## Rollback
 
@@ -180,12 +182,13 @@ Every run, the rules, the full tables and the per-frame logs: [`bench/results`](
 .\Run.bat -Undo
 ```
 
-([Other install methods](#quick-start) pass the switch differently.) Puts back what the newest `parking_undo_*.json` recorded, on the power scheme it came from: a value you had set yourself is written back, and a setting that was following Windows' default goes back to that default. The four settings stay visible in Power Options. The file is then renamed to `.applied.json`. Undo files are per-run snapshots: after several runs, run `-Undo` once per run, newest to oldest — only the oldest holds the original state.
+([Other install methods](#quick-start) pass the switch differently.) Puts back what the newest `parking_undo_*.json` recorded, on the power scheme it came from and, if the run changed it, in the Best performance power mode: a value you had set yourself is written back, and a setting that was following Windows' default goes back to that default. The four settings stay visible in Power Options. The file is then renamed to `.applied.json`. Undo files are per-run snapshots: after several runs, run `-Undo` once per run, newest to oldest — only the oldest holds the original state.
 
 **Full reset to Windows defaults.** Simplest, but it resets *all* power schemes and deletes custom plans:
 ```powershell
 powercfg -restoredefaultschemes
 ```
+We have not checked whether it also resets the Best performance power mode, so run `-Undo` first.
 
 ## Side Effects
 
@@ -202,7 +205,7 @@ powercfg -restoredefaultschemes
 | **PowerShell** | Windows PowerShell 5.1 (ships with Windows 10/11); PowerShell 7 works too |
 | **Rights** | Administrator (the script self-elevates via UAC); `-Status` needs none |
 
-> **Ryzen 9 7900X3D / 7950X3D / 9900X3D / 9950X3D, and the laptop 7945HX3D / 9955HX3D:** these chips carry 3D V-Cache on one of their two CCDs. When the Xbox Game Bar detects a game, Windows turns on Game Mode, and AMD's chipset driver then parks the standard CCD so the game stays on the V-Cache chiplet ([Tom's Hardware](https://www.tomshardware.com/reviews/amd-ryzen-9-7950x3d-cpu-review)). Unparking every core defeats that, and games can run slower. The script detects these CPUs and asks before continuing. Single-CCD X3D parts, such as the 5800X3D, 7800X3D and 9800X3D, are unaffected. The 9950X3D2 has V-Cache on both CCDs, so unparking cannot move a game off the cache, and [TechPowerUp](https://www.techpowerup.com/review/amd-ryzen-9-9950x3d2-dual-edition/28.html) measured nearly the same gaming performance with all 16 cores active. The script only prints a note there.
+> **Ryzen 9 7900X3D / 7950X3D / 9900X3D / 9950X3D, and the laptop 7945HX3D / 9955HX3D:** these chips carry 3D V-Cache on one of their two CCDs. When the Xbox Game Bar detects a game, Windows turns on Game Mode, and AMD's chipset driver then parks the standard CCD so the game stays on the V-Cache chiplet ([Tom's Hardware](https://www.tomshardware.com/reviews/amd-ryzen-9-7950x3d-cpu-review)). The script does not write the separate values Windows uses in Game Mode, so AMD's parking may stay in force, but we have not tested it on these CPUs: if the script does keep that CCD awake, games can run slower. It detects these CPUs and asks before continuing. Single-CCD X3D parts, such as the 5800X3D, 7800X3D and 9800X3D, are unaffected. The 9950X3D2 has V-Cache on both CCDs, so unparking cannot move a game off the cache, and [TechPowerUp](https://www.techpowerup.com/review/amd-ryzen-9-9950x3d2-dual-edition/28.html) measured nearly the same gaming performance with all 16 cores active. The script only prints a note there.
 
 ## FAQ
 
@@ -222,19 +225,19 @@ Not in our test. Turning parking off cost uncapped CS2 about 0.55% of its frame 
 Not on our i9-14900F. A settings package that Microsoft ships in Windows gives this CPU's E-cores a core parking minimum of 4% in that plan, its P-cores sit at 0%, and only 100% [turns parking off](https://learn.microsoft.com/windows-hardware/customize/power-settings/options-for-core-parking-cpmincores). At idle, a median of 31 of 32 threads were parked ([testbed checks](bench/results/README.md#testbed-checks)). Other PCs can get other values: Microsoft's package sets them by CPU, and a PC maker's package [outranks it](https://learn.microsoft.com/windows/configuration/provisioning-packages/provisioning-how-it-works). Check yours: switch to the plan and run the script with `-Status`.
 
 ### Why are my cores still parked after I disabled core parking?
-Check the active power plan first. The settings belong to one plan, so switching plans brings in the other plan's values. Hybrid Intel CPUs also have two minimums, `CPMINCORES` for E-cores and `CPMINCORES1` for P-cores, and a guide that changes only the first one leaves the P-cores as they were. `-Status` shows both, plus the parked count. One 13900K owner [reports parked cores](https://www.reddit.com/r/intel/comments/11lww7m/how_do_you_disable_core_parking_now/) even with parking turned off in Windows. We have not reproduced that.
+Check the active power plan first. The settings belong to one plan, so switching plans brings in the other plan's values. On Balanced or a plan based on it, check the power mode next (Settings → System → Power): on some CPUs Windows gives Best performance and Best power efficiency a parking minimum of their own ([power mode check](bench/results/README.md#testbed-checks)), and while the mode is on it wins over the plan's. The script writes Best performance as well, but versions up to 1.4.0 did not, so run the newest version once more. It leaves Best power efficiency alone, so pick another mode if that one is on. Hybrid Intel CPUs also have two minimums, `CPMINCORES` for E-cores and `CPMINCORES1` for P-cores, and a guide that changes only the first one leaves the P-cores as they were. `-Status` shows both, plus the parked count. One 13900K owner [reports parked cores](https://www.reddit.com/r/intel/comments/11lww7m/how_do_you_disable_core_parking_now/) even with parking turned off in Windows. We have not reproduced that.
 
 ### Is it safe to unpark CPU cores?
 Yes. It only changes power settings and writes an undo file first, so you can always roll back with `-Undo`. It does not touch voltages or clock limits. The possible cost is higher idle power and temperatures, which we did not measure (see [Side Effects](#side-effects)).
 
 ### Do the changes survive a reboot?
-Yes. The values are written into your active Windows power scheme, so they persist across reboots until you roll back. After a major Windows update, run `-Status` to check that they are still in place.
+Yes. Windows keeps the values of your power scheme and of the Best performance power mode in the registry, so they persist across reboots until you roll back. After a major Windows update, run `-Status` to check that they are still in place.
 
 ### How do I check if my CPU cores are parked?
 Run the script with `-Status`, or open **Resource Monitor** (Win+R → `resmon`) → **CPU** tab: parked cores are labeled **Parked**. See [Verify](#verify-check-if-your-cpu-cores-are-parked).
 
 ### I have a 7950X3D / 9950X3D — should I run this?
-Probably not. In Windows Game Mode, AMD's chipset driver parks the CCD without V-Cache on purpose, and unparking it can make games slower. See [Compatibility](#compatibility) for the full list of models and the reason. If you have a specific reason (a workload that scales across both CCDs), the script asks for confirmation and `-Undo` puts it back. On a 9950X3D2 the script only prints a note.
+Probably not. In Windows Game Mode, AMD's chipset driver parks the CCD without V-Cache on purpose. We have not tested whether this script gets in the way of that; if it does, games can run slower. See [Compatibility](#compatibility) for the full list of models and the reason. If you have a specific reason (a workload that scales across both CCDs), the script asks for confirmation and `-Undo` puts it back. On a 9950X3D2 the script only prints a note.
 
 ### How is this different from ParkControl (Bitsum)?
 ParkControl is a GUI app; its free edition turns parking off per plan, and saving EPP changes needs ParkControl Pro. This is a zero-install, open-source PowerShell script that applies the core-parking and EPP tweak through `powercfg`, writes an undo file, and leaves **no background process** behind. ParkControl is the better choice if you want a window with controls, different values for battery and plugged-in, or (in the Pro edition) control over how fast cores park and unpark.
@@ -265,7 +268,7 @@ Same idea across the series: one transparent PowerShell script, no binaries, you
 
 ## Disclaimer
 
-The script changes four settings of your active power scheme and writes an undo file first; `-Undo` puts them back, and `powercfg -restoredefaultschemes` resets every power scheme. Use at your own risk.
+The script changes four settings of your active power scheme and, on Balanced and the plans based on it, of the Best performance power mode, and writes an undo file first; `-Undo` puts them back, and [Rollback](#rollback) also has the full reset. Use at your own risk.
 
 ## License
 

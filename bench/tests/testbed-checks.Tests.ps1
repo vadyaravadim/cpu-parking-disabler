@@ -109,6 +109,54 @@ Describe 'bench/results/README.md quotes the testbed checks' {
     }
 }
 
+Describe 'the READMEs quote the power mode check' {
+    BeforeAll {
+        $script:modeCheck = (Get-Content -Path (Join-Path $checksDir 'power-mode-check.txt') -Raw) -replace '\r\n', "`n"
+
+        function Get-ModeCheckPart([int]$Number) {
+            $part = [regex]::Match($modeCheck, "(?ms)^## $Number\. .*?(?=^## |\z)")
+            $parked = [regex]::Match($part.Value, '(?m)^Parked, median of \d+ samples[^:]*: (\d+) of (\d+) ')
+            if (-not $parked.Success) { throw "power-mode-check.txt has no parked count in part $Number" }
+            [pscustomobject]@{ Text = $part.Value; Parked = [int]$parked.Groups[1].Value; Cpus = [int]$parked.Groups[2].Value }
+        }
+
+        function Get-PackagedMinimum([string]$Overlay) {
+            $package = [regex]::Match($modeCheck, ('(?s)<TargetRef Id="ProcessorTypeNonMobileArrowLake" />.*?<Profile SchemeAlias="{0}">(?:(?!</Profile>).)*?<CPMinCores>\s*<AcValue>(\d+)</AcValue>' -f $Overlay))
+            if (-not $package.Success) { throw "power-mode-check.txt has no packaged minimum of $Overlay" }
+            [int]$package.Groups[1].Value
+        }
+
+        $script:modeMinimum = [int][regex]::Match($modeCheck, '(?m)^> powercfg /setacvalueindex OVERLAY_SCHEME_MAX SUB_PROCESSOR CPMINCORES (\d+)$').Groups[1].Value
+    }
+
+    It 'quotes the parking minimum of the mode and the parked counts with it, after the run and after the undo' {
+        $mode = Get-ModeCheckPart 2
+        $run = Get-ModeCheckPart 3
+        $undo = Get-ModeCheckPart 4
+        $quotes = @(
+            @{ Readme = $flatMainReadme; Text = 'We gave that mode a parking minimum of {0}%, the value Windows ships for desktop Arrow Lake CPUs' -f $modeMinimum }
+            @{ Readme = $flatMainReadme; Text = 'our i9-14900F kept {0} of {1} threads parked although the plan said 100%' -f $mode.Parked, $mode.Cpus }
+            @{ Readme = $flatResultsReadme; Text = 'so we set one of {0}%, which its settings package ships for desktop Arrow Lake' -f $modeMinimum }
+            @{ Readme = $flatResultsReadme; Text = 'with the {0}% it ships there for Best power efficiency' -f (Get-PackagedMinimum 'BetterBatteryLifeOverlay') }
+            @{ Readme = $flatResultsReadme; Text = 'With the plan at 100% and the mode on, {0} of {1} logical CPUs stayed parked' -f $mode.Parked, $mode.Cpus }
+            @{ Readme = $flatResultsReadme; Text = 'brought that to {0} of {1}, and its undo brought back {2} of {3}' -f $run.Parked, $run.Cpus, $undo.Parked, $undo.Cpus }
+        )
+        foreach ($quote in $quotes) { $quote.Readme.Contains($quote.Text) | Should -BeTrue -Because "a README should say '$($quote.Text)'" }
+    }
+
+    It 'takes the minimum from the captured Microsoft package' {
+        Get-PackagedMinimum 'MaxPerformanceOverlay' | Should -Be $modeMinimum
+    }
+
+    It 'shows v1.4.0 finding nothing to change while the mode keeps cores parked' {
+        $mode = Get-ModeCheckPart 2
+        $mode.Text | Should -Match 'CPU PARKING DISABLER v1\.4\.0'
+        $mode.Text | Should -Match "Parked cores\s+: $($mode.Parked) of $($mode.Cpus)"
+        $mode.Text | Should -Match '(?m)^\s+CPMINCORES\s+100\s+100\s+100\s+ok '
+        $mode.Text | Should -Match 'All values already at target'
+    }
+}
+
 Describe 'README.md shows the sample run of testbed-checks' {
     It 'shows the sample run on the Balanced plan of the testbed checks' {
         Get-SampleRunBlock | Should -Match 'Power scheme\s+:\s+Balanced\s'

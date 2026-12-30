@@ -1,0 +1,220 @@
+# The Best performance power mode on top of Balanced (2026-12-30)
+
+## PC
+Windows 11 26H2, build 26300.10253
+Best performance power mode: ded574b5-45a0-4f42-8737-46345c09c238 (OVERLAY_SCHEME_MAX), its values before the check:
+  CPMINCORES not set (exit 0)
+  CPMINCORES1 not set (exit 0)
+  PERFEPP AC 0x00000021 DC None
+  PERFEPP1 AC 0x00000021 DC None
+
+## 1. v1.4.0 on Balanced, no power mode picked
+> powercfg /overlaysetactive OVERLAY_SCHEME_NONE
+> powercfg /setactive SCHEME_BALANCED
+> .\cpu-parking-disabler.ps1
+
+===================================
+  CPU PARKING DISABLER v1.4.0
+===================================
+
+CPU           : Intel(R) Core(TM) i9-14900F  (24 cores / 32 threads)
+Power scheme  : Balanced
+Parked cores  : 30 of 32
+
+  Setting        AC   DC Target
+  CPMINCORES      4    4    100  -> (core parking min cores, E-cores / all cores)
+  CPMINCORES1     0    0    100  -> (core parking min cores, P-cores on hybrid CPUs)
+  PERFEPP        33   50      0  -> (energy performance preference, E-cores / all cores)
+  PERFEPP1       33   50      0  -> (energy performance preference, P-cores on hybrid CPUs)
+
+Undo file saved: C:\Users\you\parking_undo_20261230_091822.json (revert with -Undo)
+
+Applying...
+  [OK ] CPMINCORES   AC   4 -> 100  DC   4 -> 100
+  [OK ] CPMINCORES1  AC   0 -> 100  DC   0 -> 100
+  [OK ] PERFEPP      AC  33 -> 0    DC  50 -> 0
+  [OK ] PERFEPP1     AC  33 -> 0    DC  50 -> 0
+
+===================================
+  DONE
+===================================
+
+Parked cores  : 30 of 32 -> 0 of 32
+
+Applied to power scheme 'Balanced':
+  - CPU parking: DISABLED (no core is parked)
+  - EPP: 0 (max performance)
+
+Revert any time with: powershell -ExecutionPolicy Bypass -File "C:\Users\you\cpu-parking-disabler.ps1" -Undo
+
+Useful? A star on GitHub helps others find it: https://github.com/vadyaravadim/cpu-parking-disabler
+Parked, median of 15 samples, one a second, after 10 s: 0 of 32 (samples: 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0)
+
+## 2. Best performance picked, with a parking minimum of its own
+> powercfg /setacvalueindex OVERLAY_SCHEME_MAX SUB_PROCESSOR CPMINCORES 50
+> powercfg /overlaysetactive OVERLAY_SCHEME_MAX
+> powercfg /setactive SCHEME_CURRENT
+Parked, median of 15 samples, one a second, after 10 s: 16 of 32 (samples: 16 16 16 16 16 16 16 16 16 16 16 16 16 16 16)
+> .\cpu-parking-disabler.ps1
+
+===================================
+  CPU PARKING DISABLER v1.4.0
+===================================
+
+CPU           : Intel(R) Core(TM) i9-14900F  (24 cores / 32 threads)
+Power scheme  : Balanced
+Parked cores  : 16 of 32
+
+  Setting        AC   DC Target
+  CPMINCORES    100  100    100  ok (core parking min cores, E-cores / all cores)
+  CPMINCORES1   100  100    100  ok (core parking min cores, P-cores on hybrid CPUs)
+  PERFEPP         0    0      0  ok (energy performance preference, E-cores / all cores)
+  PERFEPP1        0    0      0  ok (energy performance preference, P-cores on hybrid CPUs)
+
+All values already at target - nothing to do, no undo file written.
+
+## 3. This version
+> .\cpu-parking-disabler.ps1
+
+===================================
+  CPU PARKING DISABLER dev build
+===================================
+
+CPU           : Intel(R) Core(TM) i9-14900F  (24 cores / 32 threads)
+Power scheme  : Balanced
+Power mode    : Best performance
+Parked cores  : 16 of 32
+
+  Setting        AC   DC Target
+  CPMINCORES    100  100    100  ok (core parking min cores, E-cores / all cores)
+  CPMINCORES1   100  100    100  ok (core parking min cores, P-cores on hybrid CPUs)
+  PERFEPP         0    0      0  ok (energy performance preference, E-cores / all cores)
+  PERFEPP1        0    0      0  ok (energy performance preference, P-cores on hybrid CPUs)
+
+  In the Best performance power mode ('-': not set there, so the scheme's value counts)
+  CPMINCORES     50    -    100  -> (core parking min cores, E-cores / all cores)
+  CPMINCORES1     -    -    100  -> (core parking min cores, P-cores on hybrid CPUs)
+  PERFEPP        33    -      0  -> (energy performance preference, E-cores / all cores)
+  PERFEPP1       33    -      0  -> (energy performance preference, P-cores on hybrid CPUs)
+
+Undo file saved: C:\Users\you\parking_undo_20261230_091923.json (revert with -Undo)
+
+Applying...
+  [OK ] CPMINCORES   AC 100 -> 100  DC 100 -> 100
+  [OK ] CPMINCORES1  AC 100 -> 100  DC 100 -> 100
+  [OK ] PERFEPP      AC   0 -> 0    DC   0 -> 0
+  [OK ] PERFEPP1     AC   0 -> 0    DC   0 -> 0
+  In the Best performance power mode:
+  [OK ] CPMINCORES   AC  50 -> 100  DC   - -> 100
+  [OK ] CPMINCORES1  AC   - -> 100  DC   - -> 100
+  [OK ] PERFEPP      AC  33 -> 0    DC   - -> 0
+  [OK ] PERFEPP1     AC  33 -> 0    DC   - -> 0
+
+===================================
+  DONE
+===================================
+
+Parked cores  : 16 of 32 -> 0 of 32
+
+Applied to power scheme 'Balanced' and the Best performance power mode:
+  - CPU parking: DISABLED (no core is parked)
+  - EPP: 0 (max performance)
+
+Revert any time with: powershell -ExecutionPolicy Bypass -File "C:\Users\you\cpu-parking-disabler.ps1" -Undo
+
+Useful? A star on GitHub helps others find it: https://github.com/vadyaravadim/cpu-parking-disabler
+Parked, median of 15 samples, one a second, after 10 s: 0 of 32 (samples: 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0)
+> .\cpu-parking-disabler.ps1 -Status
+
+===================================
+  CPU PARKING DISABLER dev build
+===================================
+
+CPU           : Intel(R) Core(TM) i9-14900F  (24 cores / 32 threads)
+Power scheme  : Balanced
+Power mode    : Best performance
+Parked cores  : 0 of 32
+
+  Setting        AC   DC Target
+  CPMINCORES    100  100    100  ok (core parking min cores, E-cores / all cores)
+  CPMINCORES1   100  100    100  ok (core parking min cores, P-cores on hybrid CPUs)
+  PERFEPP         0    0      0  ok (energy performance preference, E-cores / all cores)
+  PERFEPP1        0    0      0  ok (energy performance preference, P-cores on hybrid CPUs)
+
+  In the Best performance power mode ('-': not set there, so the scheme's value counts)
+  CPMINCORES    100  100    100  ok (core parking min cores, E-cores / all cores)
+  CPMINCORES1   100  100    100  ok (core parking min cores, P-cores on hybrid CPUs)
+  PERFEPP         0    0      0  ok (energy performance preference, E-cores / all cores)
+  PERFEPP1        0    0      0  ok (energy performance preference, P-cores on hybrid CPUs)
+
+
+## 4. Its undo
+> .\cpu-parking-disabler.ps1 -Undo
+
+===================================
+  CPU PARKING DISABLER dev build
+===================================
+
+Reverting: parking_undo_20261230_091923.json
+Power scheme  : Balanced (381b4222-f694-41f0-9685-ff5bb260df2e)
+  [OK ] CPMINCORES   AC 100  DC 100
+  [OK ] CPMINCORES1  AC 100  DC 100
+  [OK ] PERFEPP      AC   0  DC   0
+  [OK ] PERFEPP1     AC   0  DC   0
+Power mode    : Best performance (ded574b5-45a0-4f42-8737-46345c09c238)
+  [OK ] CPMINCORES   AC  50  DC Windows default
+  [OK ] CPMINCORES1  AC Windows default  DC Windows default
+  [OK ] PERFEPP      AC Windows default  DC Windows default
+  [OK ] PERFEPP1     AC Windows default  DC Windows default
+
+Parked cores  : 16 of 32
+Done.
+Parked, median of 15 samples, one a second, after 10 s: 16 of 32 (samples: 16 16 16 16 16 16 16 16 16 16 16 16 16 16 16)
+Values of the mode after the undo:
+  CPMINCORES AC 0x00000032 DC None
+  CPMINCORES1 not set (exit 0)
+  PERFEPP AC 0x00000021 DC None
+  PERFEPP1 AC 0x00000021 DC None
+
+## Package: where Windows ships a parking minimum for a power mode
+C:\Windows\Provisioning\Packages\Power.Settings.Processor.Intel.ppkg, version 17.16
+SHA256: 848B3234A6D8C689DBB9180A01AC5A25284D992AD6266289102CED79A5F29DA3, the file of high-performance-parking-source.txt
+It gives neither mode a CPMinCores on this CPU. On desktop Arrow Lake it does: BetterBatteryLifeOverlay is Best power
+efficiency, MaxPerformanceOverlay is Best performance (customizations.xml, "..." marks cut lines):
+
+        <Target Id="ProcessorTypeNonMobileArrowLake">
+          <TargetState>
+            <Condition Name="ProcessorType" Value="pattern:(.*Family 6 Model 198.*)" />
+            <Condition Name="ProcessorVendor" Value="pattern:(^GenuineIntel$)" />
+            <Condition Name="PowerPlatformRole" Value="pattern:[^(2|8)]" />
+          </TargetState>
+          ...
+        </Target>
+        ...
+      <Variant>
+        <TargetRefs>
+          <TargetRef Id="ProcessorTypeNonMobileArrowLake" />
+        </TargetRefs>
+          ...
+                    <Profile SchemeAlias="BetterBatteryLifeOverlay">
+                      ...
+                      <Setting ProfileAlias="Default">
+                        ...
+                        <CPMinCores>
+                          <AcValue>10</AcValue>
+                        </CPMinCores>
+                        ...
+                      </Setting>
+                      ...
+                    </Profile>
+                    <Profile SchemeAlias="MaxPerformanceOverlay">
+                      ...
+                      <Setting ProfileAlias="Default">
+                        ...
+                        <CPMinCores>
+                          <AcValue>50</AcValue>
+                        </CPMinCores>
+                        ...
+                      </Setting>
+                      ...
+                    </Profile>

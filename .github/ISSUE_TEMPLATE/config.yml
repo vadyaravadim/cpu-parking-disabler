@@ -3,6 +3,6 @@ blank_issues_enabled: true
 # No security link here: with private vulnerability reporting on, GitHub lists its own
 # "Report a security vulnerability" entry, and a second one only duplicated it.
 contact_links:
-  - name: No FPS change, or worse performance on a dual-CCD X3D Ryzen?
+  - name: No FPS change after unparking, or a dual-CCD X3D Ryzen?
     url: https://github.com/vadyaravadim/cpu-parking-disabler#faq
-    about: Expected in some setups - the FAQ explains when unparking helps and when it does not.
+    about: The FAQ says what we measured, and why we do not recommend the script on those CPUs.

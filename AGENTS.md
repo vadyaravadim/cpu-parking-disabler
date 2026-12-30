@@ -4,11 +4,11 @@ Maintainer notes for coding agents and the maintainer. Contributors start with [
 
 A single self-contained PowerShell script (`cpu-parking-disabler.ps1`) that disables CPU core parking
 (`CPMINCORES` / `CPMINCORES1` = 100) and pins Energy Performance Preference (`PERFEPP` / `PERFEPP1` = 0) on
-the active power scheme, for AC and DC. `-Status` shows the parked-core count and the four values without
-changing anything; `-Undo` restores the per-run `parking_undo_<stamp>.json` snapshot. Part of a family of
-six single-script Windows tuning tools that share this layout: one `.ps1`, `Run.bat`,
-`PSScriptAnalyzerSettings.psd1`, and two thin workflows, `ci.yml` and `release.yml`, that call the family's
-shared pipeline in `vadyaravadim/latency-toolbox-ci`.
+the active power scheme, for AC and DC, and on a Balanced-type scheme in the Best performance power mode too.
+`-Status` shows the parked-core count and the values without changing anything; `-Undo` restores the per-run
+`parking_undo_<stamp>.json` snapshot. Part of a family of six single-script Windows tuning tools that share
+this layout: one `.ps1`, `Run.bat`, `PSScriptAnalyzerSettings.psd1`, and two thin workflows, `ci.yml` and
+`release.yml`, that call the family's shared pipeline in `vadyaravadim/latency-toolbox-ci`.
 
 **The registry unhide must stay BEFORE the `powercfg` writes, on apply AND on undo.** The four settings are
 hidden by default, and a hidden processor setting can be ignored by the OS even after `powercfg` writes a
@@ -23,6 +23,16 @@ ignores them and writing them is harmless. 1.2.0 and 1.2.1 printed `hybrid P+E` 
 never infer hybrid that way. A setting `powercfg` does not know still makes `Get-PowerSettingValue`
 return `$null` and drops the row; keep that silent, no "setting not found" warning.
 
+**A power mode is a second set of values on top of a Balanced-type scheme, so a run writes both.** While Best
+performance is on, its own values win: with the scheme at 100 and the mode at 50, 16 of 32 CPUs stayed parked, and
+1.4.0, which wrote only the scheme, reported every value at target
+(`bench/results/testbed-checks/power-mode-check.txt`). Microsoft's packages give that mode a parking minimum on
+several CPUs, 50 on desktop Arrow Lake for one. The mode counts only on a scheme whose `PERSONALITY` is 2, Balanced
+and the schemes based on it; on High performance Windows ignored it (checked 2026-12-30), so the run leaves it alone
+there. Best power efficiency is never written: whoever picks it asked for the savings. All four values go into the
+mode, also the ones it leaves to the scheme: a user value there outranks a packaged one (`PERFEPP` in that check:
+packaged 33, 0 after the run), so a later package cannot bring parking back.
+
 ## Invariants the undo file depends on
 
 - **A run that changes nothing writes NO undo file.** A repeat run would otherwise snapshot the
@@ -33,12 +43,18 @@ return `$null` and drops the row; keep that silent, no "setting not found" warni
 - **`-Undo` deletes a value that had no explicit user value before the run (`UserAC`/`UserDC`), never
   writes the effective one back: a written value freezes Windows' provisioning default.** The flags come from
   `ACSettingIndex`/`DCSettingIndex` under `Power\User\PowerSchemes`; an undo file without them (1.3.0) is
-  written back as before.
+  written back as before. For a mode, `powercfg` stores the user values elsewhere: `OverrideACSettingIndex` and
+  `OverrideDCSettingIndex` under `PowerSettings\<subgroup>\<setting>\DefaultPowerSchemeValues\<mode GUID>`, next to
+  the provisioned `Prov*` ones. Run live only on build 26300; `umpo.dll`, the power service, holds these value names,
+  and `powercfg.exe` the `OVERLAY_SCHEME_*` aliases, in every release looked at from Windows 10 1709 to 11 24H2.
+- **The mode is an optional `PowerMode` section of the undo file, a snapshot of the same shape as the scheme's.**
+  A file without it (1.4.0 and older, or a run that left the mode alone) restores only the scheme. A mode has one set of
+  values for every Balanced-type scheme, so these take effect at once, whichever of those schemes is active.
 - **The run sits under `$MyInvocation.InvocationName -ne '.'`; tests dot-source the functions.** The
   `irm | iex` bootstrap stays above the helpers, so a piped run defines nothing beyond it in the caller's
-  session. One test runs the whole script on a copy in `TestDrive` (the X3D prompt order): `powercfg` is a
-  stub on `PATH`, CIM and host prompts are mocked, it runs only elevated, and its `BeforeAll` first proves the
-  mocks reach a script started with `&`.
+  session. The whole-script tests run a copy in `TestDrive`: `powercfg` is a stub on `PATH`, CIM, registry
+  writes and host prompts are mocked, a run without `-Status` needs an elevated session, and `BeforeAll` first
+  proves the mocks reach a script started with `&`.
 - **A piped run saves the script into the user profile, not `%TEMP%`.** The undo file is written next to
   the script, so it has to sit somewhere that survives automatic temp cleanup.
 - **`Get-ForwardedSwitchList` is the ONE place mode switches are listed.** Both relaunch paths - the
@@ -54,8 +70,14 @@ return `$null` and drops the row; keep that silent, no "setting not found" warni
   PowerShell 5.1 (which the elevated relaunch always is) a stderr line captured with `2>&1` becomes a
   terminating error while the preference is `Stop`, and the absent-Class-1 query would trip the `trap`.
 - **Never match `powercfg` labels.** "Current AC Power Setting Index" is localized on non-English Windows;
-  the 1.1.x script matched it and showed nothing on Russian builds. The last two hex values of a setting
+  the 1.1.x script matched it and showed nothing on Russian builds. The last two lines of a setting
   block are AC then DC on every locale, and the scheme name is whatever sits in the trailing parentheses.
+- **A mode can leave a value out, a scheme cannot.** `/qh <mode GUID>` prints a word (`None`) for a side the mode does
+  not set and only the header for a setting it does not carry: both show as `-`. It fails when the mode is empty or
+  unknown to Windows, and then the run skips the mode. Reading "the last two hex values" there took the
+  `Possible Settings increment` for AC. `/qh SCHEME_CURRENT` reads the scheme whatever mode is on;
+  `OVERLAY_SCHEME_CURRENT` reads the mode in use and fails when none is picked.
+- **A value written to a mode takes effect only after `/setactive SCHEME_CURRENT`,** on apply and on undo.
 - **Parked cores come from the `Win32_PerfFormattedData_Counters_ProcessorInformation` CIM class**, never
   from `Get-Counter '\Processor Information(*)\Parking Status'` - that path is localized, the class name is not.
   `bench/parking-bench.ps1` samples every 250 ms, so it opens the same counter through `PdhAddEnglishCounter`
@@ -66,9 +88,11 @@ return `$null` and drops the row; keep that silent, no "setting not found" warni
   the power state. `coreClass` in the result shows where the threads actually ran.
 - **`Get-X3DParkingNote` owns the X3D rule: a 12+ core X3D with V-Cache on one CCD gets the prompt, an X3D2
   a note only, a single-CCD part nothing.** In Game Mode AMD's chipset driver parks the CCD without V-Cache;
-  the X3D2 has V-Cache on both, so unparking cannot move a game off the cache. The prompt comes after the
-  "all values already at target" check: a run that will change nothing asks nothing (1.3.2 and earlier asked
-  first).
+  the X3D2 has V-Cache on both, so unparking cannot move a game off the cache. AMD's settings package (chipset
+  8.11.26.148) sets that minimum in the `GameMode` profile only, which this script never writes, and we have not
+  tested what a run does to it: no text may claim that the script cancels AMD's parking, or that it does not.
+  The prompt comes after the "all values already at target" check: a run that will change nothing asks nothing
+  (1.3.2 and earlier asked first).
 - **`-Status` skips elevation on purpose** - it only reads, and a UAC prompt for a read-only check is what
   makes people stop checking. It also wins over `-Undo`: the undo branch runs only without `-Status` (1.3.2 and
   earlier reverted the newest undo file on `-Status -Undo`).
