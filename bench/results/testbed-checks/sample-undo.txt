@@ -1,10 +1,15 @@
 
 ===================================
-  CPU PARKING DISABLER v1.3.2
+  CPU PARKING DISABLER v1.5.0
 ===================================
 
-Reverting: parking_undo_20261107_222735.json
+Reverting: parking_undo_20261230_191431.json
 Power scheme  : Balanced (381b4222-f694-41f0-9685-ff5bb260df2e)
+  [OK ] CPMINCORES   AC Windows default  DC Windows default
+  [OK ] CPMINCORES1  AC Windows default  DC Windows default
+  [OK ] PERFEPP      AC Windows default  DC Windows default
+  [OK ] PERFEPP1     AC Windows default  DC Windows default
+Power mode    : Best performance (ded574b5-45a0-4f42-8737-46345c09c238)
   [OK ] CPMINCORES   AC Windows default  DC Windows default
   [OK ] CPMINCORES1  AC Windows default  DC Windows default
   [OK ] PERFEPP      AC Windows default  DC Windows default

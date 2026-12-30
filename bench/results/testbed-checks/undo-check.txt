@@ -1,4 +1,4 @@
-# Balanced after -Undo of the published v1.3.2 one-liner run (2026-11-07)
+# Balanced after -Undo of the published v1.5.0 one-liner run (2026-12-30)
 
 ## User values (reg query: a key with no value left prints only an empty line)
 > reg query HKLM\SYSTEM\CurrentControlSet\Control\Power\User\PowerSchemes\381b4222-f694-41f0-9685-ff5bb260df2e\54533251-82be-4824-96c1-47b60b740d00\0cc5b647-c1df-4637-891a-dec35c318583
@@ -22,17 +22,41 @@ CPMINCORES1 0/0
 PERFEPP 33/50
 PERFEPP1 33/50
 
+## The Best performance power mode (reg query: ProvAcSettingIndex is the value Windows ships)
+> reg query HKLM\SYSTEM\CurrentControlSet\Control\Power\PowerSettings\54533251-82be-4824-96c1-47b60b740d00\0cc5b647-c1df-4637-891a-dec35c318583\DefaultPowerSchemeValues\ded574b5-45a0-4f42-8737-46345c09c238
+
+> reg query HKLM\SYSTEM\CurrentControlSet\Control\Power\PowerSettings\54533251-82be-4824-96c1-47b60b740d00\0cc5b647-c1df-4637-891a-dec35c318584\DefaultPowerSchemeValues\ded574b5-45a0-4f42-8737-46345c09c238
+
+> reg query HKLM\SYSTEM\CurrentControlSet\Control\Power\PowerSettings\54533251-82be-4824-96c1-47b60b740d00\36687f9e-e3a5-4dbf-b1dc-15eb381c6863\DefaultPowerSchemeValues\ded574b5-45a0-4f42-8737-46345c09c238
+
+HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\Power\PowerSettings\54533251-82be-4824-96c1-47b60b740d00\36687f9e-e3a5-4dbf-b1dc-15eb381c6863\DefaultPowerSchemeValues\ded574b5-45a0-4f42-8737-46345c09c238
+    ProvAcSettingIndex    REG_DWORD    0x21
+
+> reg query HKLM\SYSTEM\CurrentControlSet\Control\Power\PowerSettings\54533251-82be-4824-96c1-47b60b740d00\36687f9e-e3a5-4dbf-b1dc-15eb381c6864\DefaultPowerSchemeValues\ded574b5-45a0-4f42-8737-46345c09c238
+
+HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\Power\PowerSettings\54533251-82be-4824-96c1-47b60b740d00\36687f9e-e3a5-4dbf-b1dc-15eb381c6864\DefaultPowerSchemeValues\ded574b5-45a0-4f42-8737-46345c09c238
+    ProvAcSettingIndex    REG_DWORD    0x21
+
+
 ## -Status after 30 s idle
+
 ===================================
-  CPU PARKING DISABLER v1.3.2
+  CPU PARKING DISABLER v1.5.0
 ===================================
 
 CPU           : Intel(R) Core(TM) i9-14900F  (24 cores / 32 threads)
 Power scheme  : Balanced
-Parked cores  : 29 of 32
+Power mode    : Balanced
+Parked cores  : 27 of 32
 
   Setting        AC   DC Target
   CPMINCORES      4    4    100  -> (core parking min cores, E-cores / all cores)
   CPMINCORES1     0    0    100  -> (core parking min cores, P-cores on hybrid CPUs)
   PERFEPP        33   50      0  -> (energy performance preference, E-cores / all cores)
   PERFEPP1       33   50      0  -> (energy performance preference, P-cores on hybrid CPUs)
+
+  In the Best performance power mode ('-': not set there, so the scheme's value counts)
+  CPMINCORES      -    -    100  -> (core parking min cores, E-cores / all cores)
+  CPMINCORES1     -    -    100  -> (core parking min cores, P-cores on hybrid CPUs)
+  PERFEPP        33    -      0  -> (energy performance preference, E-cores / all cores)
+  PERFEPP1       33    -      0  -> (energy performance preference, P-cores on hybrid CPUs)

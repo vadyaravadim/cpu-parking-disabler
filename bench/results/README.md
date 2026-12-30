@@ -343,7 +343,8 @@ To rebuild the tables, run from the `bench` folder in PowerShell 7:
 ## Testbed checks
 
 [`testbed-checks/`](testbed-checks/) holds checks we ran on the same PC on 2026-11-07: what Windows' default Balanced
-and High performance plans do on this CPU, and a run of the published script with its undo. The plan checks ran with
+and High performance plans do on this CPU, and a run of the published script with its undo: v1.3.2 on 2026-11-07,
+repeated with v1.5.0 on 2026-12-30. The plan checks ran with
 no user value for `CPMINCORES`, `CPMINCORES1`, `PERFEPP` or `PERFEPP1` in either plan, and the script run started from
 Balanced in the same state. The PC ran everyday desktop apps during the checks, so they are not bench conditions: read the
 parked counts as a snapshot of normal idle, not as bench data. On this CPU High performance does not turn parking off.
@@ -375,12 +376,16 @@ comes from a settings package Microsoft ships in Windows, not from a setting of 
 - `high-performance-parking-source.txt`: where that 4% comes from, read on 2026-12-25, on a later build than the plan
   checks. The Microsoft package matches this desktop CPU by vendor, family and model and sets `CPMinCores` to 4 in both plans. The
   registry holds the plan's own default, 100, next to the provisioned 4 (`ProvAcSettingIndex`).
-- `sample-run.txt`: the run quoted in the main README. The published v1.3.2 one-liner, started from an admin terminal
-  on Balanced after 120 s of idle. The user folder is shown as `you`.
-- `sample-undo.txt`: `-Undo` of that run, from the saved copy of the script.
+- `sample-run.txt`: the run quoted in the main README. The published v1.5.0 one-liner, started from an admin terminal
+  on Balanced after 120 s of idle, on 2026-12-30. It shows the Best performance power mode too. The user folder is
+  shown as `you`.
+- `sample-undo.txt`: `-Undo` of that run, from the saved copy of the script. It puts the plan and the mode back to
+  Windows' default.
 - `undo-check.txt`: Balanced right after that undo. No user value is left for the four settings (`reg query`),
   `CPMINCORES` reads 4 from `Provisioning` and the other three come from `OS Default` (`powercfg /qa`), and the
-  effective values are back to 4, 0, 33 and 33 on AC (`powercfg /qh`). The last part is `-Status` after 30 s of idle.
+  effective values are back to 4, 0, 33 and 33 on AC (`powercfg /qh`). The middle part is the Best performance power
+  mode: no `Override` value is left there either, only the `ProvAcSettingIndex` Windows ships. The last part is
+  `-Status` after 30 s of idle.
 - `power-mode-check.txt`: the Best performance power mode on top of Balanced, checked on 2026-12-30 on build
   26300.10253. On this CPU Windows sets no parking minimum in that mode, so we set one of 50%, which its settings
   package ships for desktop Arrow Lake (excerpt in the file, with the 10% it ships there for Best power efficiency).
